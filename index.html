@@ -1,16 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="ui-storie" data-ui="storie">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Webcam">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a0a0c">
 <title>Webcam Montagna</title>
 <meta name="description" content="Webcam live e meteo delle montagne: Appennino tosco-emiliano e tosco-romagnolo, Dolomiti e Alto Adige.">
 <!-- anteprima dei link (WhatsApp, Telegram, Facebook…): gli URL devono essere assoluti -->
@@ -26,11 +19,48 @@
 <meta property="og:image:alt" content="Webcam Montagna – montagne innevate sotto il cielo blu">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Webcam">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+// Vista scelta (Classica · Storie · Mappa), decisa prima di disegnare la pagina.
+// Predefinita: Storie, anche per chi riceve il link.
+(function () {
+  var ui = 'storie';
+  try { var s = localStorage.getItem('ui'); if (s === 'classica' || s === 'storie' || s === 'mappa') ui = s; } catch (e) {}
+  var html = document.documentElement;
+  html.className = 'ui-' + ui;
+  html.dataset.ui = ui;
+  document.querySelector('meta[name="theme-color"]').content = { classica: '#000000', storie: '#0a0a0c', mappa: '#f4f6f8' }[ui];
+})();
+</script>
 <style>
+/* ======================================================================
+   Selettore della vista (comune)
+   ====================================================================== */
+#ui-switch.ui-switch {
+  display: flex; width: fit-content; gap: 2px; padding: 3px; border-radius: 12px;
+  background: var(--fill); font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+#ui-switch.ui-switch button {
+  padding: 7px 12px; border-radius: 9px; color: var(--muted); white-space: nowrap; cursor: pointer;
+  border: 0; background: none; font: inherit; transition: background-color .2s, color .2s;
+}
+#ui-switch.ui-switch button[aria-pressed="true"] {
+  background: var(--surface, var(--card)); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18);
+}
+
+/* ======================================================================
+   VISTA CLASSICA
+   ====================================================================== */
 /* ======================================================================
    Tema
    ====================================================================== */
-:root {
+html.ui-classica {
   color-scheme: dark;
   --bg: #000;
   --surface: #1c1c1e;
@@ -47,44 +77,44 @@
   --pad: 16px;
   --ease: cubic-bezier(.2,.8,.2,1);
 }
-@media (min-width: 768px) { :root { --pad: 28px; } }
+@media (min-width: 768px) { html.ui-classica { --pad: 28px; } }
 
 /* ======================================================================
    Base
    ====================================================================== */
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
+html.ui-classica * { box-sizing: border-box; }
+html.ui-classica, html.ui-classica body { margin: 0; }
+html.ui-classica body {
   background: var(--bg); color: var(--text);
   font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   font-variant-numeric: tabular-nums;
 }
-body.locked { overflow: hidden; }
-a { color: var(--accent); text-decoration: none; }
-button {
+html.ui-classica body.locked { overflow: hidden; }
+html.ui-classica a { color: var(--accent); text-decoration: none; }
+html.ui-classica button {
   font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0;
   transition: transform .15s var(--ease), background-color .2s, color .2s;
 }
-button:active { transform: scale(.94); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
-.small { font-size: 12px; color: var(--muted); }
+html.ui-classica button:active { transform: scale(.94); }
+html.ui-classica :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.ui-classica svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html.ui-classica .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+html.ui-classica .small { font-size: 12px; color: var(--muted); }
 
 /* riga scorrevole orizzontale, a bordo schermo su mobile */
-.row {
+html.ui-classica .row {
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
   margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad);
 }
-.row::-webkit-scrollbar { display: none; }
-.row > * { flex: none; }
+html.ui-classica .row::-webkit-scrollbar { display: none; }
+html.ui-classica .row > * { flex: none; }
 
 /* ======================================================================
    Barra superiore
    ====================================================================== */
-header.top {
+html.ui-classica header.top {
   position: sticky; top: 0; z-index: 20;
   padding-top: env(safe-area-inset-top);
   background: var(--bar);
@@ -92,188 +122,593 @@ header.top {
   border-bottom: .5px solid var(--hair);
   transition: transform .35s var(--ease);
 }
-header.top.hide { transform: translateY(-100%); }
-.bar { display: flex; align-items: center; gap: 8px; padding: 10px 0; }
-.brand { flex: 1; min-width: 0; }
-.brand h1 { font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }
-#status { margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.icon-btn {
+html.ui-classica header.top.hide { transform: translateY(-100%); }
+html.ui-classica .bar { display: flex; align-items: center; gap: 8px; padding: 10px 0; }
+html.ui-classica .brand { flex: 1; min-width: 0; }
+html.ui-classica .brand h1 { font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }
+html.ui-classica #status { margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.ui-classica .icon-btn {
   width: 36px; height: 36px; border-radius: 50%; flex: none;
   display: grid; place-items: center; background: var(--fill); color: var(--text);
 }
-.icon-btn svg.i { width: 18px; height: 18px; }
-.icon-btn.spin svg { animation: spin .7s var(--ease); }
+html.ui-classica .icon-btn svg.i { width: 18px; height: 18px; }
+html.ui-classica .icon-btn.spin svg { animation: spin .7s var(--ease); }
 @keyframes spin { to { transform: rotate(360deg); } }
-.toggle {
+html.ui-classica .toggle {
   height: 36px; padding: 0 12px 0 10px; border-radius: 18px; flex: none;
   display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
   background: var(--fill); color: var(--muted);
 }
-.toggle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .5; }
-.toggle[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.toggle[aria-pressed="true"]::before { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+html.ui-classica .toggle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .5; }
+html.ui-classica .toggle[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+html.ui-classica .toggle[aria-pressed="true"]::before { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 
-nav.tabs { padding-bottom: 10px; }
-.tab {
+html.ui-classica nav.tabs { padding-bottom: 10px; }
+html.ui-classica .tab {
   padding: 8px 15px; border-radius: 999px; white-space: nowrap;
   font-size: 14px; font-weight: 600; background: var(--fill);
 }
-.tab[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-nav.sub { padding-bottom: 10px; margin-top: -2px; gap: 4px; }
-nav.sub[hidden] { display: none; }
-.chip { padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--muted); }
-.chip[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); font-weight: 600; }
+html.ui-classica .tab[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+html.ui-classica nav.sub { padding-bottom: 10px; margin-top: -2px; gap: 4px; }
+html.ui-classica nav.sub[hidden] { display: none; }
+html.ui-classica .chip { padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--muted); }
+html.ui-classica .chip[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); font-weight: 600; }
 
 /* ======================================================================
    Contenuto
    ====================================================================== */
-main { padding: 18px 0 24px; }
-.region-title {
+html.ui-classica main { padding: 18px 0 24px; }
+html.ui-classica .region-title {
   font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
   color: var(--muted); margin: 4px 0 14px;
 }
-.region-block + .region-block { margin-top: 12px; }
-section.loc { margin-bottom: 32px; animation: rise .4s var(--ease) both; }
+html.ui-classica .region-block + .region-block { margin-top: 12px; }
+html.ui-classica section.loc { margin-bottom: 32px; animation: rise .4s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-.loc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-.loc-head .names { flex: 1; min-width: 0; }
-.loc-head h3 { font-size: 21px; margin: 0; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-.loc-head .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.alt {
+html.ui-classica .loc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+html.ui-classica .loc-head .names { flex: 1; min-width: 0; }
+html.ui-classica .loc-head h3 { font-size: 21px; margin: 0; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+html.ui-classica .loc-head .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+html.ui-classica .alt {
   display: inline-block; font-size: 11px; font-weight: 600; color: var(--muted);
   background: var(--fill); border-radius: 6px; padding: 1px 6px; margin-left: 2px; vertical-align: 1px;
 }
-.now {
+html.ui-classica .now {
   flex: none; display: flex; align-items: center; gap: 6px;
   background: var(--surface); box-shadow: var(--shadow); border-radius: 14px; padding: 6px 12px 6px 8px;
 }
-.now .ico { font-size: 24px; line-height: 1; }
-.now .t { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
-.now:empty { display: none; }
+html.ui-classica .now .ico { font-size: 24px; line-height: 1; }
+html.ui-classica .now .t { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+html.ui-classica .now:empty { display: none; }
 
-.forecast { margin-bottom: 12px; }
-.day {
+html.ui-classica .forecast { margin-bottom: 12px; }
+html.ui-classica .day {
   display: flex; align-items: center; gap: 8px; font-size: 13px;
   background: var(--surface); box-shadow: var(--shadow); border-radius: 14px; padding: 7px 12px;
 }
-.day .ico { font-size: 20px; line-height: 1; }
-.day b { font-weight: 700; }
-.day .lo { color: var(--muted); }
+html.ui-classica .day .ico { font-size: 20px; line-height: 1; }
+html.ui-classica .day b { font-weight: 700; }
+html.ui-classica .day .lo { color: var(--muted); }
 
 /* --- webcam: carosello su mobile, griglia su desktop --- */
-.cams {
+html.ui-classica .cams {
   display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 10px;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   margin: 0 calc(-1 * var(--pad)); padding: 2px var(--pad) 4px; scroll-padding: 0 var(--pad);
 }
-.cams::-webkit-scrollbar { display: none; }
-.cams.single { grid-auto-columns: 100%; }
-.cam {
+html.ui-classica .cams::-webkit-scrollbar { display: none; }
+html.ui-classica .cams.single { grid-auto-columns: 100%; }
+html.ui-classica .cam {
   position: relative; aspect-ratio: 16 / 9; min-width: 0; scroll-snap-align: start;
   border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
   background: var(--fill); box-shadow: var(--shadow); isolation: isolate;
   transition: transform .2s var(--ease);
 }
-.cam:active { transform: scale(.985); }
+html.ui-classica .cam:active { transform: scale(.985); }
 /* segnaposto animato finché l'immagine non arriva */
-.cam::before {
+html.ui-classica .cam::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 55%, transparent) 50%, transparent 70%);
   background-size: 250% 100%; animation: shimmer 1.3s linear infinite;
 }
-.cam.loaded::before, .cam.error::before { display: none; }
+html.ui-classica .cam.loaded::before, html.ui-classica .cam.error::before { display: none; }
 @keyframes shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
-.cam img {
+html.ui-classica .cam img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
   opacity: 0; transition: opacity .5s ease, transform .6s var(--ease);
 }
-.cam.loaded img { opacity: 1; }
-.cam .err {
+html.ui-classica .cam.loaded img { opacity: 1; }
+html.ui-classica .cam .err {
   position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 16px;
   font-size: 13px; color: var(--muted);
 }
-.cam.error .err { display: grid; }
-.cam .shade {
+html.ui-classica .cam.error .err { display: grid; }
+html.ui-classica .cam .shade {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 12px 10px;
   display: flex; align-items: flex-end; gap: 8px; color: #fff; pointer-events: none;
   background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.25) 55%, transparent);
 }
-.cam.error .shade { background: none; color: var(--text); }
-.cam .title {
+html.ui-classica .cam.error .shade { background: none; color: var(--text); }
+html.ui-classica .cam .title {
   flex: 1; min-width: 0; font-size: 14px; font-weight: 600; letter-spacing: -.005em;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.35);
 }
-.cam .live { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.6); flex: none; align-self: center; }
-.cam.loaded .live { background: var(--ok); box-shadow: 0 0 0 3px rgba(48,209,88,.25); }
-.cam.error .live { background: var(--err); }
-.glass {
+html.ui-classica .cam .live { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.6); flex: none; align-self: center; }
+html.ui-classica .cam.loaded .live { background: var(--ok); box-shadow: 0 0 0 3px rgba(48,209,88,.25); }
+html.ui-classica .cam.error .live { background: var(--err); }
+html.ui-classica .glass {
   background: rgba(0,0,0,.38); color: rgba(255,255,255,.92);
   backdrop-filter: blur(12px) saturate(160%); -webkit-backdrop-filter: blur(12px) saturate(160%);
   border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 500; line-height: 1.3;
 }
-.cam .src {
+html.ui-classica .cam .src {
   pointer-events: auto; flex: none; max-width: 45%;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.cam .note { position: absolute; top: 10px; left: 10px; right: 10px; width: fit-content; color: #ffd60a; }
+html.ui-classica .cam .note { position: absolute; top: 10px; left: 10px; right: 10px; width: fit-content; color: #ffd60a; }
 
-.dots { display: flex; justify-content: center; margin-top: 4px; }
-.dots button { width: 20px; height: 20px; display: grid; place-items: center; }
-.dots button::after {
+html.ui-classica .dots { display: flex; justify-content: center; margin-top: 4px; }
+html.ui-classica .dots button { width: 20px; height: 20px; display: grid; place-items: center; }
+html.ui-classica .dots button::after {
   content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--fill-2);
   transition: width .3s var(--ease), background-color .3s;
 }
-.dots button.on::after { background: var(--text); width: 18px; }
+html.ui-classica .dots button.on::after { background: var(--text); width: 18px; }
 
 @media (min-width: 768px) {
-  .row { flex-wrap: wrap; overflow: visible; margin: 0; padding-left: 0; padding-right: 0; }
-  .bar { padding: 14px 0 12px; }
-  .brand h1 { font-size: 28px; }
-  main { padding-top: 26px; }
-  .loc-head h3 { font-size: 24px; }
-  .cams, .cams.single {
+  html.ui-classica .row { flex-wrap: wrap; overflow: visible; margin: 0; padding-left: 0; padding-right: 0; }
+  html.ui-classica .bar { padding: 14px 0 12px; }
+  html.ui-classica .brand h1 { font-size: 28px; }
+  html.ui-classica main { padding-top: 26px; }
+  html.ui-classica .loc-head h3 { font-size: 24px; }
+  html.ui-classica .cams, html.ui-classica .cams.single {
     grid-auto-flow: row; grid-auto-columns: auto;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
     overflow: visible; margin: 0; padding: 0;
   }
-  .cam:hover img { transform: scale(1.03); }
-  .dots { display: none; }
+  html.ui-classica .cam:hover img { transform: scale(1.03); }
+  html.ui-classica .dots { display: none; }
 }
 
 /* ======================================================================
    Visualizzatore a schermo intero
    ====================================================================== */
-.lb {
+html.ui-classica .lb {
   position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; color: #f5f5f7;
   background: rgba(0,0,0,.94);
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-.lb.open { display: flex; animation: fade .25s ease; }
+html.ui-classica .lb.open { display: flex; animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; } }
-.lb-top, .lb-bottom { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
-.lb-top .t { flex: 1; min-width: 0; }
-.lb-top .t b { display: block; font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb-top .t span { font-size: 12px; color: rgba(255,255,255,.55); }
-.lb-img { flex: 1; min-height: 0; display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
-.lb img { max-width: 100%; max-height: 100%; object-fit: contain; animation: fade .3s ease; }
-.lb-bottom { justify-content: space-between; padding-bottom: 16px; }
-.lb .icon-btn { background: rgba(255,255,255,.14); color: #fff; }
-.lb .nav-btn { width: 48px; height: 48px; }
-.lb .lb-src { font-size: 13px; padding: 7px 14px; background: rgba(255,255,255,.14); color: #fff; }
+html.ui-classica .lb-top, html.ui-classica .lb-bottom { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+html.ui-classica .lb-top .t { flex: 1; min-width: 0; }
+html.ui-classica .lb-top .t b { display: block; font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-classica .lb-top .t span { font-size: 12px; color: rgba(255,255,255,.55); }
+html.ui-classica .lb-img { flex: 1; min-height: 0; display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
+html.ui-classica .lb img { max-width: 100%; max-height: 100%; object-fit: contain; animation: fade .3s ease; }
+html.ui-classica .lb-bottom { justify-content: space-between; padding-bottom: 16px; }
+html.ui-classica .lb .icon-btn { background: rgba(255,255,255,.14); color: #fff; }
+html.ui-classica .lb .nav-btn { width: 48px; height: 48px; }
+html.ui-classica .lb .lb-src { font-size: 13px; padding: 7px 14px; background: rgba(255,255,255,.14); color: #fff; }
 
-footer {
+html.ui-classica footer {
   color: var(--muted); font-size: 12px; text-align: center; line-height: 1.6;
   padding: 20px 0 calc(28px + env(safe-area-inset-bottom));
 }
-footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-@media (hover: none) { .kbd { display: none; } }
+html.ui-classica footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (hover: none) { html.ui-classica .kbd { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
+  html.ui-classica *, html.ui-classica *::before { animation: none !important; transition: none !important; }
 }
+
+/* ======================================================================
+   VISTA STORIE
+   ====================================================================== */
+/* ======================================================================
+   Opzione 2 · "Storie": copertine per località + visualizzatore a schermo
+   intero in stile stories (tocca per la webcam successiva, scorri per
+   cambiare località, trascina giù per chiudere).
+   ====================================================================== */
+html.ui-storie {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --card: #16161a;
+  --fill: rgba(255,255,255,.08);
+  --fill-2: rgba(255,255,255,.16);
+  --text: #f4f4f6;
+  --muted: #9b9ba4;
+  --accent: #ffb340;          /* ambra: colore dei preferiti e dei controlli attivi */
+  --pad: 16px;
+  --r: 22px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width: 768px) { html.ui-storie { --pad: 32px; } }
+
+html.ui-storie * { box-sizing: border-box; }
+html.ui-storie, html.ui-storie body { margin: 0; }
+html.ui-storie body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+html.ui-storie body.locked { overflow: hidden; }
+html.ui-storie button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+html.ui-storie button:active { transform: scale(.95); }
+html.ui-storie a { color: inherit; }
+html.ui-storie :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.ui-storie .wrap { max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
+html.ui-storie svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- testata ---- */
+html.ui-storie .hero { padding: 14px 0 6px; display: flex; align-items: flex-end; gap: 12px; }
+html.ui-storie .hero h1 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1; flex: 1; }
+html.ui-storie .hero h1 small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 6px; }
+html.ui-storie .round { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); flex: none; transition: transform .15s; }
+html.ui-storie .round.spin svg { animation: spin .7s var(--ease); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- ricerca e filtri (restano in alto scorrendo) ---- */
+html.ui-storie .tools {
+  position: sticky; top: 0; z-index: 5; padding: 12px 0 10px;
+  background: linear-gradient(var(--bg) 75%, transparent);
+}
+html.ui-storie .search {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
+  background: var(--fill); border-radius: 14px; color: var(--muted);
+}
+html.ui-storie .search input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none;
+  color: var(--text); font: inherit; font-size: 16px;
+}
+html.ui-storie .search input::placeholder { color: var(--muted); }
+html.ui-storie .chips {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 10px calc(-1 * var(--pad)) 0;
+  padding: 0 var(--pad);
+}
+html.ui-storie .chips::-webkit-scrollbar { display: none; }
+html.ui-storie .chip {
+  flex: none; height: 34px; padding: 0 14px; border-radius: 17px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; background: var(--fill); color: var(--muted);
+  transition: background-color .2s, color .2s;
+}
+html.ui-storie .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+html.ui-storie .chip.fav[aria-pressed="true"] { background: var(--accent); color: #241600; }
+
+/* ---- griglia di copertine ---- */
+html.ui-storie main { padding: 6px 0 40px; }
+html.ui-storie .group-title { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin: 22px 0 12px; }
+html.ui-storie .group-title:first-child { margin-top: 8px; }
+html.ui-storie .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { html.ui-storie .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+@media (min-width: 1000px) { html.ui-storie .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1300px) { html.ui-storie .grid { grid-template-columns: repeat(5, 1fr); } }
+html.ui-storie .card {
+  position: relative; aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden;
+  background: var(--card); cursor: pointer; isolation: isolate;
+  transition: transform .2s var(--ease);
+  animation: pop .45s var(--ease) both;
+}
+@keyframes pop { from { opacity: 0; transform: scale(.96); } }
+html.ui-storie .card:active { transform: scale(.97); }
+html.ui-storie .card img.cover {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;
+  opacity: 0; transition: opacity .5s;
+}
+html.ui-storie .card.ready img.cover { opacity: 1; }
+html.ui-storie .card::after {     /* sfumatura per leggere il testo */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%);
+}
+html.ui-storie .card .body { position: absolute; left: 12px; right: 12px; bottom: 12px; }
+html.ui-storie .card h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+html.ui-storie .card p { margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,.72); }
+html.ui-storie .card .count {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.18);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+html.ui-storie .card .wx {
+  position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 4px;
+  font-size: 14px; font-weight: 700; padding: 4px 9px 4px 6px; border-radius: 999px;
+  background: rgba(0,0,0,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+html.ui-storie .card .wx:empty { display: none; }
+html.ui-storie .card .star {
+  position: absolute; top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; color: rgba(255,255,255,.85);
+  background: rgba(0,0,0,.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+html.ui-storie .star svg { width: 18px; height: 18px; }
+html.ui-storie .star[aria-pressed="true"] { color: var(--accent); }
+html.ui-storie .star[aria-pressed="true"] svg { fill: currentColor; }
+html.ui-storie .empty { color: var(--muted); text-align: center; padding: 60px 20px; line-height: 1.6; }
+html.ui-storie footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 0 calc(30px + env(safe-area-inset-bottom)); }
+html.ui-storie footer a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ======================================================================
+   Visualizzatore "storie"
+   ====================================================================== */
+html.ui-storie .story {
+  position: fixed; inset: 0; z-index: 50; background: #000; overflow: hidden;
+  display: none; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+html.ui-storie .story.open { display: block; animation: zoomin .28s var(--ease); }
+@keyframes zoomin { from { opacity: 0; transform: scale(.94); } }
+html.ui-storie .story .bg {
+  position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+  object-fit: cover; filter: blur(30px) brightness(.55) saturate(1.3);
+}
+html.ui-storie .story .photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  transition: opacity .25s;
+}
+html.ui-storie .story.cover .photo { object-fit: cover; }
+html.ui-storie .story .msg {
+  position: absolute; inset: 0; display: none; place-items: center; color: rgba(255,255,255,.7); font-size: 14px;
+}
+html.ui-storie .story.broken .msg { display: grid; }
+html.ui-storie .story.broken .photo { opacity: 0; }
+html.ui-storie .story .loader {
+  position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 3px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
+  animation: spin .8s linear infinite; display: none;
+}
+html.ui-storie .story.loading .loader { display: block; }
+html.ui-storie .st-top, html.ui-storie .st-bottom { position: absolute; left: 0; right: 0; z-index: 2; padding-left: 12px; padding-right: 12px; }
+html.ui-storie .st-top {
+  top: 0; padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 30px;
+  background: linear-gradient(rgba(0,0,0,.6), transparent);
+}
+html.ui-storie .bars { display: flex; gap: 4px; }
+html.ui-storie .bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
+html.ui-storie .bars span.done { background: #fff; }
+html.ui-storie .bars span.on { background: linear-gradient(90deg, #fff 50%, rgba(255,255,255,.3) 50%); background-size: 200% 100%; animation: fill .35s var(--ease) forwards; }
+@keyframes fill { from { background-position: 100% 0; } to { background-position: 0 0; } }
+html.ui-storie .st-head { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+html.ui-storie .st-head .t { flex: 1; min-width: 0; }
+html.ui-storie .st-head b { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-storie .st-head span { display: block; font-size: 12px; color: rgba(255,255,255,.7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-storie .glass {
+  background: rgba(255,255,255,.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+html.ui-storie .st-head .round { width: 38px; height: 38px; color: #fff; }
+html.ui-storie .st-bottom {
+  bottom: 0; padding-top: 50px; padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(0,0,0,.75));
+}
+html.ui-storie .st-cam { display: flex; align-items: center; gap: 10px; }
+html.ui-storie .st-cam b { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
+html.ui-storie .st-cam a { flex: none; font-size: 12px; text-decoration: none; padding: 6px 11px; border-radius: 999px; }
+html.ui-storie .st-note { color: #ffd60a; font-size: 12px; margin-top: 4px; }
+html.ui-storie .st-note:empty { display: none; }
+html.ui-storie .st-wx { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+html.ui-storie .st-wx::-webkit-scrollbar { display: none; }
+html.ui-storie .st-wx div { flex: none; padding: 7px 11px; border-radius: 14px; font-size: 13px; line-height: 1.25; }
+html.ui-storie .st-wx .lbl { font-size: 11px; color: rgba(255,255,255,.7); }
+html.ui-storie .st-wx .now b { font-size: 20px; }
+html.ui-storie .st-hint {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  padding: 14px 18px; border-radius: 16px; font-size: 13px; line-height: 1.6; text-align: center;
+  background: rgba(0,0,0,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  pointer-events: none; transition: opacity .4s;
+}
+html.ui-storie .st-hint.gone { opacity: 0; }
+@media (hover: hover) {
+  html.ui-storie .st-arrow {
+    position: absolute; top: 50%; z-index: 2; width: 48px; height: 48px; margin-top: -24px;
+    border-radius: 50%; display: grid; place-items: center; color: #fff;
+  }
+  html.ui-storie .st-arrow.l { left: 18px; } html.ui-storie .st-arrow.r { right: 18px; }
+}
+@media (hover: none) { html.ui-storie .st-arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { html.ui-storie *, html.ui-storie *::before, html.ui-storie *::after { animation: none !important; transition: none !important; } }
+
+/* ======================================================================
+   VISTA MAPPA
+   ====================================================================== */
+/* ======================================================================
+   Opzione 3 · "Mappa": mappa a tutto schermo con le temperature, pannello
+   a scomparsa dal basso (lista, ricerca, scheda località). Su desktop il
+   pannello diventa una colonna a sinistra.
+   ====================================================================== */
+html.ui-mappa {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --fill: #eef1f4;
+  --text: #121820;
+  --muted: #667085;
+  --hair: rgba(16,24,40,.1);
+  --accent: #0e7c66;          /* verde alpino */
+  --accent-soft: #e3f3ef;
+  --star: #f5a524;
+  --shadow: 0 8px 30px rgba(16,24,40,.14);
+  --pad: 16px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --top: calc(env(safe-area-inset-top) + 152px);  /* spazio occupato da ricerca + filtri */
+}
+html.ui-mappa * { box-sizing: border-box; }
+html.ui-mappa, html.ui-mappa body { margin: 0; height: 100%; }
+html.ui-mappa body {
+  background: var(--bg); color: var(--text); overflow: hidden;
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+html.ui-mappa button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+html.ui-mappa :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.ui-mappa svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- mappa ---- */
+html.ui-mappa #map { position: fixed; inset: 0; background: #e8ecef; }
+html.ui-mappa .leaflet-control-attribution { font-size: 10px; }
+html.ui-mappa .leaflet-tile-pane { filter: saturate(.55) brightness(1.08) contrast(.92); }  /* mappa più tenue, segnaposto in risalto */
+html.ui-mappa .leaflet-top { top: var(--top); }
+html.ui-mappa .pin {
+  transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); transition: transform .2s var(--ease);
+}
+html.ui-mappa .pin b {
+  display: flex; align-items: center; gap: 3px; white-space: nowrap;
+  background: var(--surface); color: var(--text); border-radius: 999px; padding: 3px 8px 3px 6px;
+  font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+html.ui-mappa .pin b i { font-style: normal; font-size: 14px; }
+html.ui-mappa .pin::after {
+  content: ""; width: 0; height: 0; margin-top: -1px;
+  border: 6px solid transparent; border-top-color: var(--surface); border-bottom: 0;
+}
+html.ui-mappa .pin.sel { transform: translate(-50%, -100%) scale(1.18); z-index: 1000; }
+html.ui-mappa .pin.sel b { background: var(--accent); color: #fff; }
+html.ui-mappa .pin.sel::after { border-top-color: var(--accent); }
+html.ui-mappa .pin.fav b::before { content: "★"; color: var(--star); font-size: 11px; }
+html.ui-mappa .pin.sel.fav b::before { color: #ffe08a; }
+html.ui-mappa .z-low .pin { transform: translate(-50%, -50%); }
+html.ui-mappa .z-low .pin b { width: 14px; height: 14px; padding: 0; font-size: 0; background: var(--accent); border: 2px solid #fff; }
+html.ui-mappa .z-low .pin b i, html.ui-mappa .z-low .pin b::before, html.ui-mappa .z-low .pin::after { display: none; }
+html.ui-mappa .z-low .pin.sel { transform: translate(-50%, -50%) scale(1.5); }
+
+/* ---- barra di ricerca flottante ---- */
+html.ui-mappa .top {
+  position: fixed; z-index: 40; left: 0; right: 0; top: 0;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px 0;
+  pointer-events: none;
+}
+html.ui-mappa .top > * { pointer-events: auto; }
+html.ui-mappa .top #ui-switch.ui-switch { background: var(--surface); box-shadow: var(--shadow); margin-bottom: 8px; }
+html.ui-mappa .top #ui-switch.ui-switch button[aria-pressed="true"] { background: var(--text); color: #fff; }
+html.ui-mappa .searchbox {
+  display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 6px 0 14px;
+  background: var(--surface); border-radius: 24px; box-shadow: var(--shadow); color: var(--muted);
+}
+html.ui-mappa .searchbox input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none;
+  font: inherit; font-size: 16px; color: var(--text);
+}
+html.ui-mappa .icon-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--text); }
+html.ui-mappa .icon-btn:active { background: var(--fill); }
+html.ui-mappa .icon-btn.on { color: var(--accent); background: var(--accent-soft); }
+html.ui-mappa .icon-btn.spin svg { animation: spin .7s var(--ease); }
+@keyframes spin { to { transform: rotate(360deg); } }
+html.ui-mappa .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 10px -12px 0; padding: 0 12px 6px; }
+html.ui-mappa .chips::-webkit-scrollbar { display: none; }
+html.ui-mappa .chip {
+  flex: none; height: 34px; padding: 0 14px; border-radius: 17px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; background: var(--surface); box-shadow: 0 2px 8px rgba(16,24,40,.12);
+}
+html.ui-mappa .chip[aria-pressed="true"] { background: var(--text); color: #fff; }
+
+/* ---- pannello inferiore ---- */
+html.ui-mappa .sheet {
+  position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+  height: var(--h, 46dvh); max-height: calc(100dvh - var(--top) + 40px);
+  background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: 0 -6px 30px rgba(16,24,40,.16);
+  display: flex; flex-direction: column;
+  transition: height .35s var(--ease);
+}
+html.ui-mappa .sheet.dragging { transition: none; }
+html.ui-mappa .grip { flex: none; height: 26px; display: grid; place-items: center; cursor: grab; touch-action: none; }
+html.ui-mappa .grip span { width: 40px; height: 5px; border-radius: 3px; background: #d0d5dd; }
+html.ui-mappa .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pad) calc(20px + env(safe-area-inset-bottom)); }
+
+html.ui-mappa .list-head { display: flex; align-items: baseline; gap: 8px; padding: 2px 0 8px; touch-action: none; }
+html.ui-mappa .list-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; flex: 1; }
+html.ui-mappa .list-head span { font-size: 13px; color: var(--muted); }
+html.ui-mappa .group { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 6px; }
+html.ui-mappa .row {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 8px 0; border-bottom: 1px solid var(--hair);
+}
+html.ui-mappa .row:active { background: var(--fill); }
+html.ui-mappa .row .th { width: 76px; height: 50px; border-radius: 10px; object-fit: cover; background: var(--fill); flex: none; }
+html.ui-mappa .row .meta { flex: 1; min-width: 0; }
+html.ui-mappa .row b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-mappa .row b .fav { color: var(--star); }
+html.ui-mappa .row .sub { display: block; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-mappa .row .wx { flex: none; text-align: right; font-size: 16px; font-weight: 700; }
+html.ui-mappa .row .wx small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+html.ui-mappa .empty { color: var(--muted); text-align: center; padding: 30px 10px; line-height: 1.6; }
+
+/* ---- scheda località ---- */
+html.ui-mappa .d-head { display: flex; align-items: flex-start; gap: 8px; padding-bottom: 10px; touch-action: none; }
+html.ui-mappa .d-head .t { flex: 1; min-width: 0; padding-top: 4px; }
+html.ui-mappa .d-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
+html.ui-mappa .d-head p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+html.ui-mappa .d-head .icon-btn { background: var(--fill); }
+html.ui-mappa .d-head .star.on { color: var(--star); background: #fff4dc; }
+html.ui-mappa .d-head .star.on svg { fill: currentColor; }
+html.ui-mappa .now {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+  background: var(--accent-soft); color: #0b4f41;
+}
+html.ui-mappa .now .ico { font-size: 34px; line-height: 1; }
+html.ui-mappa .now .t { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+html.ui-mappa .now .d { font-size: 13px; line-height: 1.4; }
+html.ui-mappa .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 16px; }
+html.ui-mappa .days div { text-align: center; padding: 8px 4px; border-radius: 12px; background: var(--fill); font-size: 13px; line-height: 1.3; }
+html.ui-mappa .days .dn { font-size: 11px; color: var(--muted); text-transform: capitalize; }
+html.ui-mappa .days .di { font-size: 20px; }
+html.ui-mappa .days .sn { font-size: 11px; color: #2563eb; }
+html.ui-mappa .cams { display: grid; gap: 12px; }
+@media (min-width: 560px) and (max-width: 899px) { html.ui-mappa .cams { grid-template-columns: 1fr 1fr; } }
+html.ui-mappa .cam { margin: 0; cursor: zoom-in; }
+html.ui-mappa .cam .ph {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--fill);
+}
+html.ui-mappa .cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
+html.ui-mappa .cam.ok img { opacity: 1; }
+html.ui-mappa .cam .err { position: absolute; inset: 0; display: none; place-items: center; color: var(--muted); font-size: 13px; }
+html.ui-mappa .cam.ko .err { display: grid; }
+html.ui-mappa .cam figcaption { display: flex; align-items: baseline; gap: 8px; padding: 6px 2px 0; font-size: 14px; }
+html.ui-mappa .cam figcaption b { flex: 1; min-width: 0; font-weight: 600; }
+html.ui-mappa .cam figcaption a { font-size: 12px; color: var(--muted); white-space: nowrap; }
+html.ui-mappa .cam .note { font-size: 12px; color: #b35900; padding: 2px 2px 0; }
+html.ui-mappa .credits { font-size: 11px; color: var(--muted); text-align: center; margin-top: 20px; }
+html.ui-mappa .credits a { color: inherit; }
+
+/* ---- desktop: pannello laterale ---- */
+@media (min-width: 900px) {
+  html.ui-mappa { --top: 0px; }
+  html.ui-mappa .top { right: auto; width: 420px; padding: 16px 16px 0; }
+  html.ui-mappa .sheet {
+    top: 0; right: auto; width: 420px; height: auto !important; max-height: none;
+    border-radius: 0; padding-top: 158px; box-shadow: 4px 0 24px rgba(16,24,40,.1);
+  }
+  html.ui-mappa .grip { display: none; }
+  html.ui-mappa .leaflet-top { top: 0; }
+  html.ui-mappa .chips { margin: 10px -16px 0; padding: 0 16px 6px; }
+  html.ui-mappa .chip { box-shadow: none; background: var(--fill); }
+}
+
+/* ---- visualizzatore ---- */
+html.ui-mappa .lb {
+  position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; display: none; flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); touch-action: none;
+}
+html.ui-mappa .lb.open { display: flex; animation: fade .2s; }
+@keyframes fade { from { opacity: 0; } }
+html.ui-mappa .lb-top { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+html.ui-mappa .lb-top .t { flex: 1; min-width: 0; }
+html.ui-mappa .lb-top b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-mappa .lb-top span { font-size: 12px; color: rgba(255,255,255,.6); }
+html.ui-mappa .lb .icon-btn { color: #fff; background: rgba(255,255,255,.14); }
+html.ui-mappa .lb-img { flex: 1; min-height: 0; display: grid; place-items: center; }
+html.ui-mappa .lb-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+html.ui-mappa .lb-bottom { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 16px; }
+html.ui-mappa .lb-bottom a { color: #9fe3d1; font-size: 13px; }
+html.ui-mappa .toast {
+  position: fixed; z-index: 70; left: 50%; bottom: calc(30px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+  background: var(--text); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: all .3s var(--ease);
+}
+html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { html.ui-mappa *, html.ui-mappa *::before, html.ui-mappa *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<!-- Il markup di ogni vista sta in un template: viene inserito solo quello della vista scelta. -->
+<template id="tpl-classica">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -283,6 +718,7 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
 
 <header class="top" id="top">
   <div class="wrap">
+    <div id="ui-switch" style="margin-top: 10px"></div>
     <div class="bar">
       <div class="brand">
         <h1>Webcam</h1>
@@ -317,773 +753,127 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
   </div>
 </div>
 
+</template>
+
+<template id="tpl-storie">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+
+<div class="wrap">
+  <div id="ui-switch" style="margin-top: calc(12px + env(safe-area-inset-top))"></div>
+  <header class="hero">
+    <h1>Webcam<small id="summary">&nbsp;</small></h1>
+    <button class="round" id="refresh" aria-label="Aggiorna" title="Aggiorna (R)"><svg class="i"><use href="#i-refresh"/></svg></button>
+  </header>
+  <div class="tools">
+    <label class="search">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Cerca località o webcam" autocomplete="off">
+    </label>
+    <nav class="chips" id="chips" aria-label="Filtri"></nav>
+  </div>
+  <main id="main"></main>
+  <footer>
+    Immagini delle rispettive sorgenti · Meteo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+  </footer>
+</div>
+
+<div class="story" id="story" role="dialog" aria-modal="true" aria-label="Webcam a schermo intero">
+  <img class="bg" id="st-bg" alt="" referrerpolicy="no-referrer">
+  <img class="photo" id="st-img" alt="" referrerpolicy="no-referrer">
+  <div class="msg">Immagine non disponibile</div>
+  <div class="loader"></div>
+  <div class="st-top">
+    <div class="bars" id="st-bars"></div>
+    <div class="st-head">
+      <div class="t"><b id="st-name"></b><span id="st-sub"></span></div>
+      <button class="round glass star" id="st-star" aria-label="Preferito"><svg class="i"><use href="#i-star"/></svg></button>
+      <button class="round glass" id="st-fit" aria-label="Riempi lo schermo" title="Adatta / riempi"><svg class="i"><use href="#i-expand"/></svg></button>
+      <button class="round glass" id="st-close" aria-label="Chiudi"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <button class="st-arrow l glass" id="st-prev" aria-label="Precedente"><svg class="i"><use href="#i-left"/></svg></button>
+  <button class="st-arrow r glass" id="st-next" aria-label="Successiva"><svg class="i"><use href="#i-right"/></svg></button>
+  <div class="st-bottom">
+    <div class="st-cam"><b id="st-title"></b><a class="glass" id="st-src" target="_blank" rel="noopener"></a></div>
+    <div class="st-note" id="st-note"></div>
+    <div class="st-wx" id="st-wx"></div>
+  </div>
+  <div class="st-hint gone" id="st-hint">Tocca a destra o a sinistra per cambiare webcam<br>Scorri di lato per cambiare località · giù per chiudere</div>
+</div>
+
+</template>
+
+<template id="tpl-mappa">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+
+<div id="map" aria-label="Mappa delle webcam"></div>
+
+<div class="top">
+  <div id="ui-switch"></div>
+  <label class="searchbox">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Cerca una località o una webcam" autocomplete="off">
+    <button class="icon-btn" id="locate" aria-label="Ordina per distanza da me" title="Vicino a me"><svg class="i"><use href="#i-locate"/></svg></button>
+    <button class="icon-btn" id="refresh" aria-label="Aggiorna" title="Aggiorna (R)"><svg class="i"><use href="#i-refresh"/></svg></button>
+  </label>
+  <nav class="chips" id="chips" aria-label="Filtri"></nav>
+</div>
+
+<section class="sheet" id="sheet" aria-label="Elenco località">
+  <div class="grip" id="grip"><span></span></div>
+  <div class="sheet-body" id="body"></div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Webcam a schermo intero">
+  <div class="lb-top">
+    <div class="t"><b id="lb-title"></b><span id="lb-count"></span></div>
+    <button class="icon-btn" id="lb-close" aria-label="Chiudi"><svg class="i"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lb-img" id="lb-area"><img id="lb-img" alt="" referrerpolicy="no-referrer"></div>
+  <div class="lb-bottom">
+    <button class="icon-btn" id="lb-prev" aria-label="Precedente"><svg class="i"><use href="#i-left"/></svg></button>
+    <a id="lb-src" target="_blank" rel="noopener"></a>
+    <button class="icon-btn" id="lb-next" aria-label="Successiva"><svg class="i"><use href="#i-right"/></svg></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+</template>
+
+<script src="data/webcams.js"></script>
 <script>
-// ---------------------------------------------------------------------------
-// Configurazione sorgenti. Per aggiungere una webcam basta aggiungere una voce.
-// ---------------------------------------------------------------------------
-const LOCATIONS = [
-  {
-    id: 'vittoria',
-    region: 'Emilia-Romagna',
-    name: 'Lago Santo Modenese',
-    sub: 'Rifugio Vittoria · Pievepelago (MO)',
-    alt: 1501, lat: 44.1336, lon: 10.5808,
-    cams: [
-      { title: 'Lago dal rifugio',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/05/image/lago-santo-rifugio-vittoria.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/05/lago-santo-rifugio-vittoria/' },
-      { title: 'Lago Santo',
-        img: 'https://www.xposta.it/parco/lagosanto/datiwebcam/lagosanto.jpg',
-        source: 'Rifugio Vittoria',
-        link: 'https://rifugiovittoria.it/weather-station-with-webcam/',
-        note: 'Aggiornamento irregolare' },
-      { title: 'Monte Giovo',
-        img: 'https://www.xposta.it/parco/lagosanto/datiwebcam/giovo1.jpg',
-        source: 'Rifugio Vittoria',
-        link: 'https://rifugiovittoria.it/weather-station-with-webcam/',
-        note: 'Aggiornamento irregolare' },
-    ],
-  },
-  {
-    id: 'mariotti',
-    region: 'Emilia-Romagna',
-    name: 'Lago Santo Parmense',
-    sub: 'Rifugio Mariotti · Corniglio (PR)',
-    alt: 1507, lat: 44.4031, lon: 10.0097,
-    cams: [
-      { title: 'Vista sul lago',
-        img: 'https://webcam.weather.it/caiparma/lago/current/webcam.php',
-        source: 'CAI Parma',
-        link: 'https://www.caiparma.it/link-rapidi/meteo-e-webcam/content/webcam' },
-      { title: 'Rifugio e riva',
-        img: 'https://webcam.weather.it/caiparma/rifugio/current/webcam.php',
-        source: 'CAI Parma',
-        link: 'https://www.rifugiomariotti.it/meteo-webcam-lago-santo' },
-      { title: 'Lagdei (sotto il lago)',
-        img: 'https://webcam.weather.it/lagdei/webcam.php',
-        source: 'Weather.it',
-        link: 'https://www.firenzemeteo.net/webcam/appennino/' },
-    ],
-  },
-  {
-    id: 'pratospilla',
-    region: 'Emilia-Romagna',
-    name: 'Prato Spilla',
-    sub: 'Stazione sciistica · Monchio delle Corti (PR)',
-    alt: 1350, lat: 44.361, lon: 10.111,
-    cams: [
-      { title: 'Partenza impianti',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1793896762/original.jpg',
-        source: 'Windy',
-        link: 'https://www.windy.com/webcams/1793896762' },
-    ],
-  },
-  {
-    id: 'cerreto',
-    region: 'Emilia-Romagna',
-    name: 'Cerreto Laghi',
-    sub: 'Passo del Cerreto e Pradarena · Ventasso (RE)',
-    alt: 1335, lat: 44.2967, lon: 10.2283,
-    cams: [
-      { title: 'Cerreto Laghi',
-        img: 'https://www.reggioemiliameteo.it/webcam/cerretolaghi/cerretolaghi.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-cerreto-laghi.php' },
-      { title: 'Sorgenti del Secchia',
-        img: 'https://www.reggioemiliameteo.it/webcam/sorgentisecchia/sorgentisecchia.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-sorgenti-secchia.php' },
-      { title: 'Passo di Pradarena',
-        img: 'https://www.reggioemiliameteo.it/webcam/passo-pradarena/passo-pradarena.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-passo-pradarena.php' },
-      { title: 'Passo del Cerreto · Monte La Nuda',
-        img: 'https://www.reggioemiliameteo.it/webcam/valleinferno/valleinferno.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-valle-inferno.php' },
-    ],
-  },
-  {
-    id: 'calamone',
-    region: 'Emilia-Romagna',
-    name: 'Lago Calamone',
-    sub: 'Monte Ventasso · Ventasso (RE)',
-    alt: 1391, lat: 44.3225, lon: 10.3575,
-    cams: [
-      { title: 'Lago e Monte Ventasso',
-        img: 'https://www.reggioemiliameteo.it/webcam/lago-calamone/lago-calamone.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-lago-calamone.php' },
-      { title: 'Ventasso Laghi (piste)',
-        img: 'https://www.reggioemiliameteo.it/webcam/ventasso/ventasso.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-ventasso.php' },
-      { title: 'Busana',
-        img: 'https://www.campinglefonti.com/wp-content/uploads/webcam/webcam/image.jpg',
-        source: 'Camping Le Fonti',
-        link: 'https://www.campinglefonti.com/' },
-    ],
-  },
-  {
-    id: 'cusna',
-    region: 'Emilia-Romagna',
-    name: 'Monte Cusna',
-    sub: 'Febbio, Rifugio Battisti, Monteorsaro · Villa Minozzo (RE)',
-    alt: 1200, lat: 44.3000, lon: 10.4300,
-    cams: [
-      { title: 'Monte Cusna',
-        img: 'https://www.reggioemiliameteo.it/webcam/cusna/cusna.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-cusna.php' },
-      { title: 'Febbio',
-        img: 'https://www.reggioemiliameteo.it/webcam/febbio/febbio.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-febbio.php' },
-      { title: 'Rifugio Battisti · nord-ovest',
-        img: 'https://www.reggioemiliameteo.it/webcam/rifugiobattisti-nw/rifugiobattisti-nw.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-rifugio-battisti-nord.php' },
-      { title: 'Rifugio Battisti · sud-ovest',
-        img: 'https://www.reggioemiliameteo.it/webcam/rifugiobattisti-sw/rifugiobattisti-sw.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-rifugio-battisti-sud.php' },
-      { title: 'Rifugio Monteorsaro',
-        img: 'https://www.reggioemiliameteo.it/webcam/rifugio-monte-orsaro/rifugio-monte-orsaro.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-rifugio-monte-orsaro.php' },
-    ],
-  },
-  {
-    id: 'bismantova',
-    region: 'Emilia-Romagna',
-    name: 'Pietra di Bismantova',
-    sub: 'Castelnovo ne\' Monti (RE)',
-    alt: 1041, lat: 44.4214, lon: 10.4089,
-    cams: [
-      { title: 'Pietra di Bismantova',
-        img: 'https://www.reggioemiliameteo.it/webcam/bismantova/pietra.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/webcam-pietra-bismantova.php' },
-      { title: 'Toano · panorama sul crinale',
-        img: 'https://www.reggioemiliameteo.it/webcam/toano/toano.jpg',
-        source: 'ReggioEmiliaMeteo',
-        link: 'https://www.reggioemiliameteo.it/' },
-    ],
-  },
-  {
-    id: 'pellegrino',
-    region: 'Emilia-Romagna',
-    name: 'San Pellegrino in Alpe',
-    sub: 'Crinale tosco-emiliano · Frassinoro (MO) / Castiglione di Garf. (LU)',
-    alt: 1525, lat: 44.1833, lon: 10.4600,
-    cams: [
-      { title: 'San Pellegrino in Alpe',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/06/image/san-pellegrino-in-alpe.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/06/san-pellegrino-in-alpe/' },
-      { title: 'Piandelagotti',
-        img: 'https://www.sisteck.com/webcam/webcam_piandelagotti.jpg',
-        source: 'Sisteck',
-        link: 'https://www.firenzemeteo.net/webcam/appennino/' },
-    ],
-  },
-  {
-    id: 'bobbio',
-    region: 'Emilia-Romagna',
-    name: 'Bobbio e Monte Penice',
-    sub: 'Val Trebbia · Bobbio (PC)',
-    alt: 272, lat: 44.7708, lon: 9.3864,
-    cams: [
-      { title: 'Bobbio',
-        img: 'https://webcam.pc.it/webcam/bobbio.jpg',
-        source: 'webcam.pc.it',
-        link: 'https://www.piacenza24.eu/webcam-piacenza/' },
-      { title: 'Vetta del Monte Penice (1460 m)',
-        img: 'https://www.landcheck.it/webcam/penice/penice.jpg',
-        source: 'Landcheck',
-        link: 'https://www.ilmeteo.it/webcam/Bobbio' },
-      { title: 'Cerignale (alta Val Trebbia)',
-        img: 'https://webcam.pc.it/webcam/cerignale.jpg',
-        source: 'webcam.pc.it',
-        link: 'https://www.piacenza24.eu/webcam-piacenza/' },
-    ],
-  },
-  {
-    id: 'cosola',
-    region: 'Emilia-Romagna',
-    name: 'Capanne di Cosola',
-    sub: 'Valico ai piedi del Monte Lesima tra Val Borbera, Val Boreca e Val Curone · Cabella Ligure (AL)',
-    alt: 1493, lat: 44.6727, lon: 9.2014,
-    cams: [
-      { title: 'Capanne di Cosola · vista sulle valli',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1430050837/original.jpg',
-        source: 'Windy',
-        link: 'https://www.windy.com/webcams/1430050837' },
-    ],
-  },
-  {
-    id: 'abetone',
-    region: 'Toscana',
-    name: 'Abetone',
-    sub: 'Montagna Pistoiese · Abetone Cutigliano (PT)',
-    alt: 1388, lat: 44.1453, lon: 10.6633,
-    cams: [
-      { title: 'Abetone',
-        img: 'https://paesaggidigitali.it/webcam/abetone.jpg',
-        source: 'Paesaggi Digitali',
-        link: 'https://paesaggidigitali.it/' },
-      { title: 'Abetone (altra vista)',
-        img: 'https://paesaggidigitali.it/webcam/abetone-bv.jpg',
-        source: 'Paesaggi Digitali',
-        link: 'https://paesaggidigitali.it/' },
-      { title: 'Val di Luce',
-        img: 'https://paesaggidigitali.it/webcam/valdiluce.jpg',
-        source: 'Paesaggi Digitali',
-        link: 'https://paesaggidigitali.it/' },
-      { title: 'Piazzale Abetone',
-        img: 'https://www.meteosestola.it/abetone/abetone.jpg',
-        source: 'Meteo Sestola',
-        link: 'https://www.meteosestola.it/' },
-      { title: 'Rifugio del Montanaro (Maresca)',
-        img: 'https://www.caimaresca.it/webcam/webcam_rifugio_montanaro.jpg',
-        source: 'CAI Maresca',
-        link: 'https://www.caimaresca.it/' },
-      { title: 'Val di Luce · Rifugio Le Terrazze (1650 m)',
-        img: 'https://www.abetonemeteo.it/webcam3/valdiluce.jpg',
-        source: 'AbetoneMeteo',
-        link: 'https://www.abetonemeteo.it/' },
-      { title: 'Val di Luce · partenza impianti',
-        img: 'https://www.abetonemeteo.it/webcam2/valdiluce.jpg',
-        source: 'AbetoneMeteo',
-        link: 'https://www.abetonemeteo.it/' },
-    ],
-  },
-  {
-    id: 'doganaccia',
-    region: 'Toscana',
-    name: 'Doganaccia',
-    sub: 'Montagna Pistoiese · Cutigliano, Abetone Cutigliano (PT)',
-    alt: 1540, lat: 44.118, lon: 10.736,
-    cams: [
-      { title: 'Seggiovia',
-        img: 'https://embed.skylinewebcams.com/img/1427.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/toscana/pistoia/doganaccia-seggiovia.html' },
-      { title: 'Rifugio e piazzale',
-        img: 'https://embed.skylinewebcams.com/img/2686.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/toscana/pistoia/doganaccia-pistoia.html' },
-    ],
-  },
-  {
-    id: 'muraglione',
-    region: 'Toscana',
-    name: 'Muraglione e Passo della Colla',
-    sub: 'Valichi tra Mugello e Romagna · San Godenzo e Borgo San Lorenzo (FI)',
-    alt: 907, lat: 43.933, lon: 11.655,
-    cams: [
-      { title: 'Passo del Muraglione',
-        img: 'https://meteo-pedemontanaforlivese.it/webcam/muraglione/passo-muraglione.jpg',
-        source: 'Meteo Pedemontana Forlivese',
-        link: 'https://www.meteo-pedemontanaforlivese.it/' },
-      { title: 'Passo della Colla (913 m)',
-        img: 'https://meteo-pedemontanaforlivese.it/webcam/passocolla.jpg',
-        source: 'Meteo Pedemontana Forlivese',
-        link: 'https://www.meteo-pedemontanaforlivese.it/' },
-    ],
-  },
-  {
-    id: 'cimone',
-    region: 'Emilia-Romagna',
-    name: 'Monte Cimone',
-    sub: 'Vetta più alta dell\'Appennino settentrionale · Sestola / Fanano (MO)',
-    alt: 2165, lat: 44.1936, lon: 10.7008,
-    cams: [
-      { title: 'Vetta del Cimone',
-        img: 'https://cimone.isac.cnr.it/sites/cimone/files/webcam/webcam.jpg',
-        source: 'CNR-ISAC Osservatorio',
-        link: 'https://cimone.isac.cnr.it/' },
-      { title: 'Doccia del Cimone',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/09/image/doccia-del-cimone.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/09/doccia-del-cimone/' },
-      { title: 'Pian del Falco (Sestola)',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/07/image/pian-del-falco.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/07/pian-del-falco/' },
-      { title: 'Arrivo funivia · piste',
-        img: 'https://www.cimonesci.it/cams/funivia.jpg',
-        source: 'Cimone Sci',
-        link: 'https://www.cimonesci.it/' },
-      { title: 'Passo del Barigazzo (Lama Mocogno)',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/04/image/barigazzo-la-sorgente.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/04/barigazzo-la-sorgente/' },
-    ],
-  },
-  {
-    id: 'frignano',
-    region: 'Emilia-Romagna',
-    name: 'Alto Frignano',
-    sub: 'Verso il Corno alle Scale · Fanano (MO)',
-    alt: 1300, lat: 44.1500, lon: 10.7900,
-    cams: [
-      { title: 'Croce Arcana · crinale verso il Corno alle Scale',
-        img: 'https://www.meteosestola.it/crocearcana.jpg',
-        source: 'Meteo Sestola',
-        link: 'https://www.meteosestola.it/' },
-      { title: 'Rifugio Le Polle',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/10/image/rifugio-le-polle.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/10/rifugio-le-polle/' },
-      { title: 'Capanno Tassoni',
-        img: 'https://www.meteosestola.it/capanno-tassoni.jpg',
-        source: 'Meteo Sestola',
-        link: 'https://www.meteosestola.it/' },
-      { title: 'Fanano · piazza',
-        img: 'https://www.meteosestola.it/fanano/fanano.jpg',
-        source: 'Meteo Sestola',
-        link: 'https://www.meteosestola.it/' },
-      { title: 'Canevare di Fanano',
-        img: 'https://www.agriturismodelcimone.it/meteo/cam2.jpg',
-        source: 'Agriturismo del Cimone',
-        link: 'https://www.agriturismodelcimone.it/' },
-    ],
-  },
-  {
-    id: 'ridracoli',
-    region: 'Emilia-Romagna',
-    name: 'Diga di Ridracoli',
-    sub: 'Lago di Ridracoli · Foreste Casentinesi · Bagno di Romagna / Santa Sofia (FC)',
-    alt: 557, lat: 43.8890, lon: 11.8370,
-    cams: [
-      { title: 'Lago e coronamento della diga',
-        img: 'https://www.romagnacque.it/datidiretta/diga04.jpg',
-        source: 'Romagna Acque',
-        link: 'https://www.ridracoli.it/webcam-ridracoli/' },
-      { title: 'Paramento della diga (tracimazione)',
-        img: 'https://www.romagnacque.it/datidiretta/diga03.jpg',
-        source: 'Romagna Acque',
-        link: 'https://www.ridracoli.it/webcam-ridracoli/' },
-    ],
-  },
-  {
-    id: 'fumaiolo',
-    region: 'Emilia-Romagna',
-    name: 'Monte Fumaiolo',
-    sub: 'Sorgenti del Tevere · Balze di Verghereto (FC)',
-    alt: 1104, lat: 43.79, lon: 12.07,
-    cams: [
-      { title: 'Balze di Verghereto · verso il Fumaiolo',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1646037537/original.jpg',
-        source: 'Meteo Forlì-Cesena via Windy',
-        link: 'https://www.windy.com/webcams/1646037537' },
-      { title: 'Monte Fumaiolo · nord-est',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1648642668/original.jpg',
-        source: 'montefumaiolo.net via Windy',
-        link: 'https://www.windy.com/webcams/1648642668' },
-      { title: 'Verghereto · paese',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1582448417/original.jpg',
-        source: 'Windy',
-        link: 'https://www.windy.com/webcams/1582448417' },
-    ],
-  },
-  {
-    id: 'vallombrosa',
-    region: 'Toscana',
-    name: 'Vallombrosa e Pratomagno',
-    sub: 'Monte Secchieta · Reggello (FI)',
-    alt: 1449, lat: 43.7228, lon: 11.6017,
-    cams: [
-      { title: 'Rifugio Secchieta (sopra Vallombrosa)',
-        img: 'https://www.firenzemeteo.it/webcam/appennino/toscana/img/webcam-rifugio-secchieta.webp',
-        source: 'Firenze Meteo',
-        link: 'https://www.firenzemeteo.it/webcam/appennino/toscana/webcam-monte-secchieta.php' },
-      { title: 'Pratomagno',
-        img: 'https://www.firenzemeteo.it/webcam/appennino/toscana/img/webcam-pratomagno.webp',
-        source: 'Firenze Meteo',
-        link: 'https://www.firenzemeteo.it/webcam/appennino/toscana/webcam-pratomagno.php' },
-      { title: 'Il Rifugio di Secchieta',
-        img: 'https://www.meteobibbiena.it/api/webcam/secchieta/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Pratomagno · Ristorante Da Giocondo',
-        img: 'https://www.meteobibbiena.it/api/webcam/giocondo/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Passo della Consuma',
-        img: 'https://www.firenzemeteo.it/webcam/appennino/toscana/img/webcam-passo-della-consuma.webp',
-        source: 'Firenze Meteo',
-        link: 'https://www.firenzemeteo.it/webcam/appennino/toscana/webcam-passo-della-consuma.php' },
-    ],
-  },
-  {
-    id: 'camaldoli',
-    region: 'Toscana',
-    name: 'Camaldoli e Badia Prataglia',
-    sub: 'Foreste Casentinesi · Poppi (AR) · nessuna webcam a Camaldoli, queste sono le più vicine',
-    alt: 1000, lat: 43.7958, lon: 11.8197,
-    cams: [
-      { title: 'Badia Prataglia · Il Capanno',
-        img: 'https://www.meteobibbiena.it/api/webcam/badia-capanno/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Badia Prataglia · Tagliata',
-        img: 'https://www.meteobibbiena.it/api/webcam/badia-tagliata/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Pratovecchio · Monte alle Case',
-        img: 'https://www.meteobibbiena.it/api/webcam/pratovecchio/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Papiano Alto (Stia)',
-        img: 'https://www.meteobibbiena.it/api/webcam/papiano/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-    ],
-  },
-  {
-    id: 'verna',
-    region: 'Toscana',
-    name: 'La Verna',
-    sub: 'Santuario francescano · Chiusi della Verna (AR)',
-    alt: 1128, lat: 43.7069, lon: 11.9314,
-    cams: [
-      { title: 'Santuario della Verna',
-        img: 'https://www.meteobibbiena.it/api/webcam/verna/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-    ],
-  },
-  {
-    id: 'calla',
-    region: 'Toscana',
-    name: 'Passo della Calla',
-    sub: 'Foreste Casentinesi · Stia (AR) / Santa Sofia (FC)',
-    alt: 1296, lat: 43.8647, lon: 11.7142,
-    cams: [
-      { title: 'Passo della Calla',
-        img: 'https://meteo-pedemontanaforlivese.it/webcam/passo-calla.jpg',
-        source: 'Meteo Pedemontana Forlivese',
-        link: 'https://www.meteobibbiena.it/stazione-meteo-e-webcam-passo-della-calla/' },
-      { title: 'Chalet Burraia (vicino al passo)',
-        img: 'https://meteo-pedemontanaforlivese.it/webcam/burraia.jpg',
-        source: 'Meteo Pedemontana Forlivese',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Monte Falco · arrivo skilift',
-        img: 'https://www.meteobibbiena.it/api/webcam/falco-skilift/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Monte Falco · Rifugio La Capanna',
-        img: 'https://www.meteobibbiena.it/api/webcam/falco-capanna/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Campigna · Monte Falco snowpark',
-        img: 'https://www.meteoproject.it/ftp/webcam/montefalco1/snowpark.jpg',
-        source: 'Meteo Pedemontana Forlivese',
-        link: 'https://www.meteo-pedemontanaforlivese.it/' },
-    ],
-  },
-  {
-    id: 'casentino',
-    region: 'Toscana',
-    name: 'Valle del Casentino',
-    sub: 'Soci, Poppi e Raggiolo (AR) · fondovalle e versante del Pratomagno',
-    alt: 420, lat: 43.7253, lon: 11.7648,
-    cams: [
-      { title: 'Soci · verso sud-est',
-        img: 'https://www.meteobibbiena.it/api/webcam/soci/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
-      { title: 'Poppi · Liceo Galilei',
-        img: 'https://www.meteobibbiena.it/api/webcam/poppi/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/',
-        note: 'Aggiornamento irregolare (ferma dal 21/10/2026)' },
-      { title: 'Raggiolo · centro storico (610 m)',
-        img: 'https://www.meteobibbiena.it/api/webcam/raggiolo/image',
-        source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/',
-        note: 'Aggiornamento irregolare (ferma dal 20/10/2026)' },
-    ],
-  },
-  {
-    id: 'castelluccio',
-    region: 'Umbria',
-    name: 'Castelluccio di Norcia',
-    sub: 'Pian Grande e Monte Vettore · Norcia (PG) · Parco dei Monti Sibillini',
-    alt: 1452, lat: 42.8286, lon: 13.2061,
-    cams: [
-      { title: 'Paese e Monte Vettore',
-        img: 'https://api.scenaridigitali.com/media/castelluccio/image.jpg',
-        source: 'Scenari Digitali',
-        link: 'https://www.firenzemeteo.net/webcam/castelluccio/',
-        note: 'Ferma dal 10/04/2026' },
-      { title: 'Castelluccio 3 · Pian Grande e Vettore',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1646395099/original.jpg',
-        source: 'Tecnoadsl via Windy',
-        link: 'https://www.windy.com/webcams/1646395099',
-        note: 'Ferma dal 31/08/2026' },
-      { title: 'Castelluccio 1 · piazza del paese',
-        img: 'https://imgproxy.windy.com/_/full/plain/current/1646395320/original.jpg',
-        source: 'Tecnoadsl via Windy',
-        link: 'https://www.windy.com/webcams/1646395320',
-        note: 'Aggiornamento irregolare' },
-    ],
-  },
-  {
-    id: 'antorno',
-    region: 'Veneto',
-    name: 'Misurina e Lago di Antorno',
-    sub: 'Auronzo di Cadore (BL)',
-    alt: 1866, lat: 46.5961, lon: 12.2527,
-    cams: [
-      { title: 'Tre Cime di Lavaredo',
-        img: 'https://embed.skylinewebcams.com/img/1361.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/misurina-le-tre-cime-di-lavaredo.html' },
-      { title: 'Cadini di Misurina',
-        img: 'https://embed.skylinewebcams.com/img/1482.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/auronzo-di-cadore-lago-antorno.html' },
-      { title: 'Col de Varda (sopra Misurina)',
-        img: 'https://embed.skylinewebcams.com/img/3021.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/col-de-varda-misurina.html' },
-    ],
-  },
-  {
-    id: 'cortina',
-    region: 'Veneto',
-    name: 'Cortina d\'Ampezzo',
-    sub: 'Conca ampezzana e Cinque Torri · Cortina d\'Ampezzo (BL)',
-    alt: 1224, lat: 46.5405, lon: 12.1357,
-    cams: [
-      { title: 'Panorama di Cortina',
-        img: 'https://embed.skylinewebcams.com/img/6112.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/dolomiti-cortina-d-ampezzo.html' },
-      { title: 'Cinque Torri',
-        img: 'https://embed.skylinewebcams.com/img/889.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/cortina-d-ampezzo.html' },
-    ],
-  },
-  {
-    id: 'alleghe',
-    region: 'Veneto',
-    name: 'Lago di Alleghe',
-    sub: 'Monte Civetta · Alleghe (BL)',
-    alt: 979, lat: 46.4064, lon: 12.0206,
-    cams: [
-      { title: 'Lago di Alleghe e Civetta',
-        img: 'https://embed.skylinewebcams.com/img/4637.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/lago-di-alleghe-monte-civetta.html' },
-    ],
-  },
-  {
-    id: 'arabba',
-    region: 'Veneto',
-    name: 'Arabba e Marmolada',
-    sub: 'Passo Pordoi e Sella Ronda · Livinallongo (BL)',
-    alt: 1602, lat: 46.4972, lon: 11.8744,
-    cams: [
-      { title: 'Arabba e Gruppo del Sella',
-        img: 'https://embed.skylinewebcams.com/img/1084.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/arabba-dolomiti.html' },
-      { title: 'Marmolada',
-        img: 'https://embed.skylinewebcams.com/img/683.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/marmolada-dolomiti.html' },
-      { title: 'Passo Pordoi',
-        img: 'https://embed.skylinewebcams.com/img/663.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/veneto/belluno/passo-pordoi.html' },
-    ],
-  },
-  {
-    id: 'braies',
-    region: 'Trentino-Alto Adige',
-    name: 'Braies',
-    sub: 'Valle di Braies · Braies (BZ) · nessuna webcam pubblica sul lago',
-    alt: 1496, lat: 46.6945, lon: 12.0853,
-    cams: [
-      { title: 'Valle di Braies (Hotel Trenker)',
-        img: 'https://webcam.trenker.it/webcam1/cam1.jpg',
-        source: 'Hotel Trenker',
-        link: 'https://www.altapusteria.com/area-vacanze/webcam/braies-dolomiti/',
-        note: 'Vista sulla valle, non sul lago' },
-    ],
-  },
-  {
-    id: 'pusteria',
-    region: 'Trentino-Alto Adige',
-    name: 'Tre Cime e Alta Pusteria',
-    sub: 'Dobbiaco, Landro e Sesto (BZ) · versante nord delle Tre Cime, vicino a Braies',
-    alt: 1310, lat: 46.6990, lon: 12.3570,
-    cams: [
-      { title: 'Vista Tre Cime (Landro, Dobbiaco)',
-        img: 'https://www.foto-webcam.eu/webcam/dreizinnenblick/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/dreizinnenblick/' },
-      { title: 'Dolomiti di Sesto · Val Fiscalina',
-        img: 'https://embed.skylinewebcams.com/img/6223.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/trentino-alto-adige/bolzano/dolomiti-di-sesto.html' },
-      { title: 'Sesto · Meridiana di Sesto',
-        img: 'https://www.foto-webcam.eu/webcam/sexten-sued/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/sexten-sued/' },
-      { title: 'Dobbiaco · vista da Monte Rota',
-        img: 'https://www.foto-webcam.eu/webcam/toblach/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/toblach/' },
-    ],
-  },
-  {
-    id: 'altabadia',
-    region: 'Trentino-Alto Adige',
-    name: 'Alta Badia',
-    sub: 'Corvara, Colfosco e San Cassiano (BZ)',
-    alt: 1550, lat: 46.5500, lon: 11.8730,
-    cams: [
-      { title: 'San Cassiano · La Villa',
-        img: 'https://www.foto-webcam.eu/webcam/st-kassian/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/st-kassian/' },
-      { title: 'Corvara',
-        img: 'https://embed.skylinewebcams.com/img/379.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/trentino-alto-adige/bolzano/corvara-in-badia-dolomiti.html' },
-      { title: 'Colfosco',
-        img: 'https://embed.skylinewebcams.com/img/4620.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/trentino-alto-adige/bolzano/colfosco-dolomiti.html' },
-    ],
-  },
-  {
-    id: 'funes',
-    region: 'Trentino-Alto Adige',
-    name: 'Val di Funes',
-    sub: 'Santa Maddalena e le Odle · Funes (BZ)',
-    alt: 1340, lat: 46.6434, lon: 11.6842,
-    cams: [
-      { title: 'Val di Funes · Gruppo delle Odle',
-        img: 'https://webcam.toeglhof.com/current_medium.jpg',
-        source: 'Töglhof',
-        link: 'https://toeglhof.com/it/webcam.html' },
-      { title: 'Odle (zoom)',
-        img: 'https://webcam.toeglhof.com/current_medium_zoom.jpg',
-        source: 'Töglhof',
-        link: 'https://toeglhof.com/it/webcam.html' },
-    ],
-  },
-  {
-    id: 'gardena',
-    region: 'Trentino-Alto Adige',
-    name: 'Val Gardena e Alpe di Siusi',
-    sub: 'Selva, Santa Cristina, Sciliar (BZ)',
-    alt: 1550, lat: 46.556, lon: 11.716,
-    cams: [
-      { title: 'Alpe di Siusi · verso lo Sciliar',
-        img: 'https://www.foto-webcam.eu/webcam/zallinger/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/zallinger/' },
-      { title: 'Santa Cristina',
-        img: 'https://www.foto-webcam.eu/webcam/st-christina/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/st-christina/' },
-      { title: 'Selva · Gruppo del Sella',
-        img: 'https://embed.skylinewebcams.com/img/1365.jpg',
-        source: 'SkylineWebcams (live ↗)',
-        link: 'https://www.skylinewebcams.com/it/webcam/italia/trentino-alto-adige/bolzano/selva-di-val-gardena-gruppo-sella.html' },
-    ],
-  },
-  {
-    id: 'bolzano',
-    region: 'Trentino-Alto Adige',
-    name: 'Bolzano e Renon',
-    sub: 'Conca di Bolzano, altopiano del Renon e Val d\'Ega (BZ) · meteo riferito alla città',
-    alt: 262, lat: 46.4983, lon: 11.3548,
-    cams: [
-      { title: 'Monte Macaion (1866 m) · su Bolzano verso le Dolomiti',
-        img: 'https://www.foto-webcam.eu/webcam/gantkofel/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/gantkofel/' },
-      { title: 'Renon · Gasthof Plörr (1420 m)',
-        img: 'https://www.foto-webcam.eu/webcam/ritten/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/ritten/' },
-      { title: 'Corno del Renon (2260 m) · verso Gardena e Sella',
-        img: 'https://www.foto-webcam.eu/webcam/rittnerhorn/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/rittnerhorn/' },
-      { title: 'San Valentino in Campo · Osservatorio Max Valier',
-        img: 'https://www.foto-webcam.eu/webcam/gummer/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/gummer/' },
-    ],
-  },
-  {
-    id: 'oltradige',
-    region: 'Trentino-Alto Adige',
-    name: 'Oltradige',
-    sub: 'Appiano, Cornaiano e San Paolo · ai piedi della Mendola (BZ)',
-    alt: 420, lat: 46.4560, lon: 11.2590,
-    cams: [
-      { title: 'Appiano Monte · verso est',
-        img: 'https://www.foto-webcam.eu/webcam/eppan-berg/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/eppan-berg/' },
-      { title: 'San Paolo · verso est',
-        img: 'https://www.foto-webcam.eu/webcam/huebenburg/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/huebenburg/' },
-      { title: 'Cornaiano · verso nord-ovest',
-        img: 'https://www.foto-webcam.eu/webcam/eppan/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/eppan/' },
-    ],
-  },
-  {
-    id: 'merano',
-    region: 'Trentino-Alto Adige',
-    name: 'Merano',
-    sub: 'Conca di Merano, Tirolo e bassa Val Venosta (BZ)',
-    alt: 325, lat: 46.6713, lon: 11.1594,
-    cams: [
-      { title: 'Monte Marlengo · su Merano',
-        img: 'https://www.foto-webcam.eu/webcam/meran/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/meran/' },
-      { title: 'Tirolo · Berggasthaus Hochmuth (1360 m)',
-        img: 'https://www.foto-webcam.eu/webcam/hochmuth/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/hochmuth/' },
-      { title: 'Naturno e Plaus · verso Merano',
-        img: 'https://www.foto-webcam.eu/webcam/naturns/current/1200.jpg',
-        source: 'foto-webcam.eu',
-        link: 'https://www.foto-webcam.eu/webcam/naturns/' },
-    ],
-  },
-];
-
-const REFRESH_MS = 30 * 60 * 1000;   // un giro di aggiornamento ogni 30 minuti
-
-// ---------------------------------------------------------------------------
+// ===========================================================================
+// Utilità comuni alle tre viste
+// ===========================================================================
+const LOCATIONS = window.LOCATIONS;               // elenco in data/webcams.js
+const REFRESH_MS = 30 * 60 * 1000;                // un "giro" di immagini e meteo ogni 30 minuti
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const main = $('#main');
-const header = $('#top');
-const allCams = [];   // lista piatta per il lightbox
-let filter = 'all';
-let autoOn = true;
-let lastRefresh = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+function store(key, val) {
+  try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
+  catch { return null; }
+}
+
 // Ogni "giro" di aggiornamento ha un identificativo (l'istante in cui è partito),
 // salvato nel browser. Finché il giro è valido gli URL delle immagini non cambiano,
 // così browser e service worker possono servirle dalla cache.
@@ -1096,383 +886,1148 @@ function nextVersion(force) {
   return v;
 }
 const ver = url => url + (url.includes('?') ? '&' : '?') + '_v=' + imgVer;
-// versione più leggera per la griglia, dove la sorgente la offre (foto-webcam.eu)
+// versione più leggera per le anteprime, dove la sorgente la offre
 const thumbOf = c => c.thumb || c.img
-  .replace(/\/current\/1200\.jpg$/, '/current/640.jpg')     // foto-webcam.eu
+  .replace(/\/current\/1200\.jpg$/, '/current/640.jpg')                     // foto-webcam.eu
   .replace('imgproxy.windy.com/_/full/', 'imgproxy.windy.com/_/normal/');   // Windy, 960 px
 
-function store(key, val) {
-  try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
-  catch { return null; }
-}
-
-// --- filtri -----------------------------------------------------------------
-// regioni nell'ordine di prima comparsa in LOCATIONS
-const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
-const regionKey = r => 'r:' + r;
-const locById = id => LOCATIONS.find(l => l.id === id);
-
-// filtro: 'all', id di una località oppure 'r:<regione>'
-const matches = loc => filter === 'all' || filter === loc.id || filter === regionKey(loc.region);
-function activeRegion() {
-  if (filter === 'all') return null;
-  if (filter.startsWith('r:')) return filter.slice(2);
-  return locById(filter)?.region ?? null;
-}
-const validFilter = f => f === 'all' || LOCATIONS.some(l => l.id === f || regionKey(l.region) === f);
-
-function setFilter(f) {
-  filter = f;
-  store('filter', f);
-  renderNav();
-  applyFilter();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function navBtn(label, key, cls, pressed) {
-  const b = document.createElement('button');
-  b.className = cls;
-  b.textContent = label;
-  b.setAttribute('aria-pressed', String(pressed));
-  b.onclick = () => setFilter(key);
-  return b;
-}
-
-function renderNav() {
-  const reg = activeRegion();
-  const tabs = $('#tabs'), sub = $('#sub');
-  tabs.replaceChildren(
-    navBtn('Tutte', 'all', 'tab', filter === 'all'),
-    ...REGIONS.map(r => navBtn(r, regionKey(r), 'tab', r === reg)));
-  sub.hidden = !reg;
-  if (reg) {
-    sub.replaceChildren(...LOCATIONS.filter(l => l.region === reg)
-      .map(l => navBtn(l.name, l.id, 'chip', filter === l.id)));
-  }
-  // porta in vista il bottone attivo nelle righe scorrevoli
-  for (const b of $$('#tabs [aria-pressed="true"], #sub [aria-pressed="true"]')) {
-    const row = b.parentElement;
-    if (row.scrollWidth > row.clientWidth) {
-      row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
-    }
-  }
-}
-
-function applyFilter() {
-  for (const loc of LOCATIONS) $(`section.loc[data-id="${loc.id}"]`).hidden = !matches(loc);
-  $$('.region-block').forEach(b => {
-    b.hidden = !LOCATIONS.some(l => l.region === b.dataset.region && matches(l));
-  });
-}
-
-// --- caricamento pigro -------------------------------------------------------
-// Le immagini si scaricano solo quando la scheda è (quasi) visibile: sezioni
-// nascoste dal filtro, lontane nella pagina o in fondo al carosello aspettano.
-const io = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    const c = allCams[e.target.dataset.idx];
-    c.inView = e.isIntersecting;
-    if (c.inView && c.stale) loadCam(c);
-  }
-}, { rootMargin: '400px 50%' });
-
-function loadCam(c) {
-  c.stale = false;
-  const url = ver(thumbOf(c));
-  const img = $('img', c.card);
-  if (!img.getAttribute('src')) { img.src = url; return; }   // primo caricamento: diretto
-  // aggiornamento: scarica in background e sostituisci solo se riuscito (niente flash)
-  const pre = new Image();
-  pre.referrerPolicy = 'no-referrer';
-  pre.onload = () => { img.src = url; };
-  pre.onerror = () => img.onerror();
-  pre.src = url;
-}
-
-// force: nuovo giro anche se quello attuale non è scaduto (pulsante Aggiorna)
-function refreshImages(force = false) {
-  const v = nextVersion(force);
-  if (v !== imgVer) {
-    imgVer = v;
-    for (const c of allCams) {
-      c.stale = true;
-      if (c.inView) loadCam(c);
-    }
-  }
-  lastRefresh = new Date(imgVer);
-  updateStatus();
-  if (lb.classList.contains('open')) showLb();
-}
-
-function updateStatus() {
-  if (!lastRefresh) return;
-  let s = `Aggiornato ${fmtTime(lastRefresh)}`;
-  if (autoOn) {
-    const left = Math.max(0, Math.round((lastRefresh.getTime() + REFRESH_MS - Date.now()) / 1000));
-    s += ` · prossimo ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-  }
-  $('#status').textContent = s;
-}
-
-// --- rendering --------------------------------------------------------------
-function render() {
-  renderNav();
-  for (const r of REGIONS) {
-    const block = document.createElement('div');
-    block.className = 'region-block';
-    block.dataset.region = r;
-    block.innerHTML = `<h2 class="region-title">${r}</h2>`;
-    for (const loc of LOCATIONS.filter(l => l.region === r)) renderLoc(loc, block);
-    main.appendChild(block);
-  }
-  applyFilter();
-}
-
-function renderLoc(loc, parent) {
-  const n = loc.cams.length;
-  const sec = document.createElement('section');
-  sec.className = 'loc';
-  sec.dataset.id = loc.id;
-  sec.innerHTML = `
-    <div class="loc-head">
-      <div class="names">
-        <h3>${loc.name}</h3>
-        <div class="meta">${loc.sub} <span class="alt">${loc.alt} m</span></div>
-      </div>
-      <div class="now" id="now-${loc.id}"></div>
-    </div>
-    <div class="row forecast" id="fc-${loc.id}"><span class="small">Meteo in caricamento…</span></div>
-    <div class="cams${n === 1 ? ' single' : ''}"></div>
-    ${n > 1 ? `<div class="dots">${loc.cams.map((c, i) =>
-      `<button class="${i ? '' : 'on'}" aria-label="${c.title}"></button>`).join('')}</div>` : ''}`;
-  const track = $('.cams', sec);
-
-  for (const cam of loc.cams) {
-    const idx = allCams.length;
-    const card = document.createElement('article');
-    card.className = 'cam';
-    card.dataset.idx = idx;
-    card.innerHTML = `
-      <img alt="${loc.name} – ${cam.title}" referrerpolicy="no-referrer" decoding="async">
-      <div class="err">Immagine non disponibile</div>
-      ${cam.note ? `<span class="glass note">${cam.note}</span>` : ''}
-      <div class="shade">
-        <span class="live"></span>
-        <span class="title">${cam.title}</span>
-        <a class="glass src" href="${cam.link}" target="_blank" rel="noopener">${cam.source}</a>
-      </div>`;
-    const img = $('img', card);
-    img.onload = () => { card.classList.add('loaded'); card.classList.remove('error'); };
-    img.onerror = () => { card.classList.remove('loaded'); card.classList.add('error'); };
-    card.onclick = () => openLb(idx);
-    $('.src', card).onclick = e => e.stopPropagation();
-    allCams.push({ ...cam, loc, card, stale: true, inView: false });
-    track.appendChild(card);
-    io.observe(card);
-  }
-
-  // indicatori del carosello (solo mobile)
-  if (n > 1) {
-    const dots = $$('.dots button', sec);
-    const cards = [...track.children];
-    dots.forEach((d, i) => {
-      d.onclick = () => track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
-    });
-    track.addEventListener('scroll', () => {
-      const max = track.scrollWidth - track.clientWidth;
-      const step = cards[1].offsetLeft - cards[0].offsetLeft;
-      const i = track.scrollLeft >= max - 2 ? n - 1 : Math.round(track.scrollLeft / step);
-      dots.forEach((d, j) => d.classList.toggle('on', j === i));
-    }, { passive: true });
-  }
-  parent.appendChild(sec);
-}
-
-// --- meteo (Open-Meteo, nessuna chiave richiesta) ----------------------------
 const WMO = {
   0: ['☀️', 'Sereno'], 1: ['🌤️', 'Poco nuvoloso'], 2: ['⛅', 'Parz. nuvoloso'], 3: ['☁️', 'Coperto'],
-  45: ['🌫️', 'Nebbia'], 48: ['🌫️', 'Nebbia gelata'],
-  51: ['🌦️', 'Pioviggine'], 53: ['🌦️', 'Pioviggine'], 55: ['🌦️', 'Pioviggine'],
-  56: ['🌧️', 'Pioviggine gelata'], 57: ['🌧️', 'Pioviggine gelata'],
+  45: ['🌫️', 'Nebbia'], 48: ['🌫️', 'Nebbia gelata'], 51: ['🌦️', 'Pioviggine'], 53: ['🌦️', 'Pioviggine'],
+  55: ['🌦️', 'Pioviggine'], 56: ['🌧️', 'Pioviggine gelata'], 57: ['🌧️', 'Pioviggine gelata'],
   61: ['🌧️', 'Pioggia debole'], 63: ['🌧️', 'Pioggia'], 65: ['🌧️', 'Pioggia forte'],
-  66: ['🌧️', 'Pioggia gelata'], 67: ['🌧️', 'Pioggia gelata'],
-  71: ['🌨️', 'Neve debole'], 73: ['🌨️', 'Neve'], 75: ['❄️', 'Neve forte'], 77: ['🌨️', 'Nevischio'],
-  80: ['🌦️', 'Rovesci'], 81: ['🌧️', 'Rovesci'], 82: ['⛈️', 'Rovesci forti'],
-  85: ['🌨️', 'Rovesci di neve'], 86: ['❄️', 'Rovesci di neve'],
+  66: ['🌧️', 'Pioggia gelata'], 67: ['🌧️', 'Pioggia gelata'], 71: ['🌨️', 'Neve debole'], 73: ['🌨️', 'Neve'],
+  75: ['❄️', 'Neve forte'], 77: ['🌨️', 'Nevischio'], 80: ['🌦️', 'Rovesci'], 81: ['🌧️', 'Rovesci'],
+  82: ['⛈️', 'Rovesci forti'], 85: ['🌨️', 'Rovesci di neve'], 86: ['❄️', 'Rovesci di neve'],
   95: ['⛈️', 'Temporale'], 96: ['⛈️', 'Temporale con grandine'], 99: ['⛈️', 'Temporale con grandine'],
 };
 const wmo = c => WMO[c] || ['❔', '—'];
 
-async function loadWeather(force = false) {
-  try {
-    const cached = JSON.parse(store('wx') || 'null');
-    if (!force && cached && Date.now() - cached.t < REFRESH_MS && cached.data.length === LOCATIONS.length) {
-      cached.data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
-      return;
-    }
-  } catch {}
-  const q = new URLSearchParams({
-    latitude: LOCATIONS.map(l => l.lat).join(','),
-    longitude: LOCATIONS.map(l => l.lon).join(','),
-    elevation: LOCATIONS.map(l => l.alt).join(','),
-    current: 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m',
-    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum',
-    timezone: 'Europe/Rome',
-    forecast_days: '4',
+// ===========================================================================
+// Avvio: inserisce la vista scelta e il selettore
+// ===========================================================================
+const UI = document.documentElement.dataset.ui;
+const VIEW_NAMES = [['storie', 'Storie'], ['classica', 'Classica'], ['mappa', 'Mappa']];
+document.body.appendChild(document.getElementById('tpl-' + UI).content.cloneNode(true));
+for (const t of $$('template')) t.remove();
+
+const sw = $('#ui-switch');
+if (sw) {
+  sw.className = 'ui-switch';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Vista');
+  sw.innerHTML = VIEW_NAMES.map(([k, label]) =>
+    `<button type="button" data-ui="${k}" aria-pressed="${k === UI}">${label}</button>`).join('');
+  sw.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b || b.dataset.ui === UI) return;
+    store('ui', b.dataset.ui);
+    location.reload();
+  };
+}
+({ classica: viewClassica, storie: viewStorie, mappa: viewMappa })[UI]();
+
+// cache delle immagini (solo online: aprendo il file in locale i service worker non esistono)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// Leaflet (mappa) si carica solo per la vista Mappa
+function loadLeaflet() {
+  const base = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+  const css = Object.assign(document.createElement('link'), {
+    rel: 'stylesheet', href: base + '.css', integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=', crossOrigin: '' });
+  document.head.prepend(css);
+  return new Promise((resolve, reject) => {
+    const js = Object.assign(document.createElement('script'), {
+      src: base + '.js', integrity: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=', crossOrigin: '' });
+    js.onload = resolve; js.onerror = reject;
+    document.head.appendChild(js);
   });
-  try {
-    const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
-    if (!r.ok) throw new Error(r.status);
-    let data = await r.json();
-    if (!Array.isArray(data)) data = [data];
-    store('wx', JSON.stringify({ t: Date.now(), data }));
-    data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
-  } catch (e) {
-    LOCATIONS.forEach(l => {
-      $('#fc-' + l.id).innerHTML = '<span class="small">Meteo non disponibile</span>';
+}
+
+// ===========================================================================
+// VISTA CLASSICA: sezioni per località, carosello di webcam su mobile
+// ===========================================================================
+function viewClassica() {
+
+
+  // ---------------------------------------------------------------------------
+  const main = $('#main');
+  const header = $('#top');
+  const allCams = [];   // lista piatta per il lightbox
+  let filter = 'all';
+  let autoOn = true;
+  let lastRefresh = null;
+
+  const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+
+
+  // --- filtri -----------------------------------------------------------------
+  // regioni nell'ordine di prima comparsa in LOCATIONS
+  const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
+  const regionKey = r => 'r:' + r;
+  const locById = id => LOCATIONS.find(l => l.id === id);
+
+  // filtro: 'all', id di una località oppure 'r:<regione>'
+  const matches = loc => filter === 'all' || filter === loc.id || filter === regionKey(loc.region);
+  function activeRegion() {
+    if (filter === 'all') return null;
+    if (filter.startsWith('r:')) return filter.slice(2);
+    return locById(filter)?.region ?? null;
+  }
+  const validFilter = f => f === 'all' || LOCATIONS.some(l => l.id === f || regionKey(l.region) === f);
+
+  function setFilter(f) {
+    filter = f;
+    store('filter', f);
+    renderNav();
+    applyFilter();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function navBtn(label, key, cls, pressed) {
+    const b = document.createElement('button');
+    b.className = cls;
+    b.textContent = label;
+    b.setAttribute('aria-pressed', String(pressed));
+    b.onclick = () => setFilter(key);
+    return b;
+  }
+
+  function renderNav() {
+    const reg = activeRegion();
+    const tabs = $('#tabs'), sub = $('#sub');
+    tabs.replaceChildren(
+      navBtn('Tutte', 'all', 'tab', filter === 'all'),
+      ...REGIONS.map(r => navBtn(r, regionKey(r), 'tab', r === reg)));
+    sub.hidden = !reg;
+    if (reg) {
+      sub.replaceChildren(...LOCATIONS.filter(l => l.region === reg)
+        .map(l => navBtn(l.name, l.id, 'chip', filter === l.id)));
+    }
+    // porta in vista il bottone attivo nelle righe scorrevoli
+    for (const b of $$('#tabs [aria-pressed="true"], #sub [aria-pressed="true"]')) {
+      const row = b.parentElement;
+      if (row.scrollWidth > row.clientWidth) {
+        row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+      }
+    }
+  }
+
+  function applyFilter() {
+    for (const loc of LOCATIONS) $(`section.loc[data-id="${loc.id}"]`).hidden = !matches(loc);
+    $$('.region-block').forEach(b => {
+      b.hidden = !LOCATIONS.some(l => l.region === b.dataset.region && matches(l));
     });
   }
-}
 
-function renderWeather(loc, d) {
-  const c = d.current, dy = d.daily;
-  const [ico, label] = wmo(c.weather_code);
-  $('#now-' + loc.id).innerHTML = `
-    <span class="ico">${ico}</span><span class="t">${Math.round(c.temperature_2m)}°</span>`;
-  $('#now-' + loc.id).title = `Ora: ${label}`;
+  // --- caricamento pigro -------------------------------------------------------
+  // Le immagini si scaricano solo quando la scheda è (quasi) visibile: sezioni
+  // nascoste dal filtro, lontane nella pagina o in fondo al carosello aspettano.
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const c = allCams[e.target.dataset.idx];
+      c.inView = e.isIntersecting;
+      if (c.inView && c.stale) loadCam(c);
+    }
+  }, { rootMargin: '400px 50%' });
 
-  let html = `
-    <div class="day cur">
-      <div>
-        <div><b>${label}</b></div>
-        <div class="small">Vento ${Math.round(c.wind_speed_10m)} km/h · raff. ${Math.round(c.wind_gusts_10m)} · UR ${c.relative_humidity_2m}%</div>
+  function loadCam(c) {
+    c.stale = false;
+    const url = ver(thumbOf(c));
+    const img = $('img', c.card);
+    if (!img.getAttribute('src')) { img.src = url; return; }   // primo caricamento: diretto
+    // aggiornamento: scarica in background e sostituisci solo se riuscito (niente flash)
+    const pre = new Image();
+    pre.referrerPolicy = 'no-referrer';
+    pre.onload = () => { img.src = url; };
+    pre.onerror = () => img.onerror();
+    pre.src = url;
+  }
+
+  // force: nuovo giro anche se quello attuale non è scaduto (pulsante Aggiorna)
+  function refreshImages(force = false) {
+    const v = nextVersion(force);
+    if (v !== imgVer) {
+      imgVer = v;
+      for (const c of allCams) {
+        c.stale = true;
+        if (c.inView) loadCam(c);
+      }
+    }
+    lastRefresh = new Date(imgVer);
+    updateStatus();
+    if (lb.classList.contains('open')) showLb();
+  }
+
+  function updateStatus() {
+    if (!lastRefresh) return;
+    let s = `Aggiornato ${fmtTime(lastRefresh)}`;
+    if (autoOn) {
+      const left = Math.max(0, Math.round((lastRefresh.getTime() + REFRESH_MS - Date.now()) / 1000));
+      s += ` · prossimo ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    }
+    $('#status').textContent = s;
+  }
+
+  // --- rendering --------------------------------------------------------------
+  function render() {
+    renderNav();
+    for (const r of REGIONS) {
+      const block = document.createElement('div');
+      block.className = 'region-block';
+      block.dataset.region = r;
+      block.innerHTML = `<h2 class="region-title">${r}</h2>`;
+      for (const loc of LOCATIONS.filter(l => l.region === r)) renderLoc(loc, block);
+      main.appendChild(block);
+    }
+    applyFilter();
+  }
+
+  function renderLoc(loc, parent) {
+    const n = loc.cams.length;
+    const sec = document.createElement('section');
+    sec.className = 'loc';
+    sec.dataset.id = loc.id;
+    sec.innerHTML = `
+      <div class="loc-head">
+        <div class="names">
+          <h3>${loc.name}</h3>
+          <div class="meta">${loc.sub} <span class="alt">${loc.alt} m</span></div>
+        </div>
+        <div class="now" id="now-${loc.id}"></div>
       </div>
-    </div>`;
-  for (let i = 0; i < dy.time.length; i++) {
-    const [di, dl] = wmo(dy.weather_code[i]);
-    const day = i === 0 ? 'Oggi'
-      : new Date(dy.time[i] + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' });
-    const precip = dy.snowfall_sum[i] > 0
-      ? `❄ ${dy.snowfall_sum[i].toFixed(1)} cm`
-      : dy.precipitation_sum[i] > 0 ? `☂ ${dy.precipitation_sum[i].toFixed(1)} mm` : '';
-    html += `
-      <div class="day" title="${dl}">
-        <span class="ico">${di}</span>
+      <div class="row forecast" id="fc-${loc.id}"><span class="small">Meteo in caricamento…</span></div>
+      <div class="cams${n === 1 ? ' single' : ''}"></div>
+      ${n > 1 ? `<div class="dots">${loc.cams.map((c, i) =>
+        `<button class="${i ? '' : 'on'}" aria-label="${c.title}"></button>`).join('')}</div>` : ''}`;
+    const track = $('.cams', sec);
+
+    for (const cam of loc.cams) {
+      const idx = allCams.length;
+      const card = document.createElement('article');
+      card.className = 'cam';
+      card.dataset.idx = idx;
+      card.innerHTML = `
+        <img alt="${loc.name} – ${cam.title}" referrerpolicy="no-referrer" decoding="async">
+        <div class="err">Immagine non disponibile</div>
+        ${cam.note ? `<span class="glass note">${cam.note}</span>` : ''}
+        <div class="shade">
+          <span class="live"></span>
+          <span class="title">${cam.title}</span>
+          <a class="glass src" href="${cam.link}" target="_blank" rel="noopener">${cam.source}</a>
+        </div>`;
+      const img = $('img', card);
+      img.onload = () => { card.classList.add('loaded'); card.classList.remove('error'); };
+      img.onerror = () => { card.classList.remove('loaded'); card.classList.add('error'); };
+      card.onclick = () => openLb(idx);
+      $('.src', card).onclick = e => e.stopPropagation();
+      allCams.push({ ...cam, loc, card, stale: true, inView: false });
+      track.appendChild(card);
+      io.observe(card);
+    }
+
+    // indicatori del carosello (solo mobile)
+    if (n > 1) {
+      const dots = $$('.dots button', sec);
+      const cards = [...track.children];
+      dots.forEach((d, i) => {
+        d.onclick = () => track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+      });
+      track.addEventListener('scroll', () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const step = cards[1].offsetLeft - cards[0].offsetLeft;
+        const i = track.scrollLeft >= max - 2 ? n - 1 : Math.round(track.scrollLeft / step);
+        dots.forEach((d, j) => d.classList.toggle('on', j === i));
+      }, { passive: true });
+    }
+    parent.appendChild(sec);
+  }
+
+  // --- meteo (Open-Meteo, nessuna chiave richiesta) ----------------------------
+
+  async function loadWeather(force = false) {
+    try {
+      const cached = JSON.parse(store('wx') || 'null');
+      if (!force && cached && Date.now() - cached.t < REFRESH_MS && cached.data.length === LOCATIONS.length) {
+        cached.data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
+        return;
+      }
+    } catch {}
+    const q = new URLSearchParams({
+      latitude: LOCATIONS.map(l => l.lat).join(','),
+      longitude: LOCATIONS.map(l => l.lon).join(','),
+      elevation: LOCATIONS.map(l => l.alt).join(','),
+      current: 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum',
+      timezone: 'Europe/Rome',
+      forecast_days: '4',
+    });
+    try {
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+      if (!r.ok) throw new Error(r.status);
+      let data = await r.json();
+      if (!Array.isArray(data)) data = [data];
+      store('wx', JSON.stringify({ t: Date.now(), data }));
+      data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
+    } catch (e) {
+      LOCATIONS.forEach(l => {
+        $('#fc-' + l.id).innerHTML = '<span class="small">Meteo non disponibile</span>';
+      });
+    }
+  }
+
+  function renderWeather(loc, d) {
+    const c = d.current, dy = d.daily;
+    const [ico, label] = wmo(c.weather_code);
+    $('#now-' + loc.id).innerHTML = `
+      <span class="ico">${ico}</span><span class="t">${Math.round(c.temperature_2m)}°</span>`;
+    $('#now-' + loc.id).title = `Ora: ${label}`;
+
+    let html = `
+      <div class="day cur">
         <div>
-          <div class="small">${day}${precip ? ' · ' + precip : ''}</div>
-          <div><b>${Math.round(dy.temperature_2m_max[i])}°</b> <span class="lo">${Math.round(dy.temperature_2m_min[i])}°</span></div>
+          <div><b>${label}</b></div>
+          <div class="small">Vento ${Math.round(c.wind_speed_10m)} km/h · raff. ${Math.round(c.wind_gusts_10m)} · UR ${c.relative_humidity_2m}%</div>
         </div>
       </div>`;
+    for (let i = 0; i < dy.time.length; i++) {
+      const [di, dl] = wmo(dy.weather_code[i]);
+      const day = i === 0 ? 'Oggi'
+        : new Date(dy.time[i] + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' });
+      const precip = dy.snowfall_sum[i] > 0
+        ? `❄ ${dy.snowfall_sum[i].toFixed(1)} cm`
+        : dy.precipitation_sum[i] > 0 ? `☂ ${dy.precipitation_sum[i].toFixed(1)} mm` : '';
+      html += `
+        <div class="day" title="${dl}">
+          <span class="ico">${di}</span>
+          <div>
+            <div class="small">${day}${precip ? ' · ' + precip : ''}</div>
+            <div><b>${Math.round(dy.temperature_2m_max[i])}°</b> <span class="lo">${Math.round(dy.temperature_2m_min[i])}°</span></div>
+          </div>
+        </div>`;
+    }
+    $('#fc-' + loc.id).innerHTML = html;
   }
-  $('#fc-' + loc.id).innerHTML = html;
-}
 
-// --- lightbox ---------------------------------------------------------------
-const lb = $('#lb');
-let lbIdx = 0;
-const visibleIdx = () => allCams.map((c, i) => i).filter(i => matches(allCams[i].loc));
+  // --- lightbox ---------------------------------------------------------------
+  const lb = $('#lb');
+  let lbIdx = 0;
+  const visibleIdx = () => allCams.map((c, i) => i).filter(i => matches(allCams[i].loc));
 
-function openLb(i) {
-  lbIdx = i;
-  lb.classList.add('open');
-  document.body.classList.add('locked');
-  showLb();
-}
-function closeLb() {
-  lb.classList.remove('open');
-  document.body.classList.remove('locked');
-  $('#lb-img').removeAttribute('src');
-}
-function showLb() {
-  const i = lbIdx, c = allCams[i];
-  const cardImg = $('img', c.card);
-  const lbImg = $('#lb-img');
-  // subito la miniatura già scaricata, poi la versione a piena risoluzione
-  if (cardImg.src) lbImg.src = cardImg.src;
-  const full = ver(c.img);
-  const pre = new Image();
-  pre.referrerPolicy = 'no-referrer';
-  pre.onload = () => { if (lbIdx === i && lb.classList.contains('open')) lbImg.src = full; };
-  pre.src = full;
-  const v = visibleIdx();
-  $('#lb-title').textContent = `${c.loc.name} – ${c.title}`;
-  $('#lb-count').textContent = `${v.indexOf(i) + 1} di ${v.length}`;
-  $('#lb-src').href = c.link;
-  $('#lb-src').textContent = c.source.includes('↗') ? c.source : `${c.source} ↗`;
-}
-function stepLb(dir) {
-  const v = visibleIdx();
-  const p = v.indexOf(lbIdx);
-  lbIdx = v[(p + dir + v.length) % v.length];
-  showLb();
-}
-$('#lb-prev').onclick = () => stepLb(-1);
-$('#lb-next').onclick = () => stepLb(1);
-$('#lb-close').onclick = closeLb;
-$('#lb-area').onclick = e => { if (e.target.id === 'lb-area') closeLb(); };
-
-// swipe: sinistra/destra cambia webcam, giù chiude
-let touch = null;
-lb.addEventListener('touchstart', e => {
-  touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-}, { passive: true });
-lb.addEventListener('touchend', e => {
-  if (!touch) return;
-  const dx = e.changedTouches[0].clientX - touch.x;
-  const dy = e.changedTouches[0].clientY - touch.y;
-  touch = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
-  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLb();
-});
-
-document.addEventListener('keydown', e => {
-  if (lb.classList.contains('open')) {
-    if (e.key === 'Escape') closeLb();
-    else if (e.key === 'ArrowLeft') stepLb(-1);
-    else if (e.key === 'ArrowRight') stepLb(1);
-  } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    refreshImages(true); loadWeather(true);
+  function openLb(i) {
+    lbIdx = i;
+    lb.classList.add('open');
+    document.body.classList.add('locked');
+    showLb();
   }
-});
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.classList.remove('locked');
+    $('#lb-img').removeAttribute('src');
+  }
+  function showLb() {
+    const i = lbIdx, c = allCams[i];
+    const cardImg = $('img', c.card);
+    const lbImg = $('#lb-img');
+    // subito la miniatura già scaricata, poi la versione a piena risoluzione
+    if (cardImg.src) lbImg.src = cardImg.src;
+    const full = ver(c.img);
+    const pre = new Image();
+    pre.referrerPolicy = 'no-referrer';
+    pre.onload = () => { if (lbIdx === i && lb.classList.contains('open')) lbImg.src = full; };
+    pre.src = full;
+    const v = visibleIdx();
+    $('#lb-title').textContent = `${c.loc.name} – ${c.title}`;
+    $('#lb-count').textContent = `${v.indexOf(i) + 1} di ${v.length}`;
+    $('#lb-src').href = c.link;
+    $('#lb-src').textContent = c.source.includes('↗') ? c.source : `${c.source} ↗`;
+  }
+  function stepLb(dir) {
+    const v = visibleIdx();
+    const p = v.indexOf(lbIdx);
+    lbIdx = v[(p + dir + v.length) % v.length];
+    showLb();
+  }
+  $('#lb-prev').onclick = () => stepLb(-1);
+  $('#lb-next').onclick = () => stepLb(1);
+  $('#lb-close').onclick = closeLb;
+  $('#lb-area').onclick = e => { if (e.target.id === 'lb-area') closeLb(); };
 
-// --- header che si nasconde scorrendo verso il basso -------------------------
-let lastY = window.scrollY;
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  if (Math.abs(y - lastY) < 8) return;
-  header.classList.toggle('hide', y > lastY && y > header.offsetHeight);
-  lastY = y;
-}, { passive: true });
+  // swipe: sinistra/destra cambia webcam, giù chiude
+  let touch = null;
+  lb.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.x;
+    const dy = e.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLb();
+  });
 
-// --- avvio ------------------------------------------------------------------
-filter = store('filter') || 'all';
-if (!validFilter(filter)) filter = 'all';
-autoOn = store('auto') !== '0';
-$('#auto').setAttribute('aria-pressed', String(autoOn));
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-render();
-refreshImages();
-loadWeather();
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') stepLb(-1);
+      else if (e.key === 'ArrowRight') stepLb(1);
+    } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      refreshImages(true); loadWeather(true);
+    }
+  });
 
-$('#refresh').onclick = () => {
-  const b = $('#refresh');
-  b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
-  refreshImages(true); loadWeather(true);
-};
-$('#auto').onclick = () => {
-  autoOn = !autoOn;
-  store('auto', autoOn ? '1' : '0');
+  // --- header che si nasconde scorrendo verso il basso -------------------------
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    header.classList.toggle('hide', y > lastY && y > header.offsetHeight);
+    lastY = y;
+  }, { passive: true });
+
+  // --- avvio ------------------------------------------------------------------
+  filter = store('filter') || 'all';
+  if (!validFilter(filter)) filter = 'all';
+  autoOn = store('auto') !== '0';
   $('#auto').setAttribute('aria-pressed', String(autoOn));
-  updateStatus();
-};
-const due = () => autoOn && Date.now() - lastRefresh >= REFRESH_MS;
-setInterval(() => {
-  if (due() && !document.hidden) { refreshImages(); loadWeather(true); }
-  updateStatus();
-}, 1000);
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && due()) { refreshImages(); loadWeather(true); }
-});
+  render();
+  refreshImages();
+  loadWeather();
+
+  $('#refresh').onclick = () => {
+    const b = $('#refresh');
+    b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+    refreshImages(true); loadWeather(true);
+  };
+  $('#auto').onclick = () => {
+    autoOn = !autoOn;
+    store('auto', autoOn ? '1' : '0');
+    $('#auto').setAttribute('aria-pressed', String(autoOn));
+    updateStatus();
+  };
+  const due = () => autoOn && Date.now() - lastRefresh >= REFRESH_MS;
+  setInterval(() => {
+    if (due() && !document.hidden) { refreshImages(); loadWeather(true); }
+    updateStatus();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && due()) { refreshImages(); loadWeather(true); }
+  });
+}
+
+// ===========================================================================
+// VISTA STORIE: copertine e visualizzatore a schermo intero in stile stories
+// ===========================================================================
+function viewStorie() {
+  // ---------------------------------------------------------------------------
+  // Utilità comuni
+  // ---------------------------------------------------------------------------
+
+
+
+  // ---- meteo (Open-Meteo, nessuna chiave) ----
+  const weather = {};   // id località -> dati Open-Meteo
+
+  async function loadWeather(force = false) {
+    try {
+      const c = JSON.parse(store('wx-opt') || 'null');
+      if (!force && c && Date.now() - c.t < REFRESH_MS && c.ids.join() === LOCATIONS.map(l => l.id).join()) {
+        c.data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
+        return onWeather();
+      }
+    } catch {}
+    const q = new URLSearchParams({
+      latitude: LOCATIONS.map(l => l.lat).join(','), longitude: LOCATIONS.map(l => l.lon).join(','),
+      elevation: LOCATIONS.map(l => l.alt).join(','),
+      current: 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum',
+      timezone: 'Europe/Rome', forecast_days: '4',
+    });
+    try {
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+      if (!r.ok) throw new Error(r.status);
+      let data = await r.json();
+      if (!Array.isArray(data)) data = [data];
+      data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
+      store('wx-opt', JSON.stringify({ t: Date.now(), ids: LOCATIONS.map(l => l.id), data }));
+      onWeather();
+    } catch {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // Stato
+  // ---------------------------------------------------------------------------
+  const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
+  let filter = store('o2-filter') || 'all';            // 'all' | 'fav' | nome regione
+  if (filter !== 'all' && filter !== 'fav' && !REGIONS.includes(filter)) filter = 'all';
+  let query = '';
+  const favs = new Set(JSON.parse(store('fav') || '[]'));
+  const saveFavs = () => store('fav', JSON.stringify([...favs]));
+
+  function visibleLocs() {
+    const q = norm(query.trim());
+    return LOCATIONS.filter(l =>
+      (filter === 'all' || (filter === 'fav' ? favs.has(l.id) : l.region === filter)) &&
+      (!q || norm([l.name, l.sub, l.region, ...l.cams.map(c => c.title)].join(' ')).includes(q)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Home: filtri e copertine
+  // ---------------------------------------------------------------------------
+  function renderChips() {
+    const mk = (label, key, cls = 'chip') =>
+      `<button class="${cls}" data-key="${esc(key)}" aria-pressed="${filter === key}">${label}</button>`;
+    $('#chips').innerHTML = mk('Tutte', 'all') + mk('★ Preferiti', 'fav', 'chip fav') +
+      REGIONS.map(r => mk(esc(r), r)).join('');
+  }
+  $('#chips').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filter = b.dataset.key; store('o2-filter', filter);
+    renderChips(); renderGrid();
+    b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  };
+  $('#q').oninput = e => { query = e.target.value; renderGrid(); };
+
+  function wxPill(id) {
+    const d = weather[id]; if (!d) return '';
+    return `<span>${wmo(d.current.weather_code)[0]}</span>${Math.round(d.current.temperature_2m)}°`;
+  }
+
+  function cardHTML(l) {
+    return `
+      <article class="card" data-id="${l.id}" tabindex="0" aria-label="${esc(l.name)}">
+        <img class="cover" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="0">
+        <button class="star" aria-label="Preferito" aria-pressed="${favs.has(l.id)}"><svg class="i"><use href="#i-star"/></svg></button>
+        <div class="wx">${wxPill(l.id)}</div>
+        <div class="body">
+          <h3>${esc(l.name)}</h3>
+          <p>${esc(l.region)} · ${l.alt} m</p>
+          <span class="count">${l.cams.length} webcam</span>
+        </div>
+      </article>`;
+  }
+
+  function renderGrid() {
+    const list = visibleLocs();
+    const main = $('#main');
+    if (!list.length) {
+      main.innerHTML = `<div class="empty">${filter === 'fav' && !query
+        ? 'Nessun preferito.<br>Tocca ☆ su una località per ritrovarla qui.'
+        : 'Nessuna località trovata.'}</div>`;
+      return;
+    }
+    // con "Tutte" e nessuna ricerca le copertine sono raggruppate per regione
+    if (filter === 'all' && !query.trim()) {
+      main.innerHTML = REGIONS.map(r => `<h2 class="group-title">${esc(r)}</h2>
+        <div class="grid">${list.filter(l => l.region === r).map(cardHTML).join('')}</div>`).join('');
+    } else {
+      main.innerHTML = `<div class="grid">${list.map(cardHTML).join('')}</div>`;
+    }
+    $$('.card', main).forEach(setCover);
+  }
+
+  // copertina = prima webcam della località; se non risponde si prova la successiva
+  function setCover(card) {
+    const l = LOCATIONS.find(x => x.id === card.dataset.id);
+    const img = $('img.cover', card);
+    let i = 0;
+    img.onload = () => card.classList.add('ready');
+    img.onerror = () => { if (++i < l.cams.length) img.src = ver(thumbOf(l.cams[i])); };
+    img.src = ver(thumbOf(l.cams[0]));
+  }
+
+  $('#main').onclick = e => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const id = card.dataset.id;
+    if (e.target.closest('.star')) { toggleFav(id); return; }
+    openStory(id);
+  };
+  $('#main').onkeydown = e => {
+    if (e.key === 'Enter' && e.target.classList.contains('card')) openStory(e.target.dataset.id);
+  };
+
+  function toggleFav(id) {
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    saveFavs();
+    $$(`.card[data-id="${id}"] .star`).forEach(b => b.setAttribute('aria-pressed', favs.has(id)));
+    if (story.classList.contains('open')) $('#st-star').setAttribute('aria-pressed', favs.has(id));
+    if (filter === 'fav' && !story.classList.contains('open')) renderGrid();
+  }
+
+  function onWeather() {
+    $$('.card').forEach(c => { $('.wx', c).innerHTML = wxPill(c.dataset.id); });
+    if (story.classList.contains('open')) renderStoryWeather();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Visualizzatore "storie"
+  // ---------------------------------------------------------------------------
+  const story = $('#story');
+  const stImg = $('#st-img'), stBg = $('#st-bg');
+  let sList = [], sLoc = 0, sCam = 0;
+
+  function openStory(id) {
+    sList = visibleLocs();
+    sLoc = Math.max(0, sList.findIndex(l => l.id === id));
+    sCam = 0;
+    story.classList.toggle('cover', store('o2-fit') === 'cover');
+    story.classList.add('open');
+    document.body.classList.add('locked');
+    history.pushState({ story: true }, '');
+    showStory();
+    if (!store('o2-hint')) {          // suggerimento sui gesti, solo la prima volta
+      const h = $('#st-hint'); h.classList.remove('gone');
+      setTimeout(() => h.classList.add('gone'), 3200);
+      store('o2-hint', '1');
+    }
+  }
+  function closeStory(fromHistory) {
+    if (!story.classList.contains('open')) return;
+    story.classList.remove('open');
+    document.body.classList.remove('locked');
+    stImg.removeAttribute('src');
+    if (!fromHistory && history.state?.story) history.back();
+    if (filter === 'fav') renderGrid();
+  }
+  addEventListener('popstate', () => closeStory(true));
+
+  function showStory() {
+    const l = sList[sLoc], c = l.cams[sCam];
+    $('#st-bars').innerHTML = l.cams.map((_, i) =>
+      `<span class="${i < sCam ? 'done' : i === sCam ? 'on' : ''}"></span>`).join('');
+    $('#st-name').textContent = l.name;
+    $('#st-sub').textContent = `${l.sub} · ${l.alt} m`;
+    $('#st-title').textContent = c.title;
+    $('#st-src').textContent = c.source.includes('↗') ? c.source : c.source + ' ↗';
+    $('#st-src').href = c.link;
+    $('#st-note').textContent = c.note || '';
+    $('#st-star').setAttribute('aria-pressed', favs.has(l.id));
+    renderStoryWeather();
+
+    // prima la miniatura (spesso già in cache), poi la piena risoluzione
+    const key = l.id + sCam;
+    story.dataset.key = key;
+    story.classList.remove('broken');
+    story.classList.add('loading');
+    const thumb = ver(thumbOf(c)), full = ver(c.img);
+    stImg.onload = () => story.classList.remove('loading');
+    stImg.onerror = () => { story.classList.remove('loading'); story.classList.add('broken'); };
+    stImg.src = thumb; stBg.src = thumb;
+    if (full !== thumb) {
+      const pre = new Image();
+      pre.referrerPolicy = 'no-referrer';
+      pre.onload = () => { if (story.dataset.key === key) stImg.src = full; };
+      pre.src = full;
+    }
+    // precarica la webcam successiva
+    const n = l.cams[sCam + 1] || sList[sLoc + 1]?.cams[0];
+    if (n) { const p = new Image(); p.referrerPolicy = 'no-referrer'; p.src = ver(thumbOf(n)); }
+  }
+
+  function renderStoryWeather() {
+    const d = weather[sList[sLoc]?.id]; const box = $('#st-wx');
+    if (!d) { box.innerHTML = ''; return; }
+    const c = d.current, dy = d.daily, [ico, label] = wmo(c.weather_code);
+    let h = `<div class="glass now"><div class="lbl">Ora · ${label}</div><b>${ico} ${Math.round(c.temperature_2m)}°</b>
+      <div class="lbl">Vento ${Math.round(c.wind_speed_10m)} km/h</div></div>`;
+    for (let i = 0; i < dy.time.length; i++) {
+      const day = i === 0 ? 'Oggi' : new Date(dy.time[i] + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short' });
+      const snow = dy.snowfall_sum[i] > 0 ? ` · ❄ ${dy.snowfall_sum[i].toFixed(0)} cm` : '';
+      h += `<div class="glass"><div class="lbl">${day}${snow}</div>${wmo(dy.weather_code[i])[0]}
+        <b>${Math.round(dy.temperature_2m_max[i])}°</b> <span class="lbl">${Math.round(dy.temperature_2m_min[i])}°</span></div>`;
+    }
+    box.innerHTML = h;
+  }
+
+  function stepCam(dir) {
+    const l = sList[sLoc];
+    if (sCam + dir >= 0 && sCam + dir < l.cams.length) { sCam += dir; showStory(); }
+    else stepLoc(dir, dir < 0);
+  }
+  function stepLoc(dir, toLast = false) {
+    const n = sLoc + dir;
+    if (n < 0 || n >= sList.length) { if (dir > 0) closeStory(); return; }
+    sLoc = n; sCam = toLast ? sList[n].cams.length - 1 : 0;
+    showStory();
+  }
+
+  // gesti: tocco a destra/sinistra = webcam, scorrimento laterale = località, giù = chiudi
+  let start = null;
+  story.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a, .st-wx')) return;
+    start = { x: e.clientX, y: e.clientY, t: Date.now() };
+  });
+  story.addEventListener('pointerup', e => {
+    if (!start) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start = null;
+    if (dy > 90 && dy > Math.abs(dx)) return closeStory();
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) return stepLoc(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) stepCam(e.clientX < innerWidth / 3 ? -1 : 1);
+  });
+  $('#st-close').onclick = () => closeStory();
+  $('#st-prev').onclick = () => stepCam(-1);
+  $('#st-next').onclick = () => stepCam(1);
+  $('#st-star').onclick = () => toggleFav(sList[sLoc].id);
+  $('#st-fit').onclick = () => {
+    story.classList.toggle('cover');
+    store('o2-fit', story.classList.contains('cover') ? 'cover' : 'contain');
+  };
+
+  document.addEventListener('keydown', e => {
+    if (story.classList.contains('open')) {
+      if (e.key === 'Escape') closeStory();
+      else if (e.key === 'ArrowRight') stepCam(1);
+      else if (e.key === 'ArrowLeft') stepCam(-1);
+      else if (e.key === 'ArrowDown') stepLoc(1);
+      else if (e.key === 'ArrowUp') stepLoc(-1);
+    } else if ((e.key === 'r' || e.key === 'R') && e.target.tagName !== 'INPUT') refresh(true);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Aggiornamento
+  // ---------------------------------------------------------------------------
+  let lastRefresh = 0;
+  function refresh(force) {
+    const v = nextVersion(force);
+    const changed = v !== imgVer;
+    imgVer = v; lastRefresh = v;
+    const t = new Date(v).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    const n = LOCATIONS.reduce((a, l) => a + l.cams.length, 0);
+    $('#summary').textContent = `${n} webcam in ${LOCATIONS.length} località · aggiornate alle ${t}`;
+    if (changed) {
+      $$('.card').forEach(setCover);
+      if (story.classList.contains('open')) showStory();
+    }
+    loadWeather(force);
+  }
+  $('#refresh').onclick = () => {
+    const b = $('#refresh'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+    refresh(true);
+  };
+  setInterval(() => { if (!document.hidden && Date.now() - lastRefresh >= REFRESH_MS) refresh(false); }, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - lastRefresh >= REFRESH_MS) refresh(false);
+  });
+
+  // ---------------------------------------------------------------------------
+  imgVer = nextVersion(false);
+  renderChips();
+  renderGrid();
+  refresh(false);
+}
+
+// ===========================================================================
+// VISTA MAPPA: mappa topografica con pannello a scomparsa
+// ===========================================================================
+async function viewMappa() {
+  try { await loadLeaflet(); }
+  catch { document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:auto 0 40%;text-align:center">Mappa non disponibile: serve una connessione a internet.</p>'); return; }
+  // ---------------------------------------------------------------------------
+  // Utilità comuni
+  // ---------------------------------------------------------------------------
+  const byId = id => LOCATIONS.find(l => l.id === id);
+  const isDesktop = () => matchMedia('(min-width: 900px)').matches;
+
+
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ---- meteo ----
+  const weather = {};
+
+  async function loadWeather(force = false) {
+    try {
+      const c = JSON.parse(store('wx-opt') || 'null');
+      if (!force && c && Date.now() - c.t < REFRESH_MS && c.ids.join() === LOCATIONS.map(l => l.id).join()) {
+        c.data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
+        return onWeather();
+      }
+    } catch {}
+    const q = new URLSearchParams({
+      latitude: LOCATIONS.map(l => l.lat).join(','), longitude: LOCATIONS.map(l => l.lon).join(','),
+      elevation: LOCATIONS.map(l => l.alt).join(','),
+      current: 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum',
+      timezone: 'Europe/Rome', forecast_days: '4',
+    });
+    try {
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+      if (!r.ok) throw new Error(r.status);
+      let data = await r.json();
+      if (!Array.isArray(data)) data = [data];
+      data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
+      store('wx-opt', JSON.stringify({ t: Date.now(), ids: LOCATIONS.map(l => l.id), data }));
+      onWeather();
+    } catch { toast('Meteo non disponibile'); }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Stato
+  // ---------------------------------------------------------------------------
+  const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
+  let filter = store('o3-filter') || 'all';
+  if (filter !== 'all' && filter !== 'fav' && !REGIONS.includes(filter)) filter = 'all';
+  let query = '';
+  let selected = null;          // id della località aperta
+  let me = null;                // posizione dell'utente, se concessa
+  const favs = new Set(JSON.parse(store('fav') || '[]'));
+  const saveFavs = () => store('fav', JSON.stringify([...favs]));
+
+  function visibleLocs() {
+    const q = norm(query.trim());
+    return LOCATIONS.filter(l =>
+      (filter === 'all' || (filter === 'fav' ? favs.has(l.id) : l.region === filter)) &&
+      (!q || norm([l.name, l.sub, l.region, ...l.cams.map(c => c.title)].join(' ')).includes(q)));
+  }
+  function km(a, b) {
+    const r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Mappa
+  // ---------------------------------------------------------------------------
+  const map = L.map('map', { zoomControl: false, attributionControl: false })
+    .setView([44.6, 11.2], 7);
+  // in basso la coprirebbe il pannello: l'attribuzione (obbligatoria) va in alto
+  L.control.attribution({ position: 'topright', prefix: false }).addTo(map);
+  // OpenTopoMap: mappa topografica (curve di livello, rilievo), nessuna chiave richiesta
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17, subdomains: 'abc',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM · stile &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+  }).addTo(map);
+  // a zoom basso le etichette si sovrappongono: diventano pallini
+  const zoomClass = () => $('#map').classList.toggle('z-low', map.getZoom() < 8);
+  map.on('zoomend', zoomClass);
+  if (matchMedia('(hover: hover)').matches) L.control.zoom({ position: 'topright' }).addTo(map);
+
+  const markers = {};
+  function pinHTML(l) {
+    const d = weather[l.id];
+    const label = d ? `<i>${wmo(d.current.weather_code)[0]}</i>${Math.round(d.current.temperature_2m)}°` : `<i>📷</i>${l.cams.length}`;
+    return `<div class="pin${selected === l.id ? ' sel' : ''}${favs.has(l.id) ? ' fav' : ''}"><b>${label}</b></div>`;
+  }
+  for (const l of LOCATIONS) {
+    const m = L.marker([l.lat, l.lon], {
+      icon: L.divIcon({ className: '', html: pinHTML(l), iconSize: null }),
+      title: l.name, riseOnHover: true, keyboard: true,
+    });
+    m.on('click', () => openDetail(l.id));
+    markers[l.id] = m;
+  }
+  function refreshPins() {
+    const vis = new Set(visibleLocs().map(l => l.id));
+    for (const l of LOCATIONS) {
+      const m = markers[l.id];
+      if (vis.has(l.id) || selected === l.id) {
+        if (!map.hasLayer(m)) m.addTo(map);
+        m.setIcon(L.divIcon({ className: '', html: pinHTML(l), iconSize: null }));
+        m.setZIndexOffset(selected === l.id ? 1000 : 0);
+      } else if (map.hasLayer(m)) m.remove();
+    }
+  }
+
+  // la parte di mappa coperta dal pannello non conta: centriamo nello spazio libero
+  function freePadding() {
+    if (isDesktop()) return { tl: [440, 20], br: [20, 20] };
+    return { tl: [20, $('.top').offsetHeight + 10], br: [20, sheet.offsetHeight + 10] };
+  }
+  function fitVisible() {
+    const list = visibleLocs(); if (!list.length) return;
+    const p = freePadding();
+    map.fitBounds(L.latLngBounds(list.map(l => [l.lat, l.lon])),
+      { paddingTopLeft: p.tl, paddingBottomRight: p.br, maxZoom: 10, animate: true });
+  }
+  function focusOn(l) {
+    const z = Math.max(map.getZoom(), 10), p = freePadding();
+    const size = map.getSize();
+    // centro dello spazio libero rispetto al centro della mappa
+    const dx = (p.tl[0] - p.br[0]) / 2, dy = (p.tl[1] - p.br[1]) / 2;
+    const pt = map.project([l.lat, l.lon], z).subtract([dx, dy]);
+    map.flyTo(map.unproject(pt, z), z, { duration: .8 });
+    void size;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pannello: altezza regolabile trascinando
+  // ---------------------------------------------------------------------------
+  const sheet = $('#sheet'), body = $('#body');
+  const SNAP = () => {
+    const vh = innerHeight, topH = $('.top').getBoundingClientRect().bottom;
+    return { peek: 150, half: Math.round(vh * .48), full: Math.round(vh - topH + 34) };
+  };
+  let sheetState = 'half';
+  function setSheet(state) {
+    sheetState = state;
+    sheet.style.setProperty('--h', SNAP()[state] + 'px');
+  }
+  (() => {
+    let y0 = null, h0 = 0, t0 = 0;
+    const startDrag = e => {
+      if (isDesktop() || e.target.closest('button, a, input')) return;
+      y0 = e.clientY; h0 = sheet.offsetHeight; t0 = Date.now();
+      sheet.classList.add('dragging');
+      e.currentTarget.setPointerCapture(e.pointerId);
+    };
+    const move = e => {
+      if (y0 === null) return;
+      const s = SNAP();
+      sheet.style.setProperty('--h', Math.min(s.full, Math.max(90, h0 - (e.clientY - y0))) + 'px');
+    };
+    const end = e => {
+      if (y0 === null) return;
+      const dy = e.clientY - y0, v = dy / Math.max(1, Date.now() - t0);   // px/ms
+      y0 = null; sheet.classList.remove('dragging');
+      const s = SNAP(), h = sheet.offsetHeight;
+      let state;
+      if (Math.abs(dy) < 6) state = sheetState === 'peek' ? 'half' : sheetState === 'half' ? 'full' : 'half';  // tocco
+      else if (v < -.5) state = h > s.half ? 'full' : 'half';
+      else if (v > .5) state = h < s.half ? 'peek' : 'half';
+      else state = Object.entries(s).sort((a, b) => Math.abs(a[1] - h) - Math.abs(b[1] - h))[0][0];
+      setSheet(state);
+    };
+    for (const el of [$('#grip'), body]) {
+      // nel corpo si trascina solo dalle intestazioni, il resto scorre
+      el.addEventListener('pointerdown', e => {
+        if (el === body && !e.target.closest('.list-head, .d-head')) return;
+        startDrag(e);
+      });
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    }
+  })();
+  addEventListener('resize', () => { if (!isDesktop()) setSheet(sheetState); });
+
+  // ---------------------------------------------------------------------------
+  // Lista
+  // ---------------------------------------------------------------------------
+  function renderChips() {
+    const mk = (label, key) => `<button class="chip" data-key="${esc(key)}" aria-pressed="${filter === key}">${label}</button>`;
+    $('#chips').innerHTML = mk('Tutte', 'all') + mk('★ Preferiti', 'fav') + REGIONS.map(r => mk(esc(r), r)).join('');
+  }
+  $('#chips').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filter = b.dataset.key; store('o3-filter', filter);
+    renderChips();
+    showList();
+    fitVisible();
+  };
+  $('#q').oninput = e => {
+    query = e.target.value;
+    if (selected) { selected = null; }
+    showList();
+  };
+  $('#q').onkeydown = e => {
+    if (e.key === 'Enter') { const l = visibleLocs()[0]; if (l) { e.target.blur(); openDetail(l.id); } }
+  };
+
+  function rowHTML(l) {
+    const d = weather[l.id];
+    const wx = d ? `${wmo(d.current.weather_code)[0]} ${Math.round(d.current.temperature_2m)}°` : '';
+    const dist = me ? `${Math.round(km(me, l))} km · ` : '';
+    return `<button class="row" data-id="${l.id}">
+      <img class="th" alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(ver(thumbOf(l.cams[0])))}">
+      <span class="meta"><b>${favs.has(l.id) ? '<span class="fav">★</span> ' : ''}${esc(l.name)}</b>
+        <span class="sub">${dist}${esc(l.region)} · ${l.alt} m · ${l.cams.length} webcam</span></span>
+      <span class="wx">${wx}<small>${d ? esc(wmo(d.current.weather_code)[1]) : ''}</small></span>
+    </button>`;
+  }
+
+  function showList() {
+    selected = null;
+    const list = visibleLocs();
+    let h = `<div class="list-head"><h2>${filter === 'fav' ? 'Preferiti' : filter === 'all' ? 'Località' : esc(filter)}</h2>
+      <span>${list.length} · ${list.reduce((a, l) => a + l.cams.length, 0)} webcam</span></div>`;
+    if (!list.length) {
+      h += `<div class="empty">${filter === 'fav' && !query ? 'Nessun preferito.<br>Apri una località e tocca ☆.' : 'Nessuna località trovata.'}</div>`;
+    } else if (me) {
+      h += [...list].sort((a, b) => km(me, a) - km(me, b)).map(rowHTML).join('');
+    } else {
+      for (const r of REGIONS) {
+        const rows = list.filter(l => l.region === r);
+        if (rows.length) h += (filter === 'all' || filter === 'fav' ? `<div class="group">${esc(r)}</div>` : '') + rows.map(rowHTML).join('');
+      }
+    }
+    h += `<div class="credits">Immagini delle rispettive sorgenti · Meteo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>`;
+    body.innerHTML = h;
+    body.scrollTop = 0;
+    refreshPins();
+  }
+  body.addEventListener('click', e => {
+    const row = e.target.closest('.row');
+    if (row) return openDetail(row.dataset.id);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Scheda località
+  // ---------------------------------------------------------------------------
+  function openDetail(id, push = true) {
+    const l = byId(id); if (!l) return;
+    const wasOpen = !!selected;
+    selected = id;
+    if (push) history[wasOpen ? 'replaceState' : 'pushState']({ loc: id }, '');
+    renderDetail();
+    if (!isDesktop() && sheetState === 'peek') setSheet('half');
+    refreshPins();
+    focusOn(l);
+  }
+  function renderDetail() {
+    const l = byId(selected);
+    const d = weather[l.id];
+    let wx = '';
+    if (d) {
+      const c = d.current, dy = d.daily, [ico, label] = wmo(c.weather_code);
+      wx = `<div class="now"><span class="ico">${ico}</span><span class="t">${Math.round(c.temperature_2m)}°</span>
+        <span class="d"><b>${label}</b><br>Vento ${Math.round(c.wind_speed_10m)} km/h, raffiche ${Math.round(c.wind_gusts_10m)} · Umidità ${c.relative_humidity_2m}%</span></div>
+        <div class="days">${dy.time.map((t, i) => `<div>
+          <div class="dn">${i === 0 ? 'Oggi' : new Date(t + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' })}</div>
+          <div class="di">${wmo(dy.weather_code[i])[0]}</div>
+          <b>${Math.round(dy.temperature_2m_max[i])}°</b> <span style="color:var(--muted)">${Math.round(dy.temperature_2m_min[i])}°</span>
+          ${dy.snowfall_sum[i] > 0 ? `<div class="sn">❄ ${dy.snowfall_sum[i].toFixed(0)} cm</div>` : ''}</div>`).join('')}</div>`;
+    }
+    body.innerHTML = `
+      <div class="d-head">
+        <button class="icon-btn" id="back" aria-label="Torna all'elenco"><svg class="i"><use href="#i-back"/></svg></button>
+        <div class="t"><h2>${esc(l.name)}</h2><p>${esc(l.sub)} · ${l.alt} m</p></div>
+        <button class="icon-btn star${favs.has(l.id) ? ' on' : ''}" id="star" aria-label="Preferito" aria-pressed="${favs.has(l.id)}"><svg class="i"><use href="#i-star"/></svg></button>
+      </div>
+      ${wx}
+      <div class="cams">${l.cams.map((c, i) => `
+        <figure class="cam" data-i="${i}">
+          <div class="ph"><img alt="${esc(c.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(ver(thumbOf(c)))}">
+            <div class="err">Immagine non disponibile</div></div>
+          <figcaption><b>${esc(c.title)}</b><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.source.replace(/\s*\(live ↗\)/, ''))} ↗</a></figcaption>
+          ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
+        </figure>`).join('')}</div>`;
+    body.scrollTop = 0;
+    $$('.cam', body).forEach(f => {
+      const img = $('img', f);
+      img.onload = () => f.classList.add('ok');
+      img.onerror = () => f.classList.add('ko');
+      if (img.complete && img.naturalWidth) f.classList.add('ok');
+    });
+  }
+  body.addEventListener('click', e => {
+    if (e.target.closest('#back')) return history.state?.loc ? history.back() : (showList(), fitVisible());
+    if (e.target.closest('#star')) {
+      favs.has(selected) ? favs.delete(selected) : favs.add(selected); saveFavs();
+      const b = $('#star'); b.classList.toggle('on', favs.has(selected)); b.setAttribute('aria-pressed', favs.has(selected));
+      toast(favs.has(selected) ? 'Aggiunta ai preferiti' : 'Rimossa dai preferiti');
+      return refreshPins();
+    }
+    const fig = e.target.closest('.cam');
+    if (fig && !e.target.closest('a')) openLb(+fig.dataset.i);
+  });
+
+  addEventListener('popstate', () => {
+    if (lb.classList.contains('open')) return closeLb(true);
+    if (history.state?.loc) { if (history.state.loc !== selected) openDetail(history.state.loc, false); }
+    else if (selected) { showList(); fitVisible(); }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Visualizzatore a schermo intero (webcam della località aperta)
+  // ---------------------------------------------------------------------------
+  const lb = $('#lb');
+  let lbI = 0;
+  function openLb(i) {
+    lbI = i; lb.classList.add('open');
+    history.pushState({ loc: selected, lb: true }, '');
+    showLb();
+  }
+  function closeLb(fromHistory) {
+    lb.classList.remove('open'); $('#lb-img').removeAttribute('src');
+    if (!fromHistory && history.state?.lb) history.back();
+  }
+  function showLb() {
+    const l = byId(selected), c = l.cams[lbI], img = $('#lb-img');
+    img.src = ver(thumbOf(c));
+    const full = ver(c.img), i = lbI;
+    if (full !== img.src) { const p = new Image(); p.referrerPolicy = 'no-referrer'; p.onload = () => { if (lbI === i) img.src = full; }; p.src = full; }
+    $('#lb-title').textContent = c.title;
+    $('#lb-count').textContent = `${l.name} · ${lbI + 1} di ${l.cams.length}`;
+    $('#lb-src').href = c.link;
+    $('#lb-src').textContent = c.source.replace(/\s*\(live ↗\)/, '') + ' ↗';
+  }
+  const stepLb = d => { const n = byId(selected).cams.length; lbI = (lbI + d + n) % n; showLb(); };
+  $('#lb-close').onclick = () => closeLb();
+  $('#lb-prev').onclick = () => stepLb(-1);
+  $('#lb-next').onclick = () => stepLb(1);
+  $('#lb-area').onclick = e => { if (e.target.id === 'lb-area') closeLb(); };
+  let tp = null;
+  lb.addEventListener('pointerdown', e => { tp = { x: e.clientX, y: e.clientY }; });
+  lb.addEventListener('pointerup', e => {
+    if (!tp) return; const dx = e.clientX - tp.x, dy = e.clientY - tp.y; tp = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+    else if (dy > 90) closeLb();
+  });
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') stepLb(-1); else if (e.key === 'ArrowRight') stepLb(1);
+    } else if (e.key === 'Escape' && selected) { $('#back').click(); }
+    else if ((e.key === 'r' || e.key === 'R') && e.target.tagName !== 'INPUT') refresh(true);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Vicino a me
+  // ---------------------------------------------------------------------------
+  let meMarker = null;
+  $('#locate').onclick = () => {
+    if (me) { me = null; $('#locate').classList.remove('on'); meMarker?.remove(); if (!selected) showList(); return; }
+    if (!navigator.geolocation) return toast('Posizione non disponibile');
+    navigator.geolocation.getCurrentPosition(p => {
+      me = { lat: p.coords.latitude, lon: p.coords.longitude };
+      $('#locate').classList.add('on');
+      meMarker?.remove();
+      meMarker = L.circleMarker([me.lat, me.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(map);
+      if (!selected) showList();
+      toast('Località ordinate per distanza');
+    }, () => toast('Non riesco a leggere la tua posizione'), { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+
+  // ---------------------------------------------------------------------------
+  // Aggiornamento
+  // ---------------------------------------------------------------------------
+  function onWeather() {
+    refreshPins();
+    if (selected) renderDetail(); else showList();
+  }
+  let lastRefresh = 0;
+  function refresh(force) {
+    const v = nextVersion(force), changed = v !== imgVer;
+    imgVer = lastRefresh = v;
+    if (changed) {
+      if (selected) renderDetail(); else showList();
+      if (lb.classList.contains('open')) showLb();
+    }
+    loadWeather(force);
+    if (force) toast('Immagini e meteo aggiornati');
+  }
+  $('#refresh').onclick = () => {
+    const b = $('#refresh'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+    refresh(true);
+  };
+  setInterval(() => { if (!document.hidden && Date.now() - lastRefresh >= REFRESH_MS) refresh(false); }, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - lastRefresh >= REFRESH_MS) refresh(false);
+  });
+
+  // ---------------------------------------------------------------------------
+  imgVer = lastRefresh = nextVersion(false);
+  renderChips();
+  setSheet('half');
+  showList();
+  requestAnimationFrame(() => { fitVisible(); zoomClass(); });
+  loadWeather(false);
+}
 </script>
 </body>
 </html>
