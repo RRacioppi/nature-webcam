@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,35 +17,21 @@
    Tema
    ====================================================================== */
 :root {
-  color-scheme: light;
-  --bg: #f2f2f7;
-  --surface: #ffffff;
-  --fill: rgba(120,120,128,.12);       /* sfondo di pulsanti e chip */
-  --fill-2: rgba(120,120,128,.2);
-  --text: #0b0d12;
-  --muted: #6e6e73;
-  --hair: rgba(60,60,67,.16);
-  --accent: #0a74ff;
+  color-scheme: dark;
+  --bg: #000;
+  --surface: #1c1c1e;
+  --fill: rgba(118,118,128,.24);       /* sfondo di pulsanti e chip */
+  --fill-2: rgba(118,118,128,.34);
+  --text: #f5f5f7;
+  --muted: #98989f;
+  --hair: rgba(255,255,255,.1);
+  --accent: #3d9bff;
   --ok: #30d158; --warn: #ff9f0a; --err: #ff453a;
-  --bar: rgba(242,242,247,.8);
-  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.07);
+  --bar: rgba(12,12,14,.72);
+  --shadow: none;
   --radius: 18px;
   --pad: 16px;
   --ease: cubic-bezier(.2,.8,.2,1);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #000; --surface: #1c1c1e; --fill: rgba(118,118,128,.24); --fill-2: rgba(118,118,128,.34);
-    --text: #f5f5f7; --muted: #98989f; --hair: rgba(255,255,255,.1); --accent: #3d9bff;
-    --bar: rgba(12,12,14,.72); --shadow: none;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #000; --surface: #1c1c1e; --fill: rgba(118,118,128,.24); --fill-2: rgba(118,118,128,.34);
-  --text: #f5f5f7; --muted: #98989f; --hair: rgba(255,255,255,.1); --accent: #3d9bff;
-  --bar: rgba(12,12,14,.72); --shadow: none;
 }
 @media (min-width: 768px) { :root { --pad: 28px; } }
 
@@ -277,7 +262,6 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
-  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -292,7 +276,6 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
       </div>
       <button class="toggle" id="auto" aria-pressed="true" title="Aggiornamento automatico ogni 5 minuti">Auto</button>
       <button class="icon-btn" id="refresh" title="Aggiorna ora (R)" aria-label="Aggiorna ora"><svg class="i"><use href="#i-refresh"/></svg></button>
-      <button class="icon-btn" id="theme" title="Tema chiaro/scuro" aria-label="Cambia tema"><svg class="i"><use href="#i-theme"/></svg></button>
     </div>
     <nav class="row tabs" id="tabs" aria-label="Regioni"></nav>
     <nav class="row sub" id="sub" aria-label="Località"></nav>
@@ -326,24 +309,26 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
 // ---------------------------------------------------------------------------
 const LOCATIONS = [
   {
-    id: 'bobbio',
+    id: 'vittoria',
     region: 'Emilia-Romagna',
-    name: 'Bobbio e Monte Penice',
-    sub: 'Val Trebbia · Bobbio (PC)',
-    alt: 272, lat: 44.7708, lon: 9.3864,
+    name: 'Lago Santo Modenese',
+    sub: 'Rifugio Vittoria · Pievepelago (MO)',
+    alt: 1501, lat: 44.1336, lon: 10.5808,
     cams: [
-      { title: 'Bobbio',
-        img: 'https://webcam.pc.it/webcam/bobbio.jpg',
-        source: 'webcam.pc.it',
-        link: 'https://www.piacenza24.eu/webcam-piacenza/' },
-      { title: 'Vetta del Monte Penice (1460 m)',
-        img: 'https://www.landcheck.it/webcam/penice/penice.jpg',
-        source: 'Landcheck',
-        link: 'https://www.ilmeteo.it/webcam/Bobbio' },
-      { title: 'Cerignale (alta Val Trebbia)',
-        img: 'https://webcam.pc.it/webcam/cerignale.jpg',
-        source: 'webcam.pc.it',
-        link: 'https://www.piacenza24.eu/webcam-piacenza/' },
+      { title: 'Lago dal rifugio',
+        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/05/image/lago-santo-rifugio-vittoria.jpg',
+        source: 'Parchi Emilia Centrale',
+        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/05/lago-santo-rifugio-vittoria/' },
+      { title: 'Lago Santo',
+        img: 'https://www.xposta.it/parco/lagosanto/datiwebcam/lagosanto.jpg',
+        source: 'Rifugio Vittoria',
+        link: 'https://rifugiovittoria.it/weather-station-with-webcam/',
+        note: 'Aggiornamento irregolare' },
+      { title: 'Monte Giovo',
+        img: 'https://www.xposta.it/parco/lagosanto/datiwebcam/giovo1.jpg',
+        source: 'Rifugio Vittoria',
+        link: 'https://rifugiovittoria.it/weather-station-with-webcam/',
+        note: 'Aggiornamento irregolare' },
     ],
   },
   {
@@ -465,26 +450,24 @@ const LOCATIONS = [
     ],
   },
   {
-    id: 'vittoria',
+    id: 'bobbio',
     region: 'Emilia-Romagna',
-    name: 'Lago Santo Modenese',
-    sub: 'Rifugio Vittoria · Pievepelago (MO)',
-    alt: 1501, lat: 44.1336, lon: 10.5808,
+    name: 'Bobbio e Monte Penice',
+    sub: 'Val Trebbia · Bobbio (PC)',
+    alt: 272, lat: 44.7708, lon: 9.3864,
     cams: [
-      { title: 'Lago dal rifugio',
-        img: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/05/image/lago-santo-rifugio-vittoria.jpg',
-        source: 'Parchi Emilia Centrale',
-        link: 'https://webcam-meteo.parchiemiliacentrale.it/webcam/05/lago-santo-rifugio-vittoria/' },
-      { title: 'Lago Santo',
-        img: 'https://www.xposta.it/parco/lagosanto/datiwebcam/lagosanto.jpg',
-        source: 'Rifugio Vittoria',
-        link: 'https://rifugiovittoria.it/weather-station-with-webcam/',
-        note: 'Aggiornamento irregolare' },
-      { title: 'Monte Giovo',
-        img: 'https://www.xposta.it/parco/lagosanto/datiwebcam/giovo1.jpg',
-        source: 'Rifugio Vittoria',
-        link: 'https://rifugiovittoria.it/weather-station-with-webcam/',
-        note: 'Aggiornamento irregolare' },
+      { title: 'Bobbio',
+        img: 'https://webcam.pc.it/webcam/bobbio.jpg',
+        source: 'webcam.pc.it',
+        link: 'https://www.piacenza24.eu/webcam-piacenza/' },
+      { title: 'Vetta del Monte Penice (1460 m)',
+        img: 'https://www.landcheck.it/webcam/penice/penice.jpg',
+        source: 'Landcheck',
+        link: 'https://www.ilmeteo.it/webcam/Bobbio' },
+      { title: 'Cerignale (alta Val Trebbia)',
+        img: 'https://webcam.pc.it/webcam/cerignale.jpg',
+        source: 'webcam.pc.it',
+        link: 'https://www.piacenza24.eu/webcam-piacenza/' },
     ],
   },
   {
@@ -1295,17 +1278,6 @@ window.addEventListener('scroll', () => {
   header.classList.toggle('hide', y > lastY && y > header.offsetHeight);
   lastY = y;
 }, { passive: true });
-
-// --- tema -------------------------------------------------------------------
-const savedTheme = store('theme');
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-$('#theme').onclick = () => {
-  const cur = document.documentElement.dataset.theme
-    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  store('theme', next);
-};
 
 // --- avvio ------------------------------------------------------------------
 filter = store('filter') || 'all';
