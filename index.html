@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Webcam Montagna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -146,6 +146,41 @@ section.loc { margin-bottom: 36px; }
 .lb a { color: #7fb8ff; }
 
 footer { color: var(--muted); font-size: 12px; padding: 24px 0; border-top: 1px solid var(--border); }
+.chip { white-space: nowrap; }
+
+/* mobile */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .wrap { padding: 0 10px; }
+  .bar { gap: 8px; padding: 8px 0; }
+  .bar h1 { font-size: 16px; }
+  #status { order: 10; flex-basis: 100%; font-size: 12px; }
+  button { padding: 8px 12px; }
+  /* filtri su una riga scorrevole orizzontalmente, così l'header resta basso */
+  .chips {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -10px; padding: 0 10px 8px; scroll-padding: 0 10px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip-group { flex-wrap: nowrap; flex: none; }
+  .chips > .chip, .chip-group .chip { flex: none; }
+  main { padding: 14px 0 32px; }
+  section.loc { margin-bottom: 28px; }
+  .loc-head h3 { font-size: 18px; }
+  .loc-head .meta { font-size: 12px; }
+  /* meteo scorrevole invece di andare a capo su 3 righe */
+  .weather {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -10px 10px; padding: 0 10px; scroll-snap-type: x proximity;
+  }
+  .weather::-webkit-scrollbar { display: none; }
+  .wx { flex: none; scroll-snap-align: start; padding: 6px 10px; }
+  .grid { gap: 10px; }
+  .lb .lb-bar { flex-wrap: wrap; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .lb .lb-bar .t { flex-basis: 100%; order: -1; font-size: 13px; }
+  .lb .lb-bar a { margin-right: auto; }
+  .lb button { padding: 10px 16px; }
+}
 </style>
 </head>
 <body>
@@ -822,11 +857,22 @@ let lastRefresh = null;
 
 const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
 const bust = url => url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+// versione più leggera per la griglia, dove la sorgente la offre (foto-webcam.eu)
+const thumbOf = c => c.thumb || c.img.replace(/\/current\/1200\.jpg$/, '/current/640.jpg');
 
 function store(key, val) {
   try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
   catch { return null; }
 }
+
+// --- caricamento pigro -------------------------------------------------------
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    const c = allCams[e.target.dataset.idx];
+    c.inView = e.isIntersecting;
+    if (c.inView && c.stale) loadCam(c);
+  }
+}, { rootMargin: '400px 0px' });
 
 // --- rendering --------------------------------------------------------------
 // regioni nell'ordine di prima comparsa in LOCATIONS
@@ -904,7 +950,10 @@ function renderLoc(loc, parent) {
       $('.overlay', card).textContent = 'Immagine non disponibile';
     };
     $('.frame', card).onclick = () => openLb(idx);
+    card.dataset.idx = idx;
     allCams[idx].card = card;
+    allCams[idx].stale = true;
+    io.observe(card);
     grid.appendChild(card);
   }
   parent.appendChild(sec);
@@ -921,16 +970,25 @@ function applyFilter() {
 }
 
 // --- aggiornamento immagini --------------------------------------------------
+// Le immagini si scaricano solo quando la scheda è (quasi) visibile: le sezioni
+// nascoste dal filtro o lontane nella pagina non vengono caricate.
+function loadCam(c) {
+  c.stale = false;
+  const url = bust(thumbOf(c));
+  const img = $('img', c.card);
+  if (!img.getAttribute('src')) { img.src = url; return; }   // primo caricamento: diretto
+  // aggiornamento: scarica in background e sostituisci solo se riuscito (niente flash)
+  const pre = new Image();
+  pre.referrerPolicy = 'no-referrer';
+  pre.onload = () => { img.src = url; };
+  pre.onerror = () => img.onerror();
+  pre.src = url;
+}
+
 function refreshImages() {
   for (const c of allCams) {
-    // carica in background e sostituisci solo a caricamento riuscito (niente flash)
-    const url = bust(c.img);
-    const pre = new Image();
-    pre.referrerPolicy = 'no-referrer';
-    const img = $('img', c.card);
-    pre.onload = () => { img.src = url; };
-    pre.onerror = () => { if (!img.src) img.src = url; else img.onerror(); };
-    pre.src = url;
+    c.stale = true;
+    if (c.inView) loadCam(c);
   }
   lastRefresh = new Date();
   updateStatus();
@@ -1030,9 +1088,15 @@ function visibleIdx() {
 function openLb(i) { lbIdx = i; lb.classList.add('open'); showLb(); }
 function closeLb() { lb.classList.remove('open'); $('#lb-img').removeAttribute('src'); }
 function showLb() {
-  const c = allCams[lbIdx];
+  const i = lbIdx, c = allCams[i];
   const cardImg = $('img', c.card);
-  $('#lb-img').src = cardImg.src || bust(c.img);
+  const lbImg = $('#lb-img');
+  if (cardImg.src) lbImg.src = cardImg.src;
+  const full = bust(c.img);
+  const pre = new Image();
+  pre.referrerPolicy = 'no-referrer';
+  pre.onload = () => { if (lbIdx === i && lb.classList.contains('open')) lbImg.src = full; };
+  pre.src = full;
   $('#lb-title').textContent = `${c.loc.name} – ${c.title}`;
   $('#lb-src').href = c.link;
 }
@@ -1045,6 +1109,14 @@ function stepLb(dir) {
 $('#lb-prev').onclick = () => stepLb(-1);
 $('#lb-next').onclick = () => stepLb(1);
 $('#lb-close').onclick = closeLb;
+let touchX = null;
+lb.addEventListener('touchstart', e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+});
 lb.onclick = e => { if (e.target === lb || e.target.classList.contains('lb-img')) closeLb(); };
 
 document.addEventListener('keydown', e => {
