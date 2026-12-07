@@ -274,7 +274,7 @@ footer a { color: inherit; text-decoration: underline; text-underline-offset: 2p
         <h1>Webcam</h1>
         <div class="small" id="status">Caricamento…</div>
       </div>
-      <button class="toggle" id="auto" aria-pressed="true" title="Aggiornamento automatico ogni 5 minuti">Auto</button>
+      <button class="toggle" id="auto" aria-pressed="true" title="Aggiornamento automatico ogni 30 minuti">Auto</button>
       <button class="icon-btn" id="refresh" title="Aggiorna ora (R)" aria-label="Aggiorna ora"><svg class="i"><use href="#i-refresh"/></svg></button>
     </div>
     <nav class="row tabs" id="tabs" aria-label="Regioni"></nav>
@@ -932,7 +932,7 @@ const LOCATIONS = [
   },
 ];
 
-const REFRESH_MS = 5 * 60 * 1000;
+const REFRESH_MS = 30 * 60 * 1000;   // un giro di aggiornamento ogni 30 minuti
 
 // ---------------------------------------------------------------------------
 const $ = (s, el = document) => el.querySelector(s);
@@ -945,7 +945,18 @@ let autoOn = true;
 let lastRefresh = null;
 
 const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-const bust = url => url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+// Ogni "giro" di aggiornamento ha un identificativo (l'istante in cui è partito),
+// salvato nel browser. Finché il giro è valido gli URL delle immagini non cambiano,
+// così browser e service worker possono servirle dalla cache.
+let imgVer = 0;
+function nextVersion(force) {
+  const saved = Number(store('imgv')) || 0;
+  if (!force && Date.now() - saved < REFRESH_MS) return saved;
+  const v = Date.now();
+  store('imgv', String(v));
+  return v;
+}
+const ver = url => url + (url.includes('?') ? '&' : '?') + '_v=' + imgVer;
 // versione più leggera per la griglia, dove la sorgente la offre (foto-webcam.eu)
 const thumbOf = c => c.thumb || c.img.replace(/\/current\/1200\.jpg$/, '/current/640.jpg');
 
@@ -1026,7 +1037,7 @@ const io = new IntersectionObserver(entries => {
 
 function loadCam(c) {
   c.stale = false;
-  const url = bust(thumbOf(c));
+  const url = ver(thumbOf(c));
   const img = $('img', c.card);
   if (!img.getAttribute('src')) { img.src = url; return; }   // primo caricamento: diretto
   // aggiornamento: scarica in background e sostituisci solo se riuscito (niente flash)
@@ -1037,12 +1048,17 @@ function loadCam(c) {
   pre.src = url;
 }
 
-function refreshImages() {
-  for (const c of allCams) {
-    c.stale = true;
-    if (c.inView) loadCam(c);
+// force: nuovo giro anche se quello attuale non è scaduto (pulsante Aggiorna)
+function refreshImages(force = false) {
+  const v = nextVersion(force);
+  if (v !== imgVer) {
+    imgVer = v;
+    for (const c of allCams) {
+      c.stale = true;
+      if (c.inView) loadCam(c);
+    }
   }
-  lastRefresh = new Date();
+  lastRefresh = new Date(imgVer);
   updateStatus();
   if (lb.classList.contains('open')) showLb();
 }
@@ -1146,7 +1162,14 @@ const WMO = {
 };
 const wmo = c => WMO[c] || ['❔', '—'];
 
-async function loadWeather() {
+async function loadWeather(force = false) {
+  try {
+    const cached = JSON.parse(store('wx') || 'null');
+    if (!force && cached && Date.now() - cached.t < REFRESH_MS && cached.data.length === LOCATIONS.length) {
+      cached.data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
+      return;
+    }
+  } catch {}
   const q = new URLSearchParams({
     latitude: LOCATIONS.map(l => l.lat).join(','),
     longitude: LOCATIONS.map(l => l.lon).join(','),
@@ -1161,6 +1184,7 @@ async function loadWeather() {
     if (!r.ok) throw new Error(r.status);
     let data = await r.json();
     if (!Array.isArray(data)) data = [data];
+    store('wx', JSON.stringify({ t: Date.now(), data }));
     data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
   } catch (e) {
     LOCATIONS.forEach(l => {
@@ -1224,7 +1248,7 @@ function showLb() {
   const lbImg = $('#lb-img');
   // subito la miniatura già scaricata, poi la versione a piena risoluzione
   if (cardImg.src) lbImg.src = cardImg.src;
-  const full = bust(c.img);
+  const full = ver(c.img);
   const pre = new Image();
   pre.referrerPolicy = 'no-referrer';
   pre.onload = () => { if (lbIdx === i && lb.classList.contains('open')) lbImg.src = full; };
@@ -1266,7 +1290,7 @@ document.addEventListener('keydown', e => {
     else if (e.key === 'ArrowLeft') stepLb(-1);
     else if (e.key === 'ArrowRight') stepLb(1);
   } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    refreshImages(); loadWeather();
+    refreshImages(true); loadWeather(true);
   }
 });
 
@@ -1284,6 +1308,7 @@ filter = store('filter') || 'all';
 if (!validFilter(filter)) filter = 'all';
 autoOn = store('auto') !== '0';
 $('#auto').setAttribute('aria-pressed', String(autoOn));
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
 refreshImages();
 loadWeather();
@@ -1291,7 +1316,7 @@ loadWeather();
 $('#refresh').onclick = () => {
   const b = $('#refresh');
   b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
-  refreshImages(); loadWeather();
+  refreshImages(true); loadWeather(true);
 };
 $('#auto').onclick = () => {
   autoOn = !autoOn;
@@ -1301,11 +1326,11 @@ $('#auto').onclick = () => {
 };
 const due = () => autoOn && Date.now() - lastRefresh >= REFRESH_MS;
 setInterval(() => {
-  if (due() && !document.hidden) { refreshImages(); loadWeather(); }
+  if (due() && !document.hidden) { refreshImages(); loadWeather(true); }
   updateStatus();
 }, 1000);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && due()) { refreshImages(); loadWeather(); }
+  if (!document.hidden && due()) { refreshImages(); loadWeather(true); }
 });
 </script>
 </body>
