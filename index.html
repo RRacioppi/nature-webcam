@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <title>Webcam Montagna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,104 +21,113 @@
   --warn: #b35900;
   --err: #cf222e;
   --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.05);
+  --pad: 12px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1f262e;
-    --text: #e6edf3;
-    --muted: #8b98a5;
-    --border: #2a323c;
-    --accent: #58a6ff;
-    --ok: #3fb950;
-    --warn: #d29922;
-    --err: #f85149;
-    --shadow: 0 1px 2px rgba(0,0,0,.4);
+    --bg: #0d1117; --surface: #161b22; --surface-2: #1f262e; --text: #e6edf3;
+    --muted: #8b98a5; --border: #2a323c; --accent: #58a6ff; --ok: #3fb950;
+    --warn: #d29922; --err: #f85149; --shadow: 0 1px 2px rgba(0,0,0,.4);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --surface-2: #1f262e;
-  --text: #e6edf3;
-  --muted: #8b98a5;
-  --border: #2a323c;
-  --accent: #58a6ff;
-  --ok: #3fb950;
-  --warn: #d29922;
-  --err: #f85149;
-  --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --bg: #0d1117; --surface: #161b22; --surface-2: #1f262e; --text: #e6edf3;
+  --muted: #8b98a5; --border: #2a323c; --accent: #58a6ff; --ok: #3fb950;
+  --warn: #d29922; --err: #f85149; --shadow: 0 1px 2px rgba(0,0,0,.4);
 }
+@media (min-width: 768px) { :root { --pad: 20px; } }
 
+/* ---- base (mobile first) ---- */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg); color: var(--text);
   font: 15px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
+body.locked { overflow: hidden; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+button {
+  font: inherit; font-size: 13px; cursor: pointer; color: var(--text);
+  border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+}
+button:hover { border-color: var(--accent); }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 var(--pad); }
+.small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* riga scorrevole orizzontale, a bordo schermo su mobile */
+.row {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad);
+}
+.row::-webkit-scrollbar { display: none; }
+.row > * { flex: none; }
+
+/* ---- header ---- */
 header.top {
   position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition: transform .25s ease;
 }
-.wrap { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; }
-.bar h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
-.bar .spacer { flex: 1; }
-.status { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-button, .chip {
-  font: inherit; font-size: 13px; cursor: pointer;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  border-radius: 999px; padding: 6px 12px;
-}
-button:hover, .chip:hover { border-color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 0 0 12px; }
-.chip-group {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  padding: 3px; border-radius: 18px; background: var(--surface-2);
-}
-.chip.region { font-weight: 600; border-color: transparent; background: transparent; }
+header.top.hide { transform: translateY(-100%); }
+.bar { display: flex; align-items: center; gap: 6px; padding: 10px 0 8px; }
+.brand { flex: 1; min-width: 0; }
+.brand h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+#status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; font-size: 17px; flex: none; }
+.pill { height: 38px; padding: 0 14px; font-weight: 600; flex: none; }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+nav.tabs { padding-bottom: 8px; }
+.tab { padding: 7px 14px; font-weight: 600; white-space: nowrap; }
+.tab[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+nav.sub { padding-bottom: 10px; }
+nav.sub[hidden] { display: none; }
+.chip { padding: 5px 12px; white-space: nowrap; background: var(--surface-2); border-color: transparent; }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-main { padding: 20px 0 48px; }
+/* ---- contenuto ---- */
+main { padding: 14px 0 32px; }
 .region-title {
   font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
   color: var(--muted); margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
 }
-section.loc { margin-bottom: 36px; }
-.loc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 10px; }
-.loc-head h3 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
-.loc-head .meta { color: var(--muted); font-size: 13px; }
+section.loc { margin-bottom: 30px; }
+.loc-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.loc-head .names { flex: 1; min-width: 0; }
+.loc-head h3 { font-size: 18px; margin: 0; letter-spacing: -.01em; line-height: 1.25; }
+.loc-head .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.now { display: flex; align-items: center; gap: 6px; flex: none; text-align: right; }
+.now .ico { font-size: 26px; line-height: 1; }
+.now .t { font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
-.weather {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+.forecast { margin-bottom: 10px; }
+.day {
+  display: flex; align-items: center; gap: 8px; font-size: 13px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px;
 }
-.wx {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 8px 12px; display: flex; align-items: center; gap: 10px; min-width: 0;
-}
-.wx .ico { font-size: 22px; line-height: 1; }
-.wx .big { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.wx .small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.wx.now { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.day .ico { font-size: 18px; line-height: 1; }
+.day.cur { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.day b { font-weight: 600; }
 
-.grid {
-  display: grid; gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+/* webcam: carosello su mobile, griglia su desktop */
+.cams {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 10px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 var(--pad);
 }
+.cams::-webkit-scrollbar { display: none; }
+.cams.single { grid-auto-columns: 100%; }
 .cam {
+  scroll-snap-align: start; min-width: 0;
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
 }
-.cam .frame {
-  position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); cursor: zoom-in;
-}
+.cam .frame { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); cursor: zoom-in; }
 .cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .cam .overlay {
   position: absolute; inset: 0; display: grid; place-items: center;
@@ -126,75 +137,69 @@ section.loc { margin-bottom: 36px; }
 .cam.error .overlay { color: var(--err); }
 .cam .info { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; }
 .cam .title { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cam .src { color: var(--muted); white-space: nowrap; font-size: 12px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
 .cam .note { color: var(--warn); font-size: 12px; padding: 0 12px 8px; margin-top: -4px; }
-.cam .src { color: var(--muted); white-space: nowrap; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
 .cam.loaded .dot { background: var(--ok); }
 .cam.error .dot { background: var(--err); }
 
-/* lightbox */
+.dots { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+.dots button { width: 22px; height: 22px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.dots button::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all .2s; }
+.dots button.on::after { background: var(--accent); width: 16px; border-radius: 3px; }
+
+@media (min-width: 768px) {
+  .row { flex-wrap: wrap; overflow: visible; margin: 0; padding-left: 0; padding-right: 0; }
+  .bar { padding: 12px 0 10px; }
+  .brand h1 { font-size: 19px; }
+  main { padding-top: 22px; }
+  .loc-head h3 { font-size: 21px; }
+  .loc-head .meta { font-size: 13px; }
+  .cams {
+    grid-auto-flow: row; grid-auto-columns: auto;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px;
+    overflow: visible; margin: 0; padding: 0;
+  }
+  .cams.single { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .dots { display: none; }
+}
+
+/* ---- lightbox ---- */
 .lb {
-  position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.92);
-  display: none; flex-direction: column;
+  position: fixed; inset: 0; z-index: 50; background: #000;
+  display: none; flex-direction: column; color: #e6edf3;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 .lb.open { display: flex; }
-.lb .lb-img { flex: 1; min-height: 0; display: grid; place-items: center; padding: 8px; }
+.lb-top, .lb-bottom { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.lb-top .t { flex: 1; min-width: 0; font-size: 14px; }
+.lb-top .t b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-img { flex: 1; min-height: 0; display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
 .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.lb .lb-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #e6edf3; font-size: 14px; }
-.lb .lb-bar .t { flex: 1; min-width: 0; }
+.lb-bottom { justify-content: space-between; }
 .lb button { background: #1f262e; border-color: #3a444f; color: #e6edf3; }
-.lb a { color: #7fb8ff; }
+.lb .nav-btn { height: 44px; min-width: 64px; font-size: 18px; }
+.lb a { color: #7fb8ff; font-size: 14px; }
+.lb .counter { color: #8b98a5; font-size: 12px; }
 
-footer { color: var(--muted); font-size: 12px; padding: 24px 0; border-top: 1px solid var(--border); }
-.chip { white-space: nowrap; }
-
-/* mobile */
-@media (max-width: 640px) {
-  body { font-size: 14px; }
-  .wrap { padding: 0 10px; }
-  .bar { gap: 8px; padding: 8px 0; }
-  .bar h1 { font-size: 16px; }
-  #status { order: 10; flex-basis: 100%; font-size: 12px; }
-  button { padding: 8px 12px; }
-  /* filtri su una riga scorrevole orizzontalmente, così l'header resta basso */
-  .chips {
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin: 0 -10px; padding: 0 10px 8px; scroll-padding: 0 10px;
-  }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip-group { flex-wrap: nowrap; flex: none; }
-  .chips > .chip, .chip-group .chip { flex: none; }
-  main { padding: 14px 0 32px; }
-  section.loc { margin-bottom: 28px; }
-  .loc-head h3 { font-size: 18px; }
-  .loc-head .meta { font-size: 12px; }
-  /* meteo scorrevole invece di andare a capo su 3 righe */
-  .weather {
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin: 0 -10px 10px; padding: 0 10px; scroll-snap-type: x proximity;
-  }
-  .weather::-webkit-scrollbar { display: none; }
-  .wx { flex: none; scroll-snap-align: start; padding: 6px 10px; }
-  .grid { gap: 10px; }
-  .lb .lb-bar { flex-wrap: wrap; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
-  .lb .lb-bar .t { flex-basis: 100%; order: -1; font-size: 13px; }
-  .lb .lb-bar a { margin-right: auto; }
-  .lb button { padding: 10px 16px; }
-}
+footer { color: var(--muted); font-size: 12px; padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+@media (hover: none) { .kbd { display: none; } }
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <div class="bar">
-      <h1>Webcam Montagna</h1>
-      <span class="status" id="status">Caricamento…</span>
-      <span class="spacer"></span>
-      <label class="status"><input type="checkbox" id="auto" checked> auto 5 min</label>
-      <button id="refresh" title="Aggiorna ora (R)">↻ Aggiorna</button>
-      <button id="theme" title="Tema chiaro/scuro">◐</button>
+      <div class="brand">
+        <h1>Webcam Montagna</h1>
+        <div class="small" id="status">Caricamento…</div>
+      </div>
+      <button class="pill" id="auto" aria-pressed="true" title="Aggiornamento automatico ogni 5 minuti">Auto</button>
+      <button class="icon-btn" id="refresh" title="Aggiorna ora (R)" aria-label="Aggiorna ora">↻</button>
+      <button class="icon-btn" id="theme" title="Tema chiaro/scuro" aria-label="Cambia tema">◐</button>
     </div>
-    <div class="chips" id="chips"></div>
+    <nav class="row tabs" id="tabs" aria-label="Regioni"></nav>
+    <nav class="row sub" id="sub" aria-label="Località"></nav>
   </div>
 </header>
 
@@ -203,17 +208,20 @@ footer { color: var(--muted); font-size: 12px; padding: 24px 0; border-top: 1px 
 <div class="wrap"><footer>
   Immagini di proprietà delle rispettive sorgenti, caricate direttamente dai loro server.
   Meteo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
-  Scorciatoie: <b>R</b> aggiorna · clic su un'immagine per ingrandire · <b>← →</b> scorri · <b>Esc</b> chiudi.
+  Tocca un'immagine per ingrandirla, scorri per passare alla successiva.
+  <span class="kbd">Scorciatoie: <b>R</b> aggiorna · <b>← →</b> scorri · <b>Esc</b> chiudi.</span>
 </footer></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true">
-  <div class="lb-img"><img id="lb-img" alt="" referrerpolicy="no-referrer"></div>
-  <div class="lb-bar">
-    <button id="lb-prev" aria-label="Precedente">←</button>
-    <div class="t" id="lb-title"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Webcam a schermo intero">
+  <div class="lb-top">
+    <div class="t"><b id="lb-title"></b><span class="counter" id="lb-count"></span></div>
+    <button class="icon-btn" id="lb-close" aria-label="Chiudi">✕</button>
+  </div>
+  <div class="lb-img" id="lb-area"><img id="lb-img" alt="" referrerpolicy="no-referrer"></div>
+  <div class="lb-bottom">
+    <button class="nav-btn" id="lb-prev" aria-label="Precedente">←</button>
     <a id="lb-src" target="_blank" rel="noopener">sorgente ↗</a>
-    <button id="lb-next" aria-label="Successiva">→</button>
-    <button id="lb-close" aria-label="Chiudi">✕</button>
+    <button class="nav-btn" id="lb-next" aria-label="Successiva">→</button>
   </div>
 </div>
 
@@ -850,9 +858,12 @@ const REFRESH_MS = 5 * 60 * 1000;
 
 // ---------------------------------------------------------------------------
 const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const main = $('#main');
+const header = $('#top');
 const allCams = [];   // lista piatta per il lightbox
 let filter = 'all';
+let autoOn = true;
 let lastRefresh = null;
 
 const fmtTime = d => d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
@@ -865,113 +876,76 @@ function store(key, val) {
   catch { return null; }
 }
 
+// --- filtri -----------------------------------------------------------------
+// regioni nell'ordine di prima comparsa in LOCATIONS
+const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
+const regionKey = r => 'r:' + r;
+const locById = id => LOCATIONS.find(l => l.id === id);
+
+// filtro: 'all', id di una località oppure 'r:<regione>'
+const matches = loc => filter === 'all' || filter === loc.id || filter === regionKey(loc.region);
+function activeRegion() {
+  if (filter === 'all') return null;
+  if (filter.startsWith('r:')) return filter.slice(2);
+  return locById(filter)?.region ?? null;
+}
+const validFilter = f => f === 'all' || LOCATIONS.some(l => l.id === f || regionKey(l.region) === f);
+
+function setFilter(f) {
+  filter = f;
+  store('filter', f);
+  renderNav();
+  applyFilter();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navBtn(label, key, cls, pressed) {
+  const b = document.createElement('button');
+  b.className = cls;
+  b.textContent = label;
+  b.setAttribute('aria-pressed', String(pressed));
+  b.onclick = () => setFilter(key);
+  return b;
+}
+
+function renderNav() {
+  const reg = activeRegion();
+  const tabs = $('#tabs'), sub = $('#sub');
+  tabs.replaceChildren(
+    navBtn('Tutte', 'all', 'tab', filter === 'all'),
+    ...REGIONS.map(r => navBtn(r, regionKey(r), 'tab', r === reg)));
+  sub.hidden = !reg;
+  if (reg) {
+    sub.replaceChildren(...LOCATIONS.filter(l => l.region === reg)
+      .map(l => navBtn(l.name, l.id, 'chip', filter === l.id)));
+  }
+  // porta in vista il bottone attivo nelle righe scorrevoli
+  for (const b of $$('#tabs [aria-pressed="true"], #sub [aria-pressed="true"]')) {
+    const row = b.parentElement;
+    if (row.scrollWidth > row.clientWidth) {
+      row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+    }
+  }
+}
+
+function applyFilter() {
+  for (const loc of LOCATIONS) $(`section.loc[data-id="${loc.id}"]`).hidden = !matches(loc);
+  $$('.region-block').forEach(b => {
+    b.hidden = !LOCATIONS.some(l => l.region === b.dataset.region && matches(l));
+  });
+}
+
 // --- caricamento pigro -------------------------------------------------------
+// Le immagini si scaricano solo quando la scheda è (quasi) visibile: sezioni
+// nascoste dal filtro, lontane nella pagina o in fondo al carosello aspettano.
 const io = new IntersectionObserver(entries => {
   for (const e of entries) {
     const c = allCams[e.target.dataset.idx];
     c.inView = e.isIntersecting;
     if (c.inView && c.stale) loadCam(c);
   }
-}, { rootMargin: '400px 0px' });
+}, { rootMargin: '400px 50%' });
 
-// --- rendering --------------------------------------------------------------
-// regioni nell'ordine di prima comparsa in LOCATIONS
-const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
-const regionKey = r => 'r:' + r;
-
-// filtro: 'all', id di una località oppure 'r:<regione>'
-const matches = loc => filter === 'all' || filter === loc.id || filter === regionKey(loc.region);
-
-function chip(label, key, cls = 'chip') {
-  const b = document.createElement('button');
-  b.className = cls;
-  b.textContent = label;
-  b.dataset.key = key;
-  b.onclick = () => { filter = key; store('filter', filter); applyFilter(); };
-  return b;
-}
-
-function render() {
-  const chips = $('#chips');
-  chips.innerHTML = '';
-  chips.appendChild(chip('Tutte', 'all'));
-  for (const r of REGIONS) {
-    const g = document.createElement('div');
-    g.className = 'chip-group';
-    g.appendChild(chip(r, regionKey(r), 'chip region'));
-    LOCATIONS.filter(l => l.region === r).forEach(l => g.appendChild(chip(l.name, l.id)));
-    chips.appendChild(g);
-  }
-
-  for (const r of REGIONS) {
-    const block = document.createElement('div');
-    block.className = 'region-block';
-    block.dataset.region = r;
-    block.innerHTML = `<h2 class="region-title">${r}</h2>`;
-    for (const loc of LOCATIONS.filter(l => l.region === r)) renderLoc(loc, block);
-    main.appendChild(block);
-  }
-  applyFilter();
-}
-
-function renderLoc(loc, parent) {
-  const sec = document.createElement('section');
-  sec.className = 'loc';
-  sec.dataset.id = loc.id;
-  sec.innerHTML = `
-    <div class="loc-head">
-      <h3>${loc.name}</h3>
-      <span class="meta">${loc.sub} · ${loc.alt} m</span>
-    </div>
-    <div class="weather" id="wx-${loc.id}"><div class="wx"><span class="small">Meteo in caricamento…</span></div></div>
-    <div class="grid"></div>`;
-  const grid = $('.grid', sec);
-
-  for (const cam of loc.cams) {
-    const idx = allCams.length;
-    allCams.push({ ...cam, loc });
-    const card = document.createElement('article');
-    card.className = 'cam';
-    card.innerHTML = `
-      <div class="frame">
-        <img alt="${loc.name} – ${cam.title}" referrerpolicy="no-referrer" decoding="async">
-        <div class="overlay">Caricamento…</div>
-      </div>
-      <div class="info">
-        <span class="dot"></span>
-        <span class="title">${cam.title}</span>
-        <a class="src" href="${cam.link}" target="_blank" rel="noopener">${cam.source}</a>
-      </div>
-      ${cam.note ? `<div class="note">${cam.note}</div>` : ''}`;
-    const img = $('img', card);
-    img.onload = () => { card.classList.add('loaded'); card.classList.remove('error'); };
-    img.onerror = () => {
-      card.classList.remove('loaded'); card.classList.add('error');
-      $('.overlay', card).textContent = 'Immagine non disponibile';
-    };
-    $('.frame', card).onclick = () => openLb(idx);
-    card.dataset.idx = idx;
-    allCams[idx].card = card;
-    allCams[idx].stale = true;
-    io.observe(card);
-    grid.appendChild(card);
-  }
-  parent.appendChild(sec);
-}
-
-function applyFilter() {
-  for (const loc of LOCATIONS) $(`section.loc[data-id="${loc.id}"]`).hidden = !matches(loc);
-  document.querySelectorAll('.region-block').forEach(b => {
-    b.hidden = !LOCATIONS.some(l => l.region === b.dataset.region && matches(l));
-  });
-  document.querySelectorAll('#chips .chip').forEach(b => {
-    b.setAttribute('aria-pressed', String(filter === b.dataset.key));
-  });
-}
-
-// --- aggiornamento immagini --------------------------------------------------
-// Le immagini si scaricano solo quando la scheda è (quasi) visibile: le sezioni
-// nascoste dal filtro o lontane nella pagina non vengono caricate.
 function loadCam(c) {
   c.stale = false;
   const url = bust(thumbOf(c));
@@ -997,13 +971,90 @@ function refreshImages() {
 
 function updateStatus() {
   if (!lastRefresh) return;
-  const auto = $('#auto').checked;
-  let s = `Aggiornato alle ${fmtTime(lastRefresh)}`;
-  if (auto) {
+  let s = `Aggiornato ${fmtTime(lastRefresh)}`;
+  if (autoOn) {
     const left = Math.max(0, Math.round((lastRefresh.getTime() + REFRESH_MS - Date.now()) / 1000));
-    s += ` · prossimo tra ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    s += ` · prossimo ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   }
   $('#status').textContent = s;
+}
+
+// --- rendering --------------------------------------------------------------
+function render() {
+  renderNav();
+  for (const r of REGIONS) {
+    const block = document.createElement('div');
+    block.className = 'region-block';
+    block.dataset.region = r;
+    block.innerHTML = `<h2 class="region-title">${r}</h2>`;
+    for (const loc of LOCATIONS.filter(l => l.region === r)) renderLoc(loc, block);
+    main.appendChild(block);
+  }
+  applyFilter();
+}
+
+function renderLoc(loc, parent) {
+  const n = loc.cams.length;
+  const sec = document.createElement('section');
+  sec.className = 'loc';
+  sec.dataset.id = loc.id;
+  sec.innerHTML = `
+    <div class="loc-head">
+      <div class="names">
+        <h3>${loc.name}</h3>
+        <div class="meta">${loc.sub} · ${loc.alt} m</div>
+      </div>
+      <div class="now" id="now-${loc.id}"></div>
+    </div>
+    <div class="row forecast" id="fc-${loc.id}"><span class="small">Meteo in caricamento…</span></div>
+    <div class="cams${n === 1 ? ' single' : ''}"></div>
+    ${n > 1 ? `<div class="dots">${loc.cams.map((c, i) =>
+      `<button class="${i ? '' : 'on'}" aria-label="${c.title}"></button>`).join('')}</div>` : ''}`;
+  const track = $('.cams', sec);
+
+  for (const cam of loc.cams) {
+    const idx = allCams.length;
+    const card = document.createElement('article');
+    card.className = 'cam';
+    card.dataset.idx = idx;
+    card.innerHTML = `
+      <div class="frame">
+        <img alt="${loc.name} – ${cam.title}" referrerpolicy="no-referrer" decoding="async">
+        <div class="overlay">Caricamento…</div>
+      </div>
+      <div class="info">
+        <span class="dot"></span>
+        <span class="title">${cam.title}</span>
+        <a class="src" href="${cam.link}" target="_blank" rel="noopener">${cam.source}</a>
+      </div>
+      ${cam.note ? `<div class="note">${cam.note}</div>` : ''}`;
+    const img = $('img', card);
+    img.onload = () => { card.classList.add('loaded'); card.classList.remove('error'); };
+    img.onerror = () => {
+      card.classList.remove('loaded'); card.classList.add('error');
+      $('.overlay', card).textContent = 'Immagine non disponibile';
+    };
+    $('.frame', card).onclick = () => openLb(idx);
+    allCams.push({ ...cam, loc, card, stale: true, inView: false });
+    track.appendChild(card);
+    io.observe(card);
+  }
+
+  // indicatori del carosello (solo mobile)
+  if (n > 1) {
+    const dots = $$('.dots button', sec);
+    const cards = [...track.children];
+    dots.forEach((d, i) => {
+      d.onclick = () => track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    });
+    track.addEventListener('scroll', () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      const i = track.scrollLeft >= max - 2 ? n - 1 : Math.round(track.scrollLeft / step);
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    }, { passive: true });
+  }
+  parent.appendChild(sec);
 }
 
 // --- meteo (Open-Meteo, nessuna chiave richiesta) ----------------------------
@@ -1039,7 +1090,7 @@ async function loadWeather() {
     data.forEach((d, i) => renderWeather(LOCATIONS[i], d));
   } catch (e) {
     LOCATIONS.forEach(l => {
-      $('#wx-' + l.id).innerHTML = '<div class="wx"><span class="small">Meteo non disponibile</span></div>';
+      $('#fc-' + l.id).innerHTML = '<span class="small">Meteo non disponibile</span>';
     });
   }
 }
@@ -1047,16 +1098,18 @@ async function loadWeather() {
 function renderWeather(loc, d) {
   const c = d.current, dy = d.daily;
   const [ico, label] = wmo(c.weather_code);
+  $('#now-' + loc.id).innerHTML = `
+    <span class="ico" title="${label}">${ico}</span>
+    <div>
+      <div class="t">${Math.round(c.temperature_2m)}°</div>
+      <div class="small">ora</div>
+    </div>`;
+
   let html = `
-    <div class="wx now" title="${label}">
-      <span class="ico">${ico}</span>
+    <div class="day cur">
       <div>
-        <div class="big">${Math.round(c.temperature_2m)}°</div>
-        <div class="small">Ora · ${label}</div>
-      </div>
-      <div class="small">
-        💨 ${Math.round(c.wind_speed_10m)} km/h (raff. ${Math.round(c.wind_gusts_10m)})<br>
-        💧 ${c.relative_humidity_2m}%
+        <div><b>${label}</b></div>
+        <div class="small">💨 ${Math.round(c.wind_speed_10m)} km/h · raff. ${Math.round(c.wind_gusts_10m)} · 💧 ${c.relative_humidity_2m}%</div>
       </div>
     </div>`;
   for (let i = 0; i < dy.time.length; i++) {
@@ -1067,38 +1120,49 @@ function renderWeather(loc, d) {
       ? `❄ ${dy.snowfall_sum[i].toFixed(1)} cm`
       : dy.precipitation_sum[i] > 0 ? `☂ ${dy.precipitation_sum[i].toFixed(1)} mm` : '';
     html += `
-      <div class="wx" title="${dl}">
+      <div class="day" title="${dl}">
         <span class="ico">${di}</span>
         <div>
-          <div class="small">${day}</div>
+          <div class="small">${day}${precip ? ' · ' + precip : ''}</div>
           <div>${Math.round(dy.temperature_2m_min[i])}° / <b>${Math.round(dy.temperature_2m_max[i])}°</b></div>
-          ${precip ? `<div class="small">${precip}</div>` : ''}
         </div>
       </div>`;
   }
-  $('#wx-' + loc.id).innerHTML = html;
+  $('#fc-' + loc.id).innerHTML = html;
 }
 
 // --- lightbox ---------------------------------------------------------------
 const lb = $('#lb');
 let lbIdx = 0;
-function visibleIdx() {
-  return allCams.map((c, i) => i).filter(i => matches(allCams[i].loc));
+const visibleIdx = () => allCams.map((c, i) => i).filter(i => matches(allCams[i].loc));
+
+function openLb(i) {
+  lbIdx = i;
+  lb.classList.add('open');
+  document.body.classList.add('locked');
+  showLb();
 }
-function openLb(i) { lbIdx = i; lb.classList.add('open'); showLb(); }
-function closeLb() { lb.classList.remove('open'); $('#lb-img').removeAttribute('src'); }
+function closeLb() {
+  lb.classList.remove('open');
+  document.body.classList.remove('locked');
+  $('#lb-img').removeAttribute('src');
+}
 function showLb() {
   const i = lbIdx, c = allCams[i];
   const cardImg = $('img', c.card);
   const lbImg = $('#lb-img');
+  // subito la miniatura già scaricata, poi la versione a piena risoluzione
   if (cardImg.src) lbImg.src = cardImg.src;
   const full = bust(c.img);
   const pre = new Image();
   pre.referrerPolicy = 'no-referrer';
   pre.onload = () => { if (lbIdx === i && lb.classList.contains('open')) lbImg.src = full; };
   pre.src = full;
+  const v = visibleIdx();
   $('#lb-title').textContent = `${c.loc.name} – ${c.title}`;
+  $('#lb-count').textContent = `${v.indexOf(i) + 1} di ${v.length}`;
   $('#lb-src').href = c.link;
+  $('#lb-src').textContent = `${c.source} ↗`;
 }
 function stepLb(dir) {
   const v = visibleIdx();
@@ -1109,25 +1173,40 @@ function stepLb(dir) {
 $('#lb-prev').onclick = () => stepLb(-1);
 $('#lb-next').onclick = () => stepLb(1);
 $('#lb-close').onclick = closeLb;
-let touchX = null;
-lb.addEventListener('touchstart', e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+$('#lb-area').onclick = e => { if (e.target.id === 'lb-area') closeLb(); };
+
+// swipe: sinistra/destra cambia webcam, giù chiude
+let touch = null;
+lb.addEventListener('touchstart', e => {
+  touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
 lb.addEventListener('touchend', e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  touchX = null;
-  if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.x;
+  const dy = e.changedTouches[0].clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLb();
 });
-lb.onclick = e => { if (e.target === lb || e.target.classList.contains('lb-img')) closeLb(); };
 
 document.addEventListener('keydown', e => {
   if (lb.classList.contains('open')) {
     if (e.key === 'Escape') closeLb();
     else if (e.key === 'ArrowLeft') stepLb(-1);
     else if (e.key === 'ArrowRight') stepLb(1);
-  } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) {
+  } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
     refreshImages(); loadWeather();
   }
 });
+
+// --- header che si nasconde scorrendo verso il basso -------------------------
+let lastY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (Math.abs(y - lastY) < 8) return;
+  header.classList.toggle('hide', y > lastY && y > header.offsetHeight);
+  lastY = y;
+}, { passive: true });
 
 // --- tema -------------------------------------------------------------------
 const savedTheme = store('theme');
@@ -1142,23 +1221,27 @@ $('#theme').onclick = () => {
 
 // --- avvio ------------------------------------------------------------------
 filter = store('filter') || 'all';
-if (filter !== 'all' && !LOCATIONS.some(l => l.id === filter || regionKey(l.region) === filter)) filter = 'all';
+if (!validFilter(filter)) filter = 'all';
+autoOn = store('auto') !== '0';
+$('#auto').setAttribute('aria-pressed', String(autoOn));
 render();
 refreshImages();
 loadWeather();
 
 $('#refresh').onclick = () => { refreshImages(); loadWeather(); };
+$('#auto').onclick = () => {
+  autoOn = !autoOn;
+  store('auto', autoOn ? '1' : '0');
+  $('#auto').setAttribute('aria-pressed', String(autoOn));
+  updateStatus();
+};
+const due = () => autoOn && Date.now() - lastRefresh >= REFRESH_MS;
 setInterval(() => {
-  if ($('#auto').checked && !document.hidden && Date.now() - lastRefresh >= REFRESH_MS) {
-    refreshImages();
-    loadWeather();
-  }
+  if (due() && !document.hidden) { refreshImages(); loadWeather(); }
   updateStatus();
 }, 1000);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && $('#auto').checked && Date.now() - lastRefresh >= REFRESH_MS) {
-    refreshImages(); loadWeather();
-  }
+  if (!document.hidden && due()) { refreshImages(); loadWeather(); }
 });
 </script>
 </body>
