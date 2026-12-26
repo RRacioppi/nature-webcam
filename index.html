@@ -573,16 +573,23 @@ html.ui-mappa .zoombar.compact .track { display: none; }
 html.ui-mappa .zoombar.off { display: none; }
 html.ui-mappa .icon-btn:disabled { opacity: .3; cursor: default; }
 html.ui-mappa .daybar {
-  position: absolute; left: 10px; right: 10px; top: -64px; height: 54px; border-radius: 27px;
+  position: absolute; left: 10px; right: 10px; top: -80px; height: 70px; border-radius: 24px;
   display: flex; align-items: center; padding: 0 6px; transition: opacity .2s;
 }
 html.ui-mappa .sheet.full .daybar { opacity: 0; pointer-events: none; }
 html.ui-mappa .daybar .scale { flex: 1; min-width: 0; }
-html.ui-mappa .daybar .names { display: grid; grid-template-columns: repeat(7, 1fr); }
-html.ui-mappa .daybar .names button { height: 22px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
-html.ui-mappa .daybar .names button[aria-pressed="true"] { color: var(--accent); font-weight: 800; }
+html.ui-mappa .daybar .names { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+html.ui-mappa .daybar .names button { height: 38px; font-size: 11px; line-height: 1.2; font-weight: 500; color: var(--muted); text-align: center; }
+html.ui-mappa .daybar .names b { display: block; width: fit-content; margin: 1px auto 0; padding: 2px 4px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+html.ui-mappa .daybar .names button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+html.ui-mappa .daybar .names button[aria-pressed="true"] b { background: var(--accent); color: #fff; }
 /* il centro del cursore (20 px) cade esattamente sotto il nome del giorno */
 html.ui-mappa .daybar input { display: block; width: calc(100% * 6 / 7 + 20px); margin: 0 0 0 calc(100% / 14 - 10px); height: 24px; }
+@media (max-width: 400px) {   /* telefoni stretti: più spazio alle date */
+  html.ui-mappa .daybar .icon-btn { width: 30px; }
+  html.ui-mappa .daybar .names b { padding: 2px; }
+}
+@media (max-width: 350px) { html.ui-mappa .daybar .icon-btn { display: none; } }
 html.ui-mappa input[type="range"] { -webkit-appearance: none; appearance: none; background: none; cursor: pointer; touch-action: none; }
 html.ui-mappa input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #d0d5dd; }
 html.ui-mappa input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: #d0d5dd; }
@@ -1799,8 +1806,8 @@ async function viewMappa() {
 
   // la parte di mappa coperta dal pannello non conta: centriamo nello spazio libero
   function freePadding() {
-    if (isDesktop()) return { tl: [460, 40], br: [76, 96] };
-    return { tl: [30, $('.top').offsetHeight + 40], br: [60, sheet.offsetHeight + 74] };
+    if (isDesktop()) return { tl: [460, 40], br: [76, 112] };
+    return { tl: [30, $('.top').offsetHeight + 40], br: [60, sheet.offsetHeight + 90] };
   }
   function fitVisible() {
     const list = visibleLocs(); if (!list.length) return;
@@ -1842,9 +1849,9 @@ async function viewMappa() {
   // sul telefono la barra si accorcia (o sparisce) se il pannello le toglie spazio
   function layoutZoom(sheetH) {
     const bar = $('#zoombar');
-    const room = isDesktop() ? 260 : innerHeight - sheetH - 74 - ($('.top').getBoundingClientRect().bottom + 26);
+    const room = isDesktop() ? 260 : innerHeight - sheetH - 86 - ($('.top').getBoundingClientRect().bottom + 26);
     const track = Math.min(150, room - 80);
-    bar.classList.toggle('off', room < 80);
+    bar.classList.toggle('off', room < 78);
     bar.classList.toggle('compact', track < 60);
     bar.style.setProperty('--track', Math.max(60, track) + 'px');
   }
@@ -1854,7 +1861,7 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   function renderDays() {
     $('#day-names').innerHTML = Array.from({ length: DAYS }, (_, i) =>
-      `<button data-day="${i}" aria-pressed="${i === day}" aria-label="${i ? dayFmt(i, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso'}">${i ? dayFmt(i, { weekday: 'short' }) : 'Ora'}</button>`).join('');
+      `<button data-day="${i}" aria-pressed="${i === day}" aria-label="${i ? dayFmt(i, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso'}">${i ? dayFmt(i, { weekday: 'short' }) : 'Ora'}<b>${dayFmt(i, { day: '2-digit', month: '2-digit' })}</b></button>`).join('');
     const r = $('#day');
     r.value = day;
     r.setAttribute('aria-valuetext', day ? dayFmt(day, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso');
