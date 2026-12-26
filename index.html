@@ -318,7 +318,7 @@ html.ui-storie {
   --fill-2: rgba(255,255,255,.16);
   --text: #f4f4f6;
   --muted: #9b9ba4;
-  --accent: #ffb340;          /* ambra: colore dei preferiti e dei controlli attivi */
+  --accent: #ffb340;          /* ambra: colore dei controlli attivi */
   --pad: 16px;
   --r: 22px;
   --ease: cubic-bezier(.2,.8,.2,1);
@@ -374,7 +374,6 @@ html.ui-storie .chip {
   transition: background-color .2s, color .2s;
 }
 html.ui-storie .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-html.ui-storie .chip.fav[aria-pressed="true"] { background: var(--accent); color: #241600; }
 
 /* ---- griglia di copertine ---- */
 html.ui-storie main { padding: 6px 0 40px; }
@@ -415,14 +414,6 @@ html.ui-storie .card .wx {
   background: rgba(0,0,0,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 html.ui-storie .card .wx:empty { display: none; }
-html.ui-storie .card .star {
-  position: absolute; top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 50%;
-  display: grid; place-items: center; color: rgba(255,255,255,.85);
-  background: rgba(0,0,0,.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-}
-html.ui-storie .star svg { width: 18px; height: 18px; }
-html.ui-storie .star[aria-pressed="true"] { color: var(--accent); }
-html.ui-storie .star[aria-pressed="true"] svg { fill: currentColor; }
 html.ui-storie .empty { color: var(--muted); text-align: center; padding: 60px 20px; line-height: 1.6; }
 html.ui-storie footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 0 calc(30px + env(safe-area-inset-bottom)); }
 html.ui-storie footer a { text-decoration: underline; text-underline-offset: 2px; }
@@ -523,7 +514,6 @@ html.ui-mappa {
   --hair: rgba(16,24,40,.1);
   --accent: #0e7c66;          /* verde alpino */
   --accent-soft: #e3f3ef;
-  --star: #f5a524;
   --shadow: 0 8px 30px rgba(16,24,40,.14);
   --pad: 16px;
   --ease: cubic-bezier(.2,.8,.2,1);
@@ -563,8 +553,6 @@ html.ui-mappa .pin::after {
 html.ui-mappa .pin.sel { transform: translate(-50%, -100%) scale(1.18); z-index: 1000; }
 html.ui-mappa .pin.sel b { background: var(--accent); color: #fff; }
 html.ui-mappa .pin.sel::after { border-top-color: var(--accent); }
-html.ui-mappa .pin.fav b::before { content: "★"; color: var(--star); font-size: 11px; }
-html.ui-mappa .pin.sel.fav b::before { color: #ffe08a; }
 html.ui-mappa .z-low .pin { transform: translate(-50%, -50%); }
 html.ui-mappa .z-low .pin b { width: 14px; height: 14px; padding: 0; font-size: 0; background: var(--accent); border: 2px solid #fff; }
 html.ui-mappa .z-low .pin b i, html.ui-mappa .z-low .pin b::before, html.ui-mappa .z-low .pin::after { display: none; }
@@ -625,7 +613,6 @@ html.ui-mappa .row:active { background: var(--fill); }
 html.ui-mappa .row .th { width: 76px; height: 50px; border-radius: 10px; object-fit: cover; background: var(--fill); flex: none; }
 html.ui-mappa .row .meta { flex: 1; min-width: 0; }
 html.ui-mappa .row b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html.ui-mappa .row b .fav { color: var(--star); }
 html.ui-mappa .row .sub { display: block; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.ui-mappa .row .wx { flex: none; text-align: right; font-size: 16px; font-weight: 700; }
 html.ui-mappa .row .wx small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
@@ -637,8 +624,6 @@ html.ui-mappa .d-head .t { flex: 1; min-width: 0; padding-top: 4px; }
 html.ui-mappa .d-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
 html.ui-mappa .d-head p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 html.ui-mappa .d-head .icon-btn { background: var(--fill); }
-html.ui-mappa .d-head .star.on { color: var(--star); background: #fff4dc; }
-html.ui-mappa .d-head .star.on svg { fill: currentColor; }
 html.ui-mappa .now {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
   background: var(--accent-soft); color: #0b4f41;
@@ -760,7 +745,6 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -795,7 +779,6 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
     <div class="bars" id="st-bars"></div>
     <div class="st-head">
       <div class="t"><b id="st-name"></b><span id="st-sub"></span></div>
-      <button class="round glass star" id="st-star" aria-label="Preferito"><svg class="i"><use href="#i-star"/></svg></button>
       <button class="round glass" id="st-fit" aria-label="Riempi lo schermo" title="Adatta / riempi"><svg class="i"><use href="#i-expand"/></svg></button>
       <button class="round glass" id="st-close" aria-label="Chiudi"><svg class="i"><use href="#i-close"/></svg></button>
     </div>
@@ -818,7 +801,6 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
   <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -1362,16 +1344,14 @@ function viewStorie() {
   // Stato
   // ---------------------------------------------------------------------------
   const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
-  let filter = store('o2-filter') || 'all';            // 'all' | 'fav' | nome regione
-  if (filter !== 'all' && filter !== 'fav' && !REGIONS.includes(filter)) filter = 'all';
+  let filter = store('o2-filter') || 'all';            // 'all' | nome regione
+  if (filter !== 'all' && !REGIONS.includes(filter)) filter = 'all';
   let query = '';
-  const favs = new Set(JSON.parse(store('fav') || '[]'));
-  const saveFavs = () => store('fav', JSON.stringify([...favs]));
 
   function visibleLocs() {
     const q = norm(query.trim());
     return LOCATIONS.filter(l =>
-      (filter === 'all' || (filter === 'fav' ? favs.has(l.id) : l.region === filter)) &&
+      (filter === 'all' || l.region === filter) &&
       (!q || norm([l.name, l.sub, l.region, ...l.cams.map(c => c.title)].join(' ')).includes(q)));
   }
 
@@ -1379,9 +1359,9 @@ function viewStorie() {
   // Home: filtri e copertine
   // ---------------------------------------------------------------------------
   function renderChips() {
-    const mk = (label, key, cls = 'chip') =>
-      `<button class="${cls}" data-key="${esc(key)}" aria-pressed="${filter === key}">${label}</button>`;
-    $('#chips').innerHTML = mk('Tutte', 'all') + mk('★ Preferiti', 'fav', 'chip fav') +
+    const mk = (label, key) =>
+      `<button class="chip" data-key="${esc(key)}" aria-pressed="${filter === key}">${label}</button>`;
+    $('#chips').innerHTML = mk('Tutte', 'all') +
       REGIONS.map(r => mk(esc(r), r)).join('');
   }
   $('#chips').onclick = e => {
@@ -1413,7 +1393,6 @@ function viewStorie() {
     return `
       <article class="card" data-id="${l.id}" tabindex="0" aria-label="${esc(l.name)}">
         <img class="cover" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="0">
-        <button class="star" aria-label="Preferito" aria-pressed="${favs.has(l.id)}"><svg class="i"><use href="#i-star"/></svg></button>
         <div class="wx">${wxPill(l.id)}</div>
         <div class="body">
           <h3>${esc(l.name)}</h3>
@@ -1427,9 +1406,7 @@ function viewStorie() {
     const list = visibleLocs();
     const main = $('#main');
     if (!list.length) {
-      main.innerHTML = `<div class="empty">${filter === 'fav' && !query
-        ? 'Nessun preferito.<br>Tocca ☆ su una località per ritrovarla qui.'
-        : 'Nessuna località trovata.'}</div>`;
+      main.innerHTML = '<div class="empty">Nessuna località trovata.</div>';
       return;
     }
     // con "Tutte" e nessuna ricerca le copertine sono raggruppate per regione
@@ -1454,21 +1431,11 @@ function viewStorie() {
 
   $('#main').onclick = e => {
     const card = e.target.closest('.card'); if (!card) return;
-    const id = card.dataset.id;
-    if (e.target.closest('.star')) { toggleFav(id); return; }
-    openStory(id);
+    openStory(card.dataset.id);
   };
   $('#main').onkeydown = e => {
     if (e.key === 'Enter' && e.target.classList.contains('card')) openStory(e.target.dataset.id);
   };
-
-  function toggleFav(id) {
-    favs.has(id) ? favs.delete(id) : favs.add(id);
-    saveFavs();
-    $$(`.card[data-id="${id}"] .star`).forEach(b => b.setAttribute('aria-pressed', favs.has(id)));
-    if (story.classList.contains('open')) $('#st-star').setAttribute('aria-pressed', favs.has(id));
-    if (filter === 'fav' && !story.classList.contains('open')) renderGrid();
-  }
 
   function onWeather() {
     $$('.card').forEach(c => { $('.wx', c).innerHTML = wxPill(c.dataset.id); });
@@ -1503,7 +1470,6 @@ function viewStorie() {
     document.body.classList.remove('locked');
     stImg.removeAttribute('src');
     if (!fromHistory && history.state?.story) history.back();
-    if (filter === 'fav') renderGrid();
   }
   addEventListener('popstate', () => closeStory(true));
 
@@ -1517,7 +1483,6 @@ function viewStorie() {
     $('#st-src').textContent = c.source.includes('↗') ? c.source : c.source + ' ↗';
     $('#st-src').href = c.link;
     $('#st-note').textContent = c.note ? `${noteIcons(c)} ${c.note}`.trim() : '';
-    $('#st-star').setAttribute('aria-pressed', favs.has(l.id));
     renderStoryWeather();
 
     // prima la miniatura (spesso già in cache), poi la piena risoluzione
@@ -1584,7 +1549,6 @@ function viewStorie() {
   $('#st-close').onclick = () => closeStory();
   $('#st-prev').onclick = () => stepCam(-1);
   $('#st-next').onclick = () => stepCam(1);
-  $('#st-star').onclick = () => toggleFav(sList[sLoc].id);
   $('#st-fit').onclick = () => {
     story.classList.toggle('cover');
     store('o2-fit', story.classList.contains('cover') ? 'cover' : 'contain');
@@ -1685,17 +1649,15 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   const REGIONS = [...new Set(LOCATIONS.map(l => l.region))];
   let filter = store('o3-filter') || 'all';
-  if (filter !== 'all' && filter !== 'fav' && !REGIONS.includes(filter)) filter = 'all';
+  if (filter !== 'all' && !REGIONS.includes(filter)) filter = 'all';
   let query = '';
   let selected = null;          // id della località aperta
   let me = null;                // posizione dell'utente, se concessa
-  const favs = new Set(JSON.parse(store('fav') || '[]'));
-  const saveFavs = () => store('fav', JSON.stringify([...favs]));
 
   function visibleLocs() {
     const q = norm(query.trim());
     return LOCATIONS.filter(l =>
-      (filter === 'all' || (filter === 'fav' ? favs.has(l.id) : l.region === filter)) &&
+      (filter === 'all' || l.region === filter) &&
       (!q || norm([l.name, l.sub, l.region, ...l.cams.map(c => c.title)].join(' ')).includes(q)));
   }
   function km(a, b) {
@@ -1725,7 +1687,7 @@ async function viewMappa() {
   function pinHTML(l) {
     const d = weather[l.id];
     const label = d ? `<i>${wmo(d.current.weather_code)[0]}</i>${Math.round(d.current.temperature_2m)}°` : `<i>📷</i>${l.cams.length}`;
-    return `<div class="pin${selected === l.id ? ' sel' : ''}${favs.has(l.id) ? ' fav' : ''}"><b>${label}</b></div>`;
+    return `<div class="pin${selected === l.id ? ' sel' : ''}"><b>${label}</b></div>`;
   }
   for (const l of LOCATIONS) {
     const m = L.marker([l.lat, l.lon], {
@@ -1824,7 +1786,7 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   function renderChips() {
     const mk = (label, key) => `<button class="chip" data-key="${esc(key)}" aria-pressed="${filter === key}">${label}</button>`;
-    $('#chips').innerHTML = mk('Tutte', 'all') + mk('★ Preferiti', 'fav') + REGIONS.map(r => mk(esc(r), r)).join('');
+    $('#chips').innerHTML = mk('Tutte', 'all') + REGIONS.map(r => mk(esc(r), r)).join('');
   }
   $('#chips').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -1848,7 +1810,7 @@ async function viewMappa() {
     const dist = me ? `${Math.round(km(me, l))} km · ` : '';
     return `<button class="row" data-id="${l.id}">
       <img class="th" alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(ver(thumbOf(l.cams[0])))}">
-      <span class="meta"><b>${favs.has(l.id) ? '<span class="fav">★</span> ' : ''}${esc(l.name)}</b>
+      <span class="meta"><b>${esc(l.name)}</b>
         <span class="sub">${dist}${esc(l.region)} · ${l.alt} m · ${l.cams.length} webcam</span></span>
       <span class="wx">${wx}<small>${d ? esc(wmo(d.current.weather_code)[1]) : ''}</small></span>
     </button>`;
@@ -1857,16 +1819,16 @@ async function viewMappa() {
   function showList() {
     selected = null;
     const list = visibleLocs();
-    let h = `<div class="list-head"><h2>${filter === 'fav' ? 'Preferiti' : filter === 'all' ? 'Località' : esc(filter)}</h2>
+    let h = `<div class="list-head"><h2>${filter === 'all' ? 'Località' : esc(filter)}</h2>
       <span>${list.length} · ${list.reduce((a, l) => a + l.cams.length, 0)} webcam</span></div>`;
     if (!list.length) {
-      h += `<div class="empty">${filter === 'fav' && !query ? 'Nessun preferito.<br>Apri una località e tocca ☆.' : 'Nessuna località trovata.'}</div>`;
+      h += `<div class="empty">Nessuna località trovata.</div>`;
     } else if (me) {
       h += [...list].sort((a, b) => km(me, a) - km(me, b)).map(rowHTML).join('');
     } else {
       for (const r of REGIONS) {
         const rows = list.filter(l => l.region === r);
-        if (rows.length) h += (filter === 'all' || filter === 'fav' ? `<div class="group">${esc(r)}</div>` : '') + rows.map(rowHTML).join('');
+        if (rows.length) h += (filter === 'all' ? `<div class="group">${esc(r)}</div>` : '') + rows.map(rowHTML).join('');
       }
     }
     h += `<div class="credits">Immagini delle rispettive sorgenti · Meteo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>`;
@@ -1910,7 +1872,6 @@ async function viewMappa() {
       <div class="d-head">
         <button class="icon-btn" id="back" aria-label="Torna all'elenco"><svg class="i"><use href="#i-back"/></svg></button>
         <div class="t"><h2>${esc(l.name)}</h2><p>${esc(l.sub)} · ${l.alt} m</p></div>
-        <button class="icon-btn star${favs.has(l.id) ? ' on' : ''}" id="star" aria-label="Preferito" aria-pressed="${favs.has(l.id)}"><svg class="i"><use href="#i-star"/></svg></button>
       </div>
       ${wx}
       <div class="cams">${l.cams.map((c, i) => `
@@ -1930,12 +1891,6 @@ async function viewMappa() {
   }
   body.addEventListener('click', e => {
     if (e.target.closest('#back')) return history.state?.loc ? history.back() : (showList(), fitVisible());
-    if (e.target.closest('#star')) {
-      favs.has(selected) ? favs.delete(selected) : favs.add(selected); saveFavs();
-      const b = $('#star'); b.classList.toggle('on', favs.has(selected)); b.setAttribute('aria-pressed', favs.has(selected));
-      toast(favs.has(selected) ? 'Aggiunta ai preferiti' : 'Rimossa dai preferiti');
-      return refreshPins();
-    }
     const fig = e.target.closest('.cam');
     if (fig && !e.target.closest('a')) openLb(+fig.dataset.i);
   });
