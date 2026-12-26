@@ -553,10 +553,47 @@ html.ui-mappa .pin::after {
 html.ui-mappa .pin.sel { transform: translate(-50%, -100%) scale(1.18); z-index: 1000; }
 html.ui-mappa .pin.sel b { background: var(--accent); color: #fff; }
 html.ui-mappa .pin.sel::after { border-top-color: var(--accent); }
-html.ui-mappa .z-low .pin { transform: translate(-50%, -50%); }
-html.ui-mappa .z-low .pin b { width: 14px; height: 14px; padding: 0; font-size: 0; background: var(--accent); border: 2px solid #fff; }
-html.ui-mappa .z-low .pin b i, html.ui-mappa .z-low .pin b::before, html.ui-mappa .z-low .pin::after { display: none; }
-html.ui-mappa .z-low .pin.sel { transform: translate(-50%, -50%) scale(1.5); }
+/* a zoom basso chi non ha spazio per l'etichetta diventa un pallino */
+html.ui-mappa .pin.mini { transform: translate(-50%, -50%); }
+html.ui-mappa .pin.mini b { width: 12px; height: 12px; padding: 0; font-size: 0; background: var(--accent); border: 2px solid #fff; }
+html.ui-mappa .pin.mini b i, html.ui-mappa .pin.mini::after { display: none; }
+
+/* ---- barra dello zoom (verticale) e barra dei giorni (orizzontale) ---- */
+html.ui-mappa .zoombar, html.ui-mappa .daybar { background: var(--surface); box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+html.ui-mappa .zoombar {
+  position: fixed; z-index: 25; right: 10px; top: calc(var(--top) + 26px); width: 40px;
+  border-radius: 20px; display: flex; flex-direction: column; align-items: center; padding: 1px;
+}
+html.ui-mappa .zoombar .track { position: relative; width: 38px; height: var(--track, 110px); }
+html.ui-mappa .zoombar .track input {   /* cursore orizzontale ruotato: funziona in tutti i browser */
+  position: absolute; left: 50%; top: 50%; width: var(--track, 110px); height: 38px; margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+html.ui-mappa .zoombar.compact .track { display: none; }
+html.ui-mappa .zoombar.off { display: none; }
+html.ui-mappa .icon-btn:disabled { opacity: .3; cursor: default; }
+html.ui-mappa .daybar {
+  position: absolute; left: 10px; right: 10px; top: -64px; height: 54px; border-radius: 27px;
+  display: flex; align-items: center; padding: 0 6px; transition: opacity .2s;
+}
+html.ui-mappa .sheet.full .daybar { opacity: 0; pointer-events: none; }
+html.ui-mappa .daybar .scale { flex: 1; min-width: 0; }
+html.ui-mappa .daybar .names { display: grid; grid-template-columns: repeat(7, 1fr); }
+html.ui-mappa .daybar .names button { height: 22px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+html.ui-mappa .daybar .names button[aria-pressed="true"] { color: var(--accent); font-weight: 800; }
+/* il centro del cursore (20 px) cade esattamente sotto il nome del giorno */
+html.ui-mappa .daybar input { display: block; width: calc(100% * 6 / 7 + 20px); margin: 0 0 0 calc(100% / 14 - 10px); height: 24px; }
+html.ui-mappa input[type="range"] { -webkit-appearance: none; appearance: none; background: none; cursor: pointer; touch-action: none; }
+html.ui-mappa input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #d0d5dd; }
+html.ui-mappa input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: #d0d5dd; }
+html.ui-mappa input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%;
+  background: var(--accent); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(16,24,40,.35);
+}
+html.ui-mappa input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); border: 3px solid #fff; box-shadow: 0 1px 5px rgba(16,24,40,.35);
+}
 
 /* ---- barra di ricerca flottante ---- */
 html.ui-mappa .top {
@@ -631,8 +668,10 @@ html.ui-mappa .now {
 html.ui-mappa .now .ico { font-size: 34px; line-height: 1; }
 html.ui-mappa .now .t { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
 html.ui-mappa .now .d { font-size: 13px; line-height: 1.4; }
-html.ui-mappa .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 16px; }
-html.ui-mappa .days div { text-align: center; padding: 8px 4px; border-radius: 12px; background: var(--fill); font-size: 13px; line-height: 1.3; }
+html.ui-mappa .days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(74px, 1fr); gap: 6px; margin: 8px 0 16px; overflow-x: auto; scrollbar-width: none; }
+html.ui-mappa .days::-webkit-scrollbar { display: none; }
+html.ui-mappa .days button { text-align: center; padding: 8px 4px; border-radius: 12px; background: var(--fill); font-size: 13px; line-height: 1.3; }
+html.ui-mappa .days button[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
 html.ui-mappa .days .dn { font-size: 11px; color: var(--muted); text-transform: capitalize; }
 html.ui-mappa .days .di { font-size: 20px; }
 html.ui-mappa .days .sn { font-size: 11px; color: #2563eb; }
@@ -663,6 +702,11 @@ html.ui-mappa .credits a { color: inherit; }
   }
   html.ui-mappa .grip { display: none; }
   html.ui-mappa .leaflet-top { top: 0; }
+  html.ui-mappa .zoombar { top: auto; right: 16px; bottom: 24px; }
+  html.ui-mappa .daybar {
+    position: fixed; top: auto; bottom: 24px; right: auto; left: calc(420px + (100vw - 420px) / 2);
+    width: min(560px, 100vw - 560px); transform: translateX(-50%);
+  }
   html.ui-mappa .chips { margin: 10px -16px 0; padding: 0 16px 6px; }
   html.ui-mappa .chip { box-shadow: none; background: var(--fill); }
 }
@@ -798,6 +842,8 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 <template id="tpl-mappa">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -807,6 +853,12 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </svg>
 
 <div id="map" aria-label="Mappa delle webcam"></div>
+
+<div class="zoombar" id="zoombar" role="group" aria-label="Zoom della mappa">
+  <button class="icon-btn" id="zoom-in" aria-label="Ingrandisci" title="Ingrandisci"><svg class="i"><use href="#i-plus"/></svg></button>
+  <div class="track"><input type="range" id="zoom" min="5" max="17" step="1" value="7" aria-label="Livello di zoom"></div>
+  <button class="icon-btn" id="zoom-out" aria-label="Riduci" title="Riduci"><svg class="i"><use href="#i-minus"/></svg></button>
+</div>
 
 <div class="top">
   <div id="ui-switch"></div>
@@ -820,6 +872,14 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </div>
 
 <section class="sheet" id="sheet" aria-label="Elenco località">
+  <div class="daybar" id="daybar" role="group" aria-label="Giorno delle previsioni">
+    <button class="icon-btn" id="day-prev" aria-label="Giorno precedente"><svg class="i"><use href="#i-left"/></svg></button>
+    <div class="scale">
+      <div class="names" id="day-names"></div>
+      <input type="range" id="day" min="0" max="6" step="1" value="0" aria-label="Giorno delle previsioni">
+    </div>
+    <button class="icon-btn" id="day-next" aria-label="Giorno successivo"><svg class="i"><use href="#i-right"/></svg></button>
+  </div>
   <div class="grip" id="grip"><span></span></div>
   <div class="sheet-body" id="body"></div>
 </section>
@@ -1617,10 +1677,12 @@ async function viewMappa() {
 
   // ---- meteo ----
   const weather = {};
+  const DAYS = 7;
+  let day = 0;                  // giorno mostrato: 0 = adesso, 1 = domani, ...
 
   async function loadWeather(force = false) {
     try {
-      const c = JSON.parse(store('wx-opt') || 'null');
+      const c = JSON.parse(store('wx-mappa') || 'null');
       if (!force && c && Date.now() - c.t < REFRESH_MS && c.ids.join() === LOCATIONS.map(l => l.id).join()) {
         c.data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
         return onWeather();
@@ -1630,8 +1692,8 @@ async function viewMappa() {
       latitude: LOCATIONS.map(l => l.lat).join(','), longitude: LOCATIONS.map(l => l.lon).join(','),
       elevation: LOCATIONS.map(l => l.alt).join(','),
       current: 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m',
-      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum',
-      timezone: 'Europe/Rome', forecast_days: '4',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max',
+      timezone: 'Europe/Rome', forecast_days: String(DAYS),
     });
     try {
       const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
@@ -1639,10 +1701,28 @@ async function viewMappa() {
       let data = await r.json();
       if (!Array.isArray(data)) data = [data];
       data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
-      store('wx-opt', JSON.stringify({ t: Date.now(), ids: LOCATIONS.map(l => l.id), data }));
+      store('wx-mappa', JSON.stringify({ t: Date.now(), ids: LOCATIONS.map(l => l.id), data }));
       onWeather();
     } catch { toast('Meteo non disponibile'); }
   }
+
+  // meteo della località nel giorno scelto: adesso, oppure massima e minima previste
+  function wxAt(l) {
+    const d = weather[l.id]; if (!d) return null;
+    if (day === 0) {
+      const [ico, label] = wmo(d.current.weather_code);
+      return { ico, label, t: Math.round(d.current.temperature_2m) };
+    }
+    const dy = d.daily, [ico, label] = wmo(dy.weather_code[day]);
+    return { ico, label, t: Math.round(dy.temperature_2m_max[day]), min: Math.round(dy.temperature_2m_min[day]) };
+  }
+  // data del giorno i (mezzogiorno, per evitare scherzi dell'ora legale)
+  function dateOf(i) {
+    const t = Object.values(weather)[0]?.daily.time[i];
+    if (t) return new Date(t + 'T12:00');
+    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d;
+  }
+  const dayFmt = (i, opt) => dateOf(i).toLocaleDateString('it-IT', opt);
 
   // ---------------------------------------------------------------------------
   // Stato
@@ -1669,7 +1749,7 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   // Mappa
   // ---------------------------------------------------------------------------
-  const map = L.map('map', { zoomControl: false, attributionControl: false })
+  const map = L.map('map', { zoomControl: false, attributionControl: false, minZoom: 5, maxZoom: 17 })
     .setView([44.6, 11.2], 7);
   // in basso la coprirebbe il pannello: l'attribuzione (obbligatoria) va in alto
   L.control.attribution({ position: 'topright', prefix: false }).addTo(map);
@@ -1678,16 +1758,11 @@ async function viewMappa() {
     maxZoom: 17, subdomains: 'abc',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM · stile &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
   }).addTo(map);
-  // a zoom basso le etichette si sovrappongono: diventano pallini
-  const zoomClass = () => $('#map').classList.toggle('z-low', map.getZoom() < 8);
-  map.on('zoomend', zoomClass);
-  if (matchMedia('(hover: hover)').matches) L.control.zoom({ position: 'topright' }).addTo(map);
-
   const markers = {};
-  function pinHTML(l) {
-    const d = weather[l.id];
-    const label = d ? `<i>${wmo(d.current.weather_code)[0]}</i>${Math.round(d.current.temperature_2m)}°` : `<i>📷</i>${l.cams.length}`;
-    return `<div class="pin${selected === l.id ? ' sel' : ''}"><b>${label}</b></div>`;
+  function pinHTML(l, mini = false) {
+    const w = wxAt(l);
+    const label = w ? `<i>${w.ico}</i>${w.t}°` : `<i>📷</i>${l.cams.length}`;
+    return `<div class="pin${selected === l.id ? ' sel' : ''}${mini ? ' mini' : ''}"><b>${label}</b></div>`;
   }
   for (const l of LOCATIONS) {
     const m = L.marker([l.lat, l.lon], {
@@ -1697,13 +1772,26 @@ async function viewMappa() {
     m.on('click', () => openDetail(l.id));
     markers[l.id] = m;
   }
+  // a zoom basso le etichette si sovrapporrebbero: chi non trova posto diventa un pallino
+  function crowded(vis) {
+    const mini = new Set(), taken = [], z = map.getZoom();
+    if (z >= 8) return mini;
+    const order = LOCATIONS.filter(l => vis.has(l.id) || l.id === selected)
+      .sort((a, b) => (b.id === selected) - (a.id === selected));
+    for (const l of order) {
+      const p = map.project([l.lat, l.lon], z);
+      if (taken.some(q => Math.abs(p.x - q.x) < 56 && Math.abs(p.y - q.y) < 32)) mini.add(l.id);
+      else taken.push(p);
+    }
+    return mini;
+  }
   function refreshPins() {
-    const vis = new Set(visibleLocs().map(l => l.id));
+    const vis = new Set(visibleLocs().map(l => l.id)), mini = crowded(vis);
     for (const l of LOCATIONS) {
       const m = markers[l.id];
       if (vis.has(l.id) || selected === l.id) {
         if (!map.hasLayer(m)) m.addTo(map);
-        m.setIcon(L.divIcon({ className: '', html: pinHTML(l), iconSize: null }));
+        m.setIcon(L.divIcon({ className: '', html: pinHTML(l, mini.has(l.id)), iconSize: null }));
         m.setZIndexOffset(selected === l.id ? 1000 : 0);
       } else if (map.hasLayer(m)) m.remove();
     }
@@ -1711,8 +1799,8 @@ async function viewMappa() {
 
   // la parte di mappa coperta dal pannello non conta: centriamo nello spazio libero
   function freePadding() {
-    if (isDesktop()) return { tl: [440, 20], br: [20, 20] };
-    return { tl: [20, $('.top').offsetHeight + 10], br: [20, sheet.offsetHeight + 10] };
+    if (isDesktop()) return { tl: [460, 40], br: [76, 96] };
+    return { tl: [30, $('.top').offsetHeight + 40], br: [60, sheet.offsetHeight + 74] };
   }
   function fitVisible() {
     const list = visibleLocs(); if (!list.length) return;
@@ -1731,6 +1819,83 @@ async function viewMappa() {
   }
 
   // ---------------------------------------------------------------------------
+  // Barra dello zoom
+  // ---------------------------------------------------------------------------
+  const zoomIn = $('#zoom');
+  function zoomTo(z, animate) {
+    const p = freePadding(), s = map.getSize();       // si ingrandisce attorno al centro della parte visibile
+    const c = L.point((p.tl[0] + s.x - p.br[0]) / 2, (p.tl[1] + s.y - p.br[1]) / 2);
+    map.stop();
+    map.setZoomAround(c, Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), z)), { animate });
+  }
+  function syncZoom() {
+    const z = Math.round(map.getZoom());
+    zoomIn.value = z;
+    $('#zoom-in').disabled = z >= map.getMaxZoom();
+    $('#zoom-out').disabled = z <= map.getMinZoom();
+  }
+  zoomIn.oninput = () => zoomTo(+zoomIn.value, false);
+  $('#zoom-in').onclick = () => zoomTo(Math.round(map.getZoom()) + 1, true);
+  $('#zoom-out').onclick = () => zoomTo(Math.round(map.getZoom()) - 1, true);
+  map.on('zoomend', () => { syncZoom(); refreshPins(); });
+
+  // sul telefono la barra si accorcia (o sparisce) se il pannello le toglie spazio
+  function layoutZoom(sheetH) {
+    const bar = $('#zoombar');
+    const room = isDesktop() ? 260 : innerHeight - sheetH - 74 - ($('.top').getBoundingClientRect().bottom + 26);
+    const track = Math.min(150, room - 80);
+    bar.classList.toggle('off', room < 80);
+    bar.classList.toggle('compact', track < 60);
+    bar.style.setProperty('--track', Math.max(60, track) + 'px');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Barra dei giorni
+  // ---------------------------------------------------------------------------
+  function renderDays() {
+    $('#day-names').innerHTML = Array.from({ length: DAYS }, (_, i) =>
+      `<button data-day="${i}" aria-pressed="${i === day}" aria-label="${i ? dayFmt(i, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso'}">${i ? dayFmt(i, { weekday: 'short' }) : 'Ora'}</button>`).join('');
+    const r = $('#day');
+    r.value = day;
+    r.setAttribute('aria-valuetext', day ? dayFmt(day, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso');
+    $('#day-prev').disabled = day === 0;
+    $('#day-next').disabled = day === DAYS - 1;
+  }
+  function setDay(i) {
+    i = Math.min(DAYS - 1, Math.max(0, i));
+    if (i === day) return;
+    day = i;
+    updateWx();
+  }
+  $('#day').oninput = e => setDay(+e.target.value);
+  $('#day-prev').onclick = () => setDay(day - 1);
+  $('#day-next').onclick = () => setDay(day + 1);
+  $('#day-names').onclick = e => { const b = e.target.closest('button'); if (b) setDay(+b.dataset.day); };
+
+  // aggiorna solo il meteo (segnaposto, elenco o scheda) senza ricaricare le immagini
+  function updateWx() {
+    renderDays();
+    refreshPins();
+    if (selected) {
+      const x = $('.days', body)?.scrollLeft || 0;
+      $('#d-wx').innerHTML = detailWx(byId(selected));
+      showDay(x);
+    } else {
+      $$('.row', body).forEach(r => { $('.wx', r).innerHTML = rowWx(byId(r.dataset.id)); });
+      const w = $('#when'); if (w) w.textContent = whenText();
+    }
+  }
+  // tiene in vista il giorno scelto nella striscia della scheda
+  function showDay(x = 0) {
+    const days = $('.days', body); if (!days) return;
+    days.scrollLeft = x;
+    const b = days.children[day].getBoundingClientRect(), d = days.getBoundingClientRect();
+    if (b.right > d.right) days.scrollLeft += b.right - d.right + 30;
+    else if (b.left < d.left) days.scrollLeft -= d.left - b.left + 30;
+  }
+  const whenText = () => day ? dayFmt(day, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' : '';
+
+  // ---------------------------------------------------------------------------
   // Pannello: altezza regolabile trascinando
   // ---------------------------------------------------------------------------
   const sheet = $('#sheet'), body = $('#body');
@@ -1741,7 +1906,10 @@ async function viewMappa() {
   let sheetState = 'half';
   function setSheet(state) {
     sheetState = state;
-    sheet.style.setProperty('--h', SNAP()[state] + 'px');
+    const h = SNAP()[state];
+    sheet.style.setProperty('--h', h + 'px');
+    sheet.classList.toggle('full', state === 'full');
+    layoutZoom(h);
   }
   (() => {
     let y0 = null, h0 = 0, t0 = 0;
@@ -1779,7 +1947,7 @@ async function viewMappa() {
       el.addEventListener('pointercancel', end);
     }
   })();
-  addEventListener('resize', () => { if (!isDesktop()) setSheet(sheetState); });
+  addEventListener('resize', () => setSheet(sheetState));
 
   // ---------------------------------------------------------------------------
   // Lista
@@ -1804,15 +1972,17 @@ async function viewMappa() {
     if (e.key === 'Enter') { const l = visibleLocs()[0]; if (l) { e.target.blur(); openDetail(l.id); } }
   };
 
+  function rowWx(l) {
+    const w = wxAt(l); if (!w) return '';
+    return `${w.ico} ${w.t}°<small>${day ? `min ${w.min}° · ` : ''}${esc(w.label)}</small>`;
+  }
   function rowHTML(l) {
-    const d = weather[l.id];
-    const wx = d ? `${wmo(d.current.weather_code)[0]} ${Math.round(d.current.temperature_2m)}°` : '';
     const dist = me ? `${Math.round(km(me, l))} km · ` : '';
     return `<button class="row" data-id="${l.id}">
       <img class="th" alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(ver(thumbOf(l.cams[0])))}">
       <span class="meta"><b>${esc(l.name)}</b>
         <span class="sub">${dist}${esc(l.region)} · ${l.alt} m · ${l.cams.length} webcam</span></span>
-      <span class="wx">${wx}<small>${d ? esc(wmo(d.current.weather_code)[1]) : ''}</small></span>
+      <span class="wx">${rowWx(l)}</span>
     </button>`;
   }
 
@@ -1820,7 +1990,7 @@ async function viewMappa() {
     selected = null;
     const list = visibleLocs();
     let h = `<div class="list-head"><h2>${filter === 'all' ? 'Località' : esc(filter)}</h2>
-      <span>${list.length} · ${list.reduce((a, l) => a + l.cams.length, 0)} webcam</span></div>`;
+      <span><span id="when">${whenText()}</span>${list.length} · ${list.reduce((a, l) => a + l.cams.length, 0)} webcam</span></div>`;
     if (!list.length) {
       h += `<div class="empty">Nessuna località trovata.</div>`;
     } else if (me) {
@@ -1854,26 +2024,27 @@ async function viewMappa() {
     refreshPins();
     focusOn(l);
   }
+  function detailWx(l) {
+    const d = weather[l.id]; if (!d) return '';
+    const c = d.current, dy = d.daily, w = wxAt(l);
+    const info = day === 0
+      ? `<b>${w.label}</b><br>Vento ${Math.round(c.wind_speed_10m)} km/h, raffiche ${Math.round(c.wind_gusts_10m)} · Umidità ${c.relative_humidity_2m}%`
+      : `<b>${dayFmt(day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${w.label}</b><br>Min ${w.min}° · Vento fino a ${Math.round(dy.wind_speed_10m_max[day])} km/h, raffiche ${Math.round(dy.wind_gusts_10m_max[day])} · Precipitazioni ${dy.precipitation_sum[day].toFixed(0)} mm`;
+    return `<div class="now"><span class="ico">${w.ico}</span><span class="t">${w.t}°</span><span class="d">${info}</span></div>
+      <div class="days">${dy.time.map((t, i) => `<button data-day="${i}" aria-pressed="${i === day}">
+        <div class="dn">${i === 0 ? 'Oggi' : dayFmt(i, { weekday: 'short', day: 'numeric' })}</div>
+        <div class="di">${wmo(dy.weather_code[i])[0]}</div>
+        <b>${Math.round(dy.temperature_2m_max[i])}°</b> <span style="color:var(--muted)">${Math.round(dy.temperature_2m_min[i])}°</span>
+        ${dy.snowfall_sum[i] > 0 ? `<div class="sn">❄ ${dy.snowfall_sum[i].toFixed(0)} cm</div>` : ''}</button>`).join('')}</div>`;
+  }
   function renderDetail() {
     const l = byId(selected);
-    const d = weather[l.id];
-    let wx = '';
-    if (d) {
-      const c = d.current, dy = d.daily, [ico, label] = wmo(c.weather_code);
-      wx = `<div class="now"><span class="ico">${ico}</span><span class="t">${Math.round(c.temperature_2m)}°</span>
-        <span class="d"><b>${label}</b><br>Vento ${Math.round(c.wind_speed_10m)} km/h, raffiche ${Math.round(c.wind_gusts_10m)} · Umidità ${c.relative_humidity_2m}%</span></div>
-        <div class="days">${dy.time.map((t, i) => `<div>
-          <div class="dn">${i === 0 ? 'Oggi' : new Date(t + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' })}</div>
-          <div class="di">${wmo(dy.weather_code[i])[0]}</div>
-          <b>${Math.round(dy.temperature_2m_max[i])}°</b> <span style="color:var(--muted)">${Math.round(dy.temperature_2m_min[i])}°</span>
-          ${dy.snowfall_sum[i] > 0 ? `<div class="sn">❄ ${dy.snowfall_sum[i].toFixed(0)} cm</div>` : ''}</div>`).join('')}</div>`;
-    }
     body.innerHTML = `
       <div class="d-head">
         <button class="icon-btn" id="back" aria-label="Torna all'elenco"><svg class="i"><use href="#i-back"/></svg></button>
         <div class="t"><h2>${esc(l.name)}</h2><p>${esc(l.sub)} · ${l.alt} m</p></div>
       </div>
-      ${wx}
+      <div id="d-wx">${detailWx(l)}</div>
       <div class="cams">${l.cams.map((c, i) => `
         <figure class="cam" data-i="${i}">
           <div class="ph"><img alt="${esc(c.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(ver(thumbOf(c)))}">
@@ -1882,6 +2053,7 @@ async function viewMappa() {
           ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
         </figure>`).join('')}</div>`;
     body.scrollTop = 0;
+    showDay();
     $$('.cam', body).forEach(f => {
       const img = $('img', f);
       img.onload = () => f.classList.add('ok');
@@ -1891,6 +2063,8 @@ async function viewMappa() {
   }
   body.addEventListener('click', e => {
     if (e.target.closest('#back')) return history.state?.loc ? history.back() : (showList(), fitVisible());
+    const dayBtn = e.target.closest('.days button');
+    if (dayBtn) return setDay(+dayBtn.dataset.day);
     const fig = e.target.closest('.cam');
     if (fig && !e.target.closest('a')) openLb(+fig.dataset.i);
   });
@@ -1964,10 +2138,7 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   // Aggiornamento
   // ---------------------------------------------------------------------------
-  function onWeather() {
-    refreshPins();
-    if (selected) renderDetail(); else showList();
-  }
+  const onWeather = updateWx;
   let lastRefresh = 0;
   function refresh(force) {
     const v = nextVersion(force), changed = v !== imgVer;
@@ -1991,9 +2162,10 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   imgVer = lastRefresh = nextVersion(false);
   renderChips();
+  renderDays();
   setSheet('half');
   showList();
-  requestAnimationFrame(() => { fitVisible(); zoomClass(); });
+  requestAnimationFrame(() => { fitVisible(); syncZoom(); });
   loadWeather(false);
 }
 </script>
