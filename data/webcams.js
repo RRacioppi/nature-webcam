@@ -2,6 +2,7 @@
 // Per aggiungere una webcam basta aggiungere una voce in "cams" della località.
 // Campi: img = immagine a piena risoluzione; thumb (facoltativo) = versione leggera;
 // note (facoltativo) = avviso mostrato sulla scheda.
+// Nella vista Storie la nota riceve ⚠️ se contiene "irregolare" e 🛠️ se contiene "ferma".
 window.LOCATIONS = [
   {
     id: 'vittoria',
@@ -451,7 +452,8 @@ window.LOCATIONS = [
       { title: 'Santuario della Verna',
         img: 'https://www.meteobibbiena.it/api/webcam/verna/image',
         source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
+        link: 'https://www.meteobibbiena.it/webcam-casentino/',
+        note: 'Ferma da data sconosciuta' },
     ],
   },
   {
@@ -484,7 +486,8 @@ window.LOCATIONS = [
       { title: 'Monte Falco · arrivo skilift',
         img: 'https://www.meteobibbiena.it/api/webcam/falco-skilift/image',
         source: 'Meteo Bibbiena',
-        link: 'https://www.meteobibbiena.it/webcam-casentino/' },
+        link: 'https://www.meteobibbiena.it/webcam-casentino/',
+        note: 'Ferma dal 29/11/2026' },
       { title: 'Monte Falco · Rifugio La Capanna',
         img: 'https://www.meteobibbiena.it/api/webcam/falco-capanna/image',
         source: 'Meteo Bibbiena',
@@ -492,7 +495,8 @@ window.LOCATIONS = [
       { title: 'Campigna · Monte Falco snowpark',
         img: 'https://www.meteoproject.it/ftp/webcam/montefalco1/snowpark.jpg',
         source: 'Meteo Pedemontana Forlivese',
-        link: 'https://www.meteo-pedemontanaforlivese.it/' },
+        link: 'https://www.meteo-pedemontanaforlivese.it/',
+        note: 'Ferma dal 14/04/2025' },
     ],
   },
   {
@@ -510,7 +514,7 @@ window.LOCATIONS = [
         img: 'https://www.meteobibbiena.it/api/webcam/poppi/image',
         source: 'Meteo Bibbiena',
         link: 'https://www.meteobibbiena.it/webcam-casentino/',
-        note: 'Aggiornamento irregolare (ferma dal 21/10/2026)' },
+        note: 'Aggiornamento irregolare (ferma dal 02/12/2026)' },
       { title: 'Raggiolo · centro storico (610 m)',
         img: 'https://www.meteobibbiena.it/api/webcam/raggiolo/image',
         source: 'Meteo Bibbiena',
@@ -539,7 +543,7 @@ window.LOCATIONS = [
         img: 'https://imgproxy.windy.com/_/full/plain/current/1646395320/original.jpg',
         source: 'Tecnoadsl via Windy',
         link: 'https://www.windy.com/webcams/1646395320',
-        note: 'Aggiornamento irregolare' },
+        note: 'Ferma dal 31/08/2026' },
     ],
   },
   {

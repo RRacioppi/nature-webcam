@@ -481,8 +481,9 @@ html.ui-storie .st-bottom {
 html.ui-storie .st-cam { display: flex; align-items: center; gap: 10px; }
 html.ui-storie .st-cam b { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
 html.ui-storie .st-cam a { flex: none; font-size: 12px; text-decoration: none; padding: 6px 11px; border-radius: 999px; }
-html.ui-storie .st-note { color: #ffd60a; font-size: 12px; margin-top: 4px; }
+html.ui-storie .st-note { width: fit-content; margin-bottom: 10px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #ffd60a; }
 html.ui-storie .st-note:empty { display: none; }
+html.ui-storie .card .count.warn { color: #ffd60a; }
 html.ui-storie .st-wx { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
 html.ui-storie .st-wx::-webkit-scrollbar { display: none; }
 html.ui-storie .st-wx div { flex: none; padding: 7px 11px; border-radius: 14px; font-size: 13px; line-height: 1.25; }
@@ -788,7 +789,7 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 <div class="story" id="story" role="dialog" aria-modal="true" aria-label="Webcam a schermo intero">
   <img class="bg" id="st-bg" alt="" referrerpolicy="no-referrer">
   <img class="photo" id="st-img" alt="" referrerpolicy="no-referrer">
-  <div class="msg">Immagine non disponibile</div>
+  <div class="msg">🛠️ Immagine non disponibile</div>
   <div class="loader"></div>
   <div class="st-top">
     <div class="bars" id="st-bars"></div>
@@ -802,8 +803,8 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
   <button class="st-arrow l glass" id="st-prev" aria-label="Precedente"><svg class="i"><use href="#i-left"/></svg></button>
   <button class="st-arrow r glass" id="st-next" aria-label="Successiva"><svg class="i"><use href="#i-right"/></svg></button>
   <div class="st-bottom">
+    <div class="st-note glass" id="st-note"></div>
     <div class="st-cam"><b id="st-title"></b><a class="glass" id="st-src" target="_blank" rel="noopener"></a></div>
-    <div class="st-note" id="st-note"></div>
     <div class="st-wx" id="st-wx"></div>
   </div>
   <div class="st-hint gone" id="st-hint">Tocca a destra o a sinistra per cambiare webcam<br>Scorri di lato per cambiare località · giù per chiudere</div>
@@ -1396,6 +1397,18 @@ function viewStorie() {
     return `<span>${wmo(d.current.weather_code)[0]}</span>${Math.round(d.current.temperature_2m)}°`;
   }
 
+  // le note sono le stesse della vista Classica: ⚠️ = irregolare, 🛠️ = ferma
+  const isIrregular = c => /irregolare/i.test(c.note || '');
+  const isStale = c => /\bferma\b/i.test(c.note || '');
+  const noteIcons = c => (isIrregular(c) ? '⚠️' : '') + (isStale(c) ? '🛠️' : '');
+  function warnPill(l) {
+    const irregular = l.cams.filter(c => isIrregular(c) && !isStale(c)).length;
+    const stale = l.cams.filter(isStale).length;
+    const parts = [irregular && `⚠️ ${irregular}`, stale && `🛠️ ${stale}`].filter(Boolean);
+    const label = [irregular && `${irregular} con aggiornamento irregolare`, stale && `${stale} ${stale > 1 ? 'ferme' : 'ferma'}`].filter(Boolean).join(', ');
+    return parts.length ? ` <span class="count warn" role="img" title="${label}" aria-label="${label}">${parts.join(' ')}</span>` : '';
+  }
+
   function cardHTML(l) {
     return `
       <article class="card" data-id="${l.id}" tabindex="0" aria-label="${esc(l.name)}">
@@ -1405,7 +1418,7 @@ function viewStorie() {
         <div class="body">
           <h3>${esc(l.name)}</h3>
           <p>${esc(l.region)} · ${l.alt} m</p>
-          <span class="count">${l.cams.length} webcam</span>
+          <span class="count">${l.cams.length} webcam</span>${warnPill(l)}
         </div>
       </article>`;
   }
@@ -1503,7 +1516,7 @@ function viewStorie() {
     $('#st-title').textContent = c.title;
     $('#st-src').textContent = c.source.includes('↗') ? c.source : c.source + ' ↗';
     $('#st-src').href = c.link;
-    $('#st-note').textContent = c.note || '';
+    $('#st-note').textContent = c.note ? `${noteIcons(c)} ${c.note}`.trim() : '';
     $('#st-star').setAttribute('aria-pressed', favs.has(l.id));
     renderStoryWeather();
 
