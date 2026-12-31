@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0a0a0c">
-<title>Webcam Montagna</title>
-<meta name="description" content="Webcam live e meteo delle montagne: Appennino tosco-emiliano e tosco-romagnolo, Dolomiti e Alto Adige.">
+<title>Vedetta · Webcam di montagna</title>
+<meta name="description" content="Webcam live e meteo delle montagne italiane: Alpi, Dolomiti e Appennino, dalla Valle d'Aosta alla Campania.">
 <!-- anteprima dei link (WhatsApp, Telegram, Facebook…): gli URL devono essere assoluti -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Webcam Montagna">
-<meta property="og:title" content="Webcam Montagna">
-<meta property="og:description" content="Webcam live e meteo delle montagne: Appennino tosco-emiliano e tosco-romagnolo, Dolomiti e Alto Adige.">
+<meta property="og:site_name" content="Vedetta">
+<meta property="og:title" content="Vedetta · Webcam di montagna">
+<meta property="og:description" content="Webcam live e meteo delle montagne italiane: Alpi, Dolomiti e Appennino, dalla Valle d'Aosta alla Campania.">
 <meta property="og:url" content="https://rracioppi.github.io/nature-webcam/">
-<meta property="og:image" content="https://rracioppi.github.io/nature-webcam/icons/og-image.jpg">
+<meta property="og:image" content="https://rracioppi.github.io/nature-webcam/icons/og-vedetta.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Webcam Montagna – montagne innevate sotto il cielo blu">
+<meta property="og:image:alt" content="Vedetta: profilo di montagna bianco su nero con un punto rosso">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Webcam">
+<meta name="apple-mobile-web-app-title" content="Vedetta">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -31,6 +31,14 @@
 // Predefinita: Storie, anche per chi riceve il link.
 (function () {
   var ui = 'storie';
+  // Le scorciatoie dell'app installata aprono ?ui=<vista>: diventa la vista scelta e l'indirizzo torna pulito
+  try {
+    var q = new URLSearchParams(location.search).get('ui');
+    if (q) {
+      if (q === 'classica' || q === 'storie' || q === 'mappa') { ui = q; localStorage.setItem('ui', q); }
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+  } catch (e) {}
   try { var s = localStorage.getItem('ui'); if (s === 'classica' || s === 'storie' || s === 'mappa') ui = s; } catch (e) {}
   var html = document.documentElement;
   html.className = 'ui-' + ui;
@@ -758,7 +766,7 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
     <div id="ui-switch" style="margin-top: 10px"></div>
     <div class="bar">
       <div class="brand">
-        <h1>Webcam</h1>
+        <h1>Vedetta</h1>
         <div class="small" id="status">Caricamento…</div>
       </div>
       <button class="toggle" id="auto" aria-pressed="true" title="Aggiornamento automatico ogni 30 minuti">Auto</button>
@@ -805,7 +813,7 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 <div class="wrap">
   <div id="ui-switch" style="margin-top: calc(12px + env(safe-area-inset-top))"></div>
   <header class="hero">
-    <h1>Webcam<small id="summary">&nbsp;</small></h1>
+    <h1>Vedetta<small id="summary">&nbsp;</small></h1>
     <button class="round" id="refresh" aria-label="Aggiorna" title="Aggiorna (R)"><svg class="i"><use href="#i-refresh"/></svg></button>
   </header>
   <div class="tools">

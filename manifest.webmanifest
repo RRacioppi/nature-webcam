@@ -1,15 +1,88 @@
 {
-  "name": "Webcam Montagna",
-  "short_name": "Webcam",
-  "description": "Webcam e meteo delle montagne italiane",
+  "id": "/nature-webcam/",
+  "name": "Vedetta · Webcam di montagna",
+  "short_name": "Vedetta",
+  "description": "Webcam live e meteo delle montagne italiane: Alpi, Dolomiti e Appennino, dalla Valle d'Aosta alla Campania.",
+  "lang": "it",
+  "dir": "ltr",
+  "categories": [
+    "weather",
+    "travel",
+    "sports"
+  ],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mappa",
+      "description": "Le webcam sulla mappa, con le previsioni",
+      "url": "./?ui=mappa",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Storie",
+      "description": "Le webcam a schermo intero",
+      "url": "./?ui=storie",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Classica",
+      "description": "L'elenco delle webcam",
+      "url": "./?ui=classica",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
