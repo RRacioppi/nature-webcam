@@ -192,6 +192,23 @@ window.LOCATIONS = [
     ],
   },
   {
+    id: 'lesima',
+    region: 'Lombardia',
+    name: 'Monte Lesima e Pian del Poggio',
+    sub: 'Valle Staffora · Santa Margherita di Staffora (PV)',
+    alt: 1337, lat: 44.6901, lon: 9.2131,
+    cams: [
+      { title: 'Monte Lesima dal Monte Chiappo (arrivo seggiovia, 1695 m)',
+        img: 'https://imgproxy.windy.com/_/full/plain/current/1643126686/original.jpg',
+        source: 'Windy',
+        link: 'https://www.windy.com/webcams/1643126686' },
+      { title: 'Pian del Poggio · vista sul Monte Chiappo',
+        img: 'https://imgproxy.windy.com/_/full/plain/current/1611738708/original.jpg',
+        source: 'Windy',
+        link: 'https://www.windy.com/webcams/1611738708' },
+    ],
+  },
+  {
     id: 'cosola',
     region: 'Piemonte',
     name: 'Capanne di Cosola',
