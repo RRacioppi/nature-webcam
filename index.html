@@ -585,14 +585,18 @@ html.ui-mappa .daybar {
   display: flex; align-items: center; padding: 0 6px; transition: opacity .2s;
 }
 html.ui-mappa .sheet.full .daybar { opacity: 0; pointer-events: none; }
-html.ui-mappa .daybar .scale { flex: 1; min-width: 0; }
-html.ui-mappa .daybar .names { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+/* si vedono 6 giorni e mezzo: il mezzo fa capire che la barra scorre */
+html.ui-mappa .daybar .scale { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+html.ui-mappa .daybar .scale::-webkit-scrollbar { display: none; }
+html.ui-mappa .daybar .strip { width: calc(100% * var(--days) / 6.5); }
+html.ui-mappa .daybar .names { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); }
 html.ui-mappa .daybar .names button { height: 38px; font-size: 11px; line-height: 1.2; font-weight: 500; color: var(--muted); text-align: center; }
 html.ui-mappa .daybar .names b { display: block; width: fit-content; margin: 1px auto 0; padding: 2px 4px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+html.ui-mappa .daybar .names .far b { color: var(--muted); }   /* oltre una settimana: previsione indicativa */
 html.ui-mappa .daybar .names button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
 html.ui-mappa .daybar .names button[aria-pressed="true"] b { background: var(--accent); color: #fff; }
 /* il centro del cursore (20 px) cade esattamente sotto il nome del giorno */
-html.ui-mappa .daybar input { display: block; width: calc(100% * 6 / 7 + 20px); margin: 0 0 0 calc(100% / 14 - 10px); height: 24px; }
+html.ui-mappa .daybar input { display: block; width: calc(100% * (var(--days) - 1) / var(--days) + 20px); margin: 0 0 0 calc(50% / var(--days) - 10px); height: 24px; }
 @media (max-width: 400px) {   /* telefoni stretti: più spazio alle date */
   html.ui-mappa .daybar .icon-btn { width: 30px; }
   html.ui-mappa .daybar .names b { padding: 2px; }
@@ -889,10 +893,10 @@ html.ui-mappa .toast.show { opacity: 1; transform: translate(-50%, 0); }
 <section class="sheet" id="sheet" aria-label="Elenco località">
   <div class="daybar" id="daybar" role="group" aria-label="Giorno delle previsioni">
     <button class="icon-btn" id="day-prev" aria-label="Giorno precedente"><svg class="i"><use href="#i-left"/></svg></button>
-    <div class="scale">
+    <div class="scale" id="day-scale"><div class="strip">
       <div class="names" id="day-names"></div>
       <input type="range" id="day" min="0" max="6" step="1" value="0" aria-label="Giorno delle previsioni">
-    </div>
+    </div></div>
     <button class="icon-btn" id="day-next" aria-label="Giorno successivo"><svg class="i"><use href="#i-right"/></svg></button>
   </div>
   <div class="grip" id="grip"><span></span></div>
@@ -1692,13 +1696,13 @@ async function viewMappa() {
 
   // ---- meteo ----
   const weather = {};
-  const DAYS = 7;
+  const DAYS = 14;   // Open-Meteo arriva a 16, ma oltre 14 ogni richiesta vale di più nel limite gratuito
   let day = 0;                  // giorno mostrato: 0 = adesso, 1 = domani, ...
 
   async function loadWeather(force = false) {
     try {
       const c = JSON.parse(store('wx-mappa') || 'null');
-      if (!force && c && Date.now() - c.t < REFRESH_MS && c.ids.join() === LOCATIONS.map(l => l.id).join()) {
+      if (!force && c && Date.now() - c.t < REFRESH_MS && c.data[0].daily.time.length === DAYS && c.ids.join() === LOCATIONS.map(l => l.id).join()) {
         c.data.forEach((d, i) => weather[LOCATIONS[i].id] = d);
         return onWeather();
       }
@@ -1867,20 +1871,30 @@ async function viewMappa() {
   // ---------------------------------------------------------------------------
   // Barra dei giorni
   // ---------------------------------------------------------------------------
+  $('#daybar').style.setProperty('--days', DAYS);
+  $('#day').max = DAYS - 1;
   function renderDays() {
     $('#day-names').innerHTML = Array.from({ length: DAYS }, (_, i) =>
-      `<button data-day="${i}" aria-pressed="${i === day}" aria-label="${i ? dayFmt(i, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso'}">${i ? dayFmt(i, { weekday: 'short' }) : 'Ora'}<b>${dayFmt(i, { day: '2-digit', month: '2-digit' })}</b></button>`).join('');
+      `<button data-day="${i}"${i > 6 ? ' class="far"' : ''} aria-pressed="${i === day}" aria-label="${i ? dayFmt(i, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso'}">${i ? dayFmt(i, { weekday: 'short' }) : 'Ora'}<b>${dayFmt(i, { day: '2-digit', month: '2-digit' })}</b></button>`).join('');
     const r = $('#day');
     r.value = day;
     r.setAttribute('aria-valuetext', day ? dayFmt(day, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Adesso');
     $('#day-prev').disabled = day === 0;
     $('#day-next').disabled = day === DAYS - 1;
   }
+  // tiene in vista il giorno scelto, con un po' di quello accanto
+  function scrollDays() {
+    const box = $('#day-scale'), w = box.scrollWidth / DAYS;
+    const min = (day + 1.5) * w - box.clientWidth, max = (day - .5) * w;
+    if (box.scrollLeft < min) box.scrollLeft = min;
+    else if (box.scrollLeft > max) box.scrollLeft = max;
+  }
   function setDay(i) {
     i = Math.min(DAYS - 1, Math.max(0, i));
     if (i === day) return;
     day = i;
     updateWx();
+    scrollDays();
   }
   $('#day').oninput = e => setDay(+e.target.value);
   $('#day-prev').onclick = () => setDay(day - 1);
