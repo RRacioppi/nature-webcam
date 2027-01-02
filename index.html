@@ -561,7 +561,10 @@ html.ui-mappa .pin::after {
 html.ui-mappa .pin.sel { transform: translate(-50%, -100%) scale(1.18); z-index: 1000; }
 html.ui-mappa .pin.sel b { background: var(--accent); color: #fff; }
 html.ui-mappa .pin.sel::after { border-top-color: var(--accent); }
-/* a zoom basso chi non ha spazio per l'etichetta diventa un pallino */
+/* etichetta sotto il punto, quando sopra è già occupato da una località vicina */
+html.ui-mappa .pin.below { transform: translate(-50%, 0); flex-direction: column-reverse; }
+html.ui-mappa .pin.below::after { margin: 0 0 -1px; border: 6px solid transparent; border-bottom-color: var(--surface); border-top: 0; }
+/* chi non ha spazio per l'etichetta diventa un pallino */
 html.ui-mappa .pin.mini { transform: translate(-50%, -50%); }
 html.ui-mappa .pin.mini b { width: 12px; height: 12px; padding: 0; font-size: 0; background: var(--accent); border: 2px solid #fff; }
 html.ui-mappa .pin.mini b i, html.ui-mappa .pin.mini::after { display: none; }
@@ -1778,10 +1781,10 @@ async function viewMappa() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM · stile &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
   }).addTo(map);
   const markers = {};
-  function pinHTML(l, mini = false) {
+  function pinHTML(l, place = '') {
     const w = wxAt(l);
     const label = w ? `<i>${w.ico}</i>${w.t}°` : `<i>📷</i>${l.cams.length}`;
-    return `<div class="pin${selected === l.id ? ' sel' : ''}${mini ? ' mini' : ''}"><b>${label}</b></div>`;
+    return `<div class="pin${selected === l.id ? ' sel' : ''}${place && ' ' + place}"><b>${label}</b></div>`;
   }
   for (const l of LOCATIONS) {
     const m = L.marker([l.lat, l.lon], {
@@ -1791,27 +1794,29 @@ async function viewMappa() {
     m.on('click', () => openDetail(l.id));
     markers[l.id] = m;
   }
-  // a zoom basso le etichette si sovrapporrebbero: chi non trova posto diventa un pallino
-  function crowded(vis) {
-    const mini = new Set(), taken = [], z = map.getZoom();
-    if (z >= 8) return mini;
+  // Le etichette non devono coprirsi. A zoom basso chi non trova posto diventa un pallino;
+  // da vicino si prova prima a metterla sotto il punto (la località più a nord resta sopra).
+  function placePins(vis) {
+    const place = {}, taken = [], z = map.getZoom(), near = z >= 8;
+    const free = q => !taken.some(t => Math.abs(q.x - t.x) < 56 && Math.abs(q.y - t.y) < (near ? 27 : 32));
     const order = LOCATIONS.filter(l => vis.has(l.id) || l.id === selected)
-      .sort((a, b) => (b.id === selected) - (a.id === selected));
+      .sort((a, b) => (b.id === selected) - (a.id === selected) || (near ? b.lat - a.lat : 0));
     for (const l of order) {
-      const p = map.project([l.lat, l.lon], z);
-      if (taken.some(q => Math.abs(p.x - q.x) < 56 && Math.abs(p.y - q.y) < 32)) mini.add(l.id);
-      else taken.push(p);
+      const p = map.project([l.lat, l.lon], z), up = { x: p.x, y: p.y - 17 }, down = { x: p.x, y: p.y + 17 };
+      if (free(up)) taken.push(up);
+      else if (near && free(down)) { taken.push(down); place[l.id] = 'below'; }
+      else place[l.id] = 'mini';
     }
-    return mini;
+    return place;
   }
   function refreshPins() {
-    const vis = new Set(visibleLocs().map(l => l.id)), mini = crowded(vis);
+    const vis = new Set(visibleLocs().map(l => l.id)), place = placePins(vis), near = map.getZoom() >= 8;
     for (const l of LOCATIONS) {
       const m = markers[l.id];
       if (vis.has(l.id) || selected === l.id) {
         if (!map.hasLayer(m)) m.addTo(map);
-        m.setIcon(L.divIcon({ className: '', html: pinHTML(l, mini.has(l.id)), iconSize: null }));
-        m.setZIndexOffset(selected === l.id ? 1000 : 0);
+        m.setIcon(L.divIcon({ className: '', html: pinHTML(l, place[l.id]), iconSize: null }));
+        m.setZIndexOffset(selected === l.id ? 1000 : near && place[l.id] === 'mini' ? 500 : 0);   // da vicino i pallini stanno sopra le etichette
       } else if (map.hasLayer(m)) m.remove();
     }
   }
